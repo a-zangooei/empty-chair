@@ -1,0 +1,887 @@
+﻿ردیف,نوع,نام انگلیسی,نام فارسی,ویژگی‌ها,عدد آستانه,متن قانون (فارسی),متن توصیفی (فارسی),تعداد,متن انگلیسی کارت,جا در PDF,وضعیت
+1,رئیس‌جمهور,El Presidente,رئیس‌جمهور,,,"قانون «الو، رئیس‌جمهور».
+فقط با کودتا می‌توان تهدیدش کرد (در دفاع برابر کودتا ۱+ نیرو).
+هر وقت بخواهد هر کسی را تهدید می‌کند (باید ۱ مهرهٔ محبوبیت خرج کند).
+هر دور بازی می‌تواند ۱ سهم در ۱ بحران بگذارد (هر ویژگی‌ای؛ کارت از کار بیفتد).
+برای هر دور بازی بازیِ کامل در قدرت: ۱+ مهرهٔ محبوبیت.",,1,"El Presidente
+“Alo Presidente” rule.
+May not be Threatened except for Coup (+1
+Force in Coup defence).
+May Threaten anyone, anytime (must expend 1
+Pop Token).
+May make 1 contribution to any 1 Crisis per
+Game-turn (any Keyword, exhaust card)
++1 Pop Token per complete Game-turn in
+power.",گروه‌ها، ص 1، خانهٔ 1,پیش‌نویس
+2,گروه,Ministry of Defense,وزارت دفاع,نظامی، دولتی,,پشتیبان کودتا.,همراه وزارت کشور، قلب دوگانهٔ قدرت قهریهٔ دولت است. در خلأ کنونی، این دو وزارتخانه کمتر به امور اداری می‌پردازند و بیشتر به فراهم کردن پشتوانهٔ لازم برای یک کودتای موفق.,1,"Ministry of Defense
+Armed, Government
+Assists Coup.
+The dual heart of the state’s coercive power,
+with the Ministry of the Interior. In the current
+vacuum, these ministries are less concerned
+with administration and more focused on
+providing the necessary backing for a
+successful coup d’etat.",گروه‌ها، ص 1، خانهٔ 2,پیش‌نویس
+3,گروه,Ministry of Interior and Justice,وزارت کشور و دادگستری,نظامی، دولتی,,پشتیبان کودتا.,همراه وزارت دفاع، قلب دوگانهٔ قدرت قهریهٔ دولت است. در خلأ کنونی، کمتر به نظم اجتماعی می‌پردازد و بیشتر به فراهم کردن پشتوانهٔ لازم برای یک کودتای موفق.,1,"Ministry of Interior and Justice
+Armed, Government
+Assists Coup.
+The dual heart of the state’s coercive power,
+with the Ministry of Defence. In the current
+vacuum, less concerned with social order and
+more focused on providing the necessary
+backing for a successful coup d’etat.",گروه‌ها، ص 1، خانهٔ 3,پیش‌نویس
+4,گروه,3rd Infantry Division,لشکر ۳ پیاده,نظامی، دولتی,,پشتیبان کودتا.,پادگان اصلی منطقهٔ ماراکاس. این یگان و تیپ ۲۲ هوابرد روزی مایهٔ افتخار اصلاحات نظامی شیوز بودند؛ اکنون فرماندهانشان منتظرند ببینند کدام جناح پرسودترین آینده را پیشنهاد می‌دهد.,1,"3rd Infantry Division
+Armed, Government
+Assists Coup.
+Main military garrison in the Maracas area.
+This unit and the 22nd Airborne Brigade were
+once the pride of Shaves' military reforms; now,
+their commanders wait to see which faction can
+offer the most lucrative future.",گروه‌ها، ص 1، خانهٔ 4,پیش‌نویس
+5,گروه,22nd Airborne Brigade,تیپ ۲۲ هوابرد,نظامی، دولتی,,پشتیبان کودتا.,این یگان در کودتاهای پیشین بارها نقش داشته است. «فرزندان ابریشم» هم مانند لشکر ۳ پیاده دنبال حامی تازه‌ای هستند.,1,"22nd Airborne Brigade
+Armed, Government
+Assists Coup.
+This unit has often played a role in past coups.
+Like the 3rd Infantry Division, the ""Sons of the
+Silk"" are looking for a new patron.",گروه‌ها، ص 1، خانهٔ 5,پیش‌نویس
+6,گروه,National Guard,گارد ملی,نظامی، دولتی,,پشتیبان کودتا.,نیروی امنیت داخلی و مرزی، با سلاح و تجهیزات پیادهٔ سبک.,1,"National Guard
+Armed, Government
+Assists Coup.
+Internal and border security force, armed and
+equipped as light infantry.",گروه‌ها، ص 1، خانهٔ 6,پیش‌نویس
+7,گروه,National Militia,شبه‌نظامیان ملی,نظامی، دولتی,,پشتیبان کودتا.,نیروی مردمی مسلح؛ شاخهٔ چهارم نیروهای مسلح ویرتوالیا.,1,"National Militia
+Armed, Government
+Assists Coup.
+Citizen militia, forms a 4th branch of the
+Virtualian armed services.",گروه‌ها، ص 1، خانهٔ 7,پیش‌نویس
+8,گروه,People’s National Police,پلیس ملی مردمی,نظامی، دولتی,,پشتیبان کودتا.,نیروی پلیس تازه‌تأسیس با وظیفهٔ حفظ نظم داخلی.,1,"People’s National Police
+Armed, Government
+Assists Coup.
+Newer police force tasked with keeping internal
+order.",گروه‌ها، ص 1، خانهٔ 8,پیش‌نویس
+9,گروه,VirJustice,ویرجاستیس,نظامی، دولتی,,پشتیبان کودتا.,پلیس ملی ویژهٔ پیگرد و تحقیق جنایی. در دست داشتن آن کمک می‌کند پس از انتقال خشونت‌آمیز قدرت، پایگاه خود را با ظاهری قانونی محکم کنید.,1,"VirJustice
+Armed, Government
+Assists Coup.
+National police agency tasked with criminal
+justice and investigations. Controlling VirJustice
+helps to provide the veneer of legitimacy
+required to consolidate a power base after a
+violent transition.",گروه‌ها، ص 1، خانهٔ 9,پیش‌نویس
+10,گروه,VirBanco,ویربانکو,تجاری، دولتی,,,بانک ملی‌شدهٔ پس‌انداز و وام که وام‌های خرد بسیاری به کسب‌وکارهای کوچک می‌دهد.,1,"VirBanco
+Business, Government
+Nationalized savings and loan bank, makes
+numerous micro-loans to small businesses.",گروه‌ها، ص 2، خانهٔ 1,پیش‌نویس
+11,گروه,Mercantile Bank,بانک مرکانتیل,تجاری,,,بانک سرمایه‌گذاری که کار اصلی‌اش خرید کسب‌وکارهای کوچکی است که از پس وام خرد ویربانکو برنیامده‌اند. مدیرانش از نخبگانی‌اند که مشتاقند پس از سال‌ها آشوب پوپولیستی، همه‌چیز به روال سابق برگردد.,1,"Mercantile Bank
+Business
+Investment bank, main line of business is
+acquiring small businesses defaulting on micro-
+loans made by VirBanco. Its officers represent
+the elite who are eager to see a return to
+business as usual after years of populist
+upheaval.",گروه‌ها، ص 2، خانهٔ 2,پیش‌نویس
+12,گروه,Petroleos de Virtualia,نفت ویرتوالیا,تجاری، دولتی,,,شرکت ملی استخراج، پالایش، فروش و صادرات نفت؛ بزرگ‌ترین دارایی کشور. این نهاد تجاری-دولتی خزانهٔ انقلاب است؛ هر که آن را در دست بگیرد، سوختِ چرخِ کشور را در دست دارد.,1,"Petroleos de Virtualia
+Business, Government
+Nationalized oil extraction, refining, marketing
+and exporting company. The nation’s greatest
+asset. As a Business/Government hybrid, PDV
+is the treasury of the revolution; whoever
+controls it controls the fuel that keeps the
+country running.",گروه‌ها، ص 2، خانهٔ 3,پیش‌نویس
+13,گروه,Medias Populares,رسانهٔ مردمی,دولتی، رسانه,,,بلندگویی با بودجهٔ دولتی برای پاسداری از «آرمان مردمی» رئیس‌جمهور فقید. حالا به کدام سو؟,1,"Medias Populares
+Government, Media
+Medias Populares was a state-funded
+mouthpiece dedicated to preserving the
+""populist vision"" of the deceased President.
+Whither now?",گروه‌ها، ص 2، خانهٔ 4,پیش‌نویس
+14,گروه,Planetas Noticias,پلانتاس نوتیسیاس,تجاری، رسانه,,,در خدمت منافع تجاری طبقهٔ سرمایه‌دار است، اما همیشه برای نصیحت کردن هم آماده است.,1,"Planetas Noticias
+Business, Media
+Serves the commercial interests of the
+business class, but is also always ready to
+dispense advice.",گروه‌ها، ص 2، خانهٔ 5,پیش‌نویس
+15,گروه,VirTV,ویر تی‌وی,تجاری، رسانه,,,تأمین‌کنندهٔ اصلی مخابرات ویرتوالیا.,1,"VirTV
+Business, Media
+Virtualia’s main telecomms provider.",گروه‌ها، ص 2، خانهٔ 6,پیش‌نویس
+16,گروه,Mundovision,موندوویزیون,تجاری، رسانه,,,پخش‌کنندهٔ اصلی برنامهٔ «الو، رئیس‌جمهور» که به رهبر وقت امکان می‌دهد آنتن را برای شکل دادن به افکار عمومی در اختیار بگیرد.,1,"Mundovision
+Business, Media
+The primary broadcaster for the ""Alo
+Presidente"" show, allowing the sitting leader to
+commandeer airtime to shape public
+perception.",گروه‌ها، ص 2، خانهٔ 7,پیش‌نویس
+17,گروه,Grupo Mendez,گروه مِندِز,تجاری,,,مجموعهٔ خصوصی گسترده‌ای که در پشت صحنه نفوذ چشمگیری دارد.,1,"Grupo Mendez
+Business
+A sprawling private conglomerate that wields
+significant influence behind the scenes.",گروه‌ها، ص 2، خانهٔ 8,پیش‌نویس
+18,گروه,National Worker’s Union,اتحادیهٔ ملی کارگران,اجتماعی,,,بزرگ‌ترین اتحادیهٔ کارگری ویرتوالیا که می‌تواند با اعتصاب ناگهانی پایتخت را فلج کند.,1,"National Worker’s Union
+Social
+Virtualia's biggest labour union, and therefore
+able to paralyze the capital with sudden strikes.",گروه‌ها، ص 2، خانهٔ 9,پیش‌نویس
+19,گروه,Worker’s Federation of Virtualia,فدراسیون کارگران ویرتوالیا,اجتماعی,,,اتحادیهٔ کارگری بزرگ، مرتبط با احزاب تندرو.,1,"Worker’s Federation of Virtualia
+Social
+Large labour union, ties to militant parties.",گروه‌ها، ص 3، خانهٔ 1,پیش‌نویس
+20,گروه,Federation of Chambers of Commerce,فدراسیون اتاق‌های بازرگانی,تجاری، اجتماعی,,,پلی میان بخش اجتماعی و تجاری؛ نمایندهٔ منافع طبقهٔ متوسطی که ثبات را بالاتر از هر چیز می‌خواهد.,1,"Federation of Chambers of
+Commerce
+Business, Social
+A bridge between the Social and Business
+sectors, representing the middle-class interests
+that seek stability above all else.",گروه‌ها، ص 3، خانهٔ 2,پیش‌نویس
+21,گروه,Facevalume,فیس‌والیوم,اجتماعی، رسانه,,,نماد قدرت شبکه‌های اجتماعی در سازمان دادن و به حرکت درآوردن جنبش‌های توده‌ای.,1,"Facevalume
+Social, Media
+Abstractly represents power of social media
+generally to organize and affect mass
+movements.",گروه‌ها، ص 3، خانهٔ 3,پیش‌نویس
+22,گروه,Church of the New Lighter,کلیسای فندک نو,اجتماعی، تبهکار,,,نهادی دوگانه که رستگاری معنوی عرضه می‌کند و هم‌زمان در محله‌های فقیرنشین باج «حفاظت» می‌گیرد.,1,"Church of the New Lighter
+Social, criminal
+A hybrid organization that offers spiritual
+salvation while managing the neighborhood
+""protection"" rackets in the urban slums.",گروه‌ها، ص 3، خانهٔ 4,پیش‌نویس
+23,گروه,Golden Cartel,کارتل طلایی,نظامی، تجاری، تبهکار,,پشتیبان کودتا.,گروهی از افسران فاسد درگیر قاچاق مواد مخدر («طلایی» به نوار زرین یونیفرمشان اشاره دارد).,1,"Golden Cartel
+Armed, Business, Criminal
+Assists Coup.
+Group of corrupt military officers involved in
+drug trafficking (“golden” refers to gold braid on
+uniforms).",گروه‌ها، ص 3، خانهٔ 5,پیش‌نویس
+24,گروه,Vado Family,خاندان وادو,نظامی، تجاری، تبهکار,,پشتیبان کودتا.,امپراتوری تبهکاری به دست دو برادر تنومند.,1,"Vado Family
+Armed, Business, Criminal
+Assists Coup.
+Criminal empire run by two portly brothers.",گروه‌ها، ص 3، خانهٔ 6,پیش‌نویس
+25,گروه,Sinaloa Cartel,کارتل سینالوآ,نظامی، تجاری، تبهکار,,پشتیبان کودتا.,شاخهٔ جنوبی یک کارتل بزرگ مواد مخدر مکزیک.,1,"Sinaloa Cartel
+Armed, Business, Criminal
+Assists Coup.
+Southward extension of a major Mexican drug
+cartel.",گروه‌ها، ص 3، خانهٔ 7,پیش‌نویس
+26,گروه,Popular Liberation Forces,نیروهای آزادی‌بخش مردمی,نظامی، اجتماعی، تبهکار,,پشتیبان کودتا.,گروهی مسلح، آمیزهٔ جنبش اجتماعی و تبهکاری. می‌گوید برای مردم می‌جنگد، اما نفوذش در روستاها را با روش کارتل‌ها حفظ می‌کند.,1,"Popular Liberation Forces
+Armed, Social, Criminal
+Assists Coup.
+A militant Social/Criminal hybrid. The PLF
+claims to fight for the people but uses the
+methods of the cartels to maintain their
+influence in the rural districts.",گروه‌ها، ص 3، خانهٔ 8,پیش‌نویس
+27,گروه,Republican Movement,جنبش جمهوری‌خواه,اجتماعی,,,از نظر اجتماعی محافظه‌کار، اما می‌شود قانعش کرد.,1,"Republican Movement
+Social
+Socially conservative, but can be persuaded.",گروه‌ها، ص 3، خانهٔ 9,پیش‌نویس
+28,گروه,United Democratic Party,حزب دموکرات متحد,اجتماعی,,,از نظر اجتماعی لیبرال، اما خود را عمل‌گرا می‌داند.,1,"United Democratic Party
+Social
+Socially liberal, but likes to think practical.",گروه‌ها، ص 4، خانهٔ 1,پیش‌نویس
+29,گروه,New Day Party,حزب روز نو,اجتماعی,,,سوسیال‌دموکرات یا سوسیالیست دموکراتیک؟ مرامنامه را بخوانید.,1,"New Day Party
+Social
+Social democrats or democratic socialists?
+Check the manifesto.",گروه‌ها، ص 4، خانهٔ 2,پیش‌نویس
+30,گروه,Party of the Forgotten,حزب فراموش‌شدگان,اجتماعی,,,این اصلاح‌طلبان تندرو را فراموش نکنید.,1,"Party of the Forgotten
+Social
+Don't you forget about these radical reformists,
+though.",گروه‌ها، ص 4، خانهٔ 3,پیش‌نویس
+31,گروه,Council of Communities,شورای محله‌ها,دولتی، اجتماعی,,,تریبون مردم یا آزمایش مهندسی اجتماعی؟ پلی میان دیوان‌سالاری و محله‌هایی که روزی رئیس‌جمهور فقید را می‌پرستیدند.,1,"Council of Communities
+Government, Social
+Public sounding board or social engineering
+experiment? This group acts as a bridge
+between the bureaucracy and the
+neighborhoods that once adored the late
+President.",گروه‌ها، ص 4، خانهٔ 4,پیش‌نویس
+32,یادآور,Sequence of Play Reminder Card,کارت یادآور ترتیب بازی,,,"• کشیدن کارت (هر نفر ۳ کارت؛ بحران و تغییر موازنه به میدان؛ کارت روی دستهٔ بحران‌های قریب‌الوقوع رو شود)
+مرحلهٔ نوبت‌های بازیکنان
+نوبت بازیکن (۱ کنش؛ کنش دوم با ۱ مهره یا با عامل؛ سپس نفر چپ):
+• ۱ گروه یا عامل از دست یا میدان به پایگاه قدرت (با مهرهٔ نفوذ از مهره‌های آزاد خود)
+• سهم در ۱ بحران (ازکارانداختن کارت، گذاشتن مهره) یا حل فوری آن (دادن ۱ مهرهٔ نفوذ یا محبوبیت)
+• استفاده از توان عامل (ازکارانداختن کارت)
+• تهدید بازیکن یا کودتا
+• بازی ۱ کارت از دست یا ذخیره (مرحلهٔ امتیازشماری، یا بحران برای جریمه‌اش)
+• تحکیم قدرت (هر ترکیبی: برداشتن مهره‌ها و رفتن کارت به میدان؛ دور ریختن گروه و گرفتن ۱ مهره از بانک؛ دستورکار پنهان به ذخیره)
+• کنار کشیدن از دور (دور ریختن کارت‌های دست؛ دیگر نوبت ندارید؛ فقط رئیس‌جمهور می‌تواند تهدیدتان کند)
+مرحلهٔ پایانی (پس از کنار کشیدن همه)
+• خانه‌تکانی (نشان آغازگر به چپ)
+• حل بحران‌ها
+• مرحلهٔ امتیازشماری",,5,"Sequence of Play Reminder Card
+- Card Draw Segment (take 3 cards, Crisis/ Power
+Shift cards to Agora, reveal top of Doom Pile)
+Player Turns Phase
+Player-turn Segment (take 1 action, take 2ndfor 1
+Token or Agent action, pass to left):
+- Put 1 Group or Agent into Power Base from hand
+or Agora (place Token from stock)
+- Contribute to 1 Crisis (exhaust cards, place Token)
+or order immediate resolution of 1 Crisis (discard
+Player or Pop Token)
+- Use abilities of Agent (exhaust card)
+- Threaten a player or attempt a Coup
+- Play 1 card from hand or Stash (Scoring Round, or
+Crisis card for its penalty)
+- Consolidate Power Base (any combo of: remove
+Tokens (cards to Agora), discard Group for +1
+Token from Pool; place Hidden Agenda in Stash)
+- Pass (discard hand; take no more segments; may
+not be Threatened except by Presidente)
+Final Phase (after all have Passed)
+- Housekeeping Segment (1st player passes left)
+- Crisis Resolution Segment
+- Scoring Round Segment",گروه‌ها، ص 4، خانهٔ 5,پیش‌نویس
+33,شخصیت,Eduardo Scritorio,ادواردو اسکریتوریو,دولتی,,"هر دور بازی ۱ بار می‌تواند سهمی رایگان در یک بحران دولتی بگذارد.
+در پایان بازی، شخصیت ۱ عامل دولتی حساب می‌شود.
+مجموعه‌ها: دولتی ترکیبی (هر نوع) ×۴",دیوان‌سالار، زیادی معمولی.,1,"Personality
+Eduardo Scritorio
+Government
+Bureaucrat, extra ordinary.
+Special Abilities and Agenda
+May make 1 free contribution to any Government
+Crisis once per Game-turn.
+Personality counts as 1 Government Agent at game
+end.
+Sets: Mixed Gov’t (any) x 4",گروه‌ها، ص 5، خانهٔ 1,پیش‌نویس
+34,شخصیت,Chico Vuegara,چیکو ووئگارا,رسانه,,"می‌تواند بدون دادن هیچ مهره‌ای دستور حل فوری بحران رسانه‌ای بدهد.
+در پایان بازی، شخصیت ۱ عامل رسانه حساب می‌شود.
+مجموعه‌ها: مهرهٔ محبوبیت ×۳، گروه یا عامل رسانه ×۳، بحران نظامی ×۳",چهرهٔ کاریزماتیک زیرزمینی.,1,"Personality
+Chico Vuegara
+Media
+Charismatic underground figure.
+Special Abilities and Agenda
+May order immediate resolution of Media Crisis
+without discarding any Token.
+Personality counts as 1 Media Agent at game end.
+Sets: Pop Tokens x 3, Media Groups or Agents x 3,
+Armed Crises x 3",گروه‌ها، ص 5، خانهٔ 2,پیش‌نویس
+35,شخصیت,Emilia Presario,امیلیا پرساریو,تجاری,,"هر دور بازی ۱ بار می‌تواند سهمی رایگان در یک بحران تجاری بگذارد.
+مجموعه‌ها: تجاری ترکیبی (هر نوع) ×۴",کارآفرین.,1,"Personality
+Emilia Presario
+Business
+Entrepreneur.
+Special Abilities and Agenda
+May make 1 free contribution to any Business Crisis
+once per Game-turn.
+Sets: Mixed Business (any) x 4",گروه‌ها، ص 5، خانهٔ 3,پیش‌نویس
+36,شخصیت,Ernesto Llaves,ارنستو یاوس,اجتماعی,,"می‌تواند بدون دادن هیچ مهره‌ای دستور حل فوری بحران اجتماعی بدهد.
+مجموعه‌ها: ترکیبی (هر نوع) ×۴، از ۴ ویژگی هرکدام ۱",رهبر اتحادیهٔ کارگری.,1,"Personality
+Ernesto Llaves
+Social
+Trade union leader.
+Special Abilities and Agenda
+May order immediate resolution of Social Crisis
+without discarding any Token.
+Sets: Mixed (any) x 4, 1 each of 4 Keywords",گروه‌ها، ص 5، خانهٔ 4,پیش‌نویس
+37,شخصیت,Ofelia Cisnemierda,اوفلیا سیسنه‌میِردا,رسانه,,"هر دور بازی ۱ بار می‌تواند با دادن ۱ مهرهٔ محبوبیت کنترل هر گروه یا عامل رسانه را بگیرد.
+در پایان بازی، شخصیت ۱ عامل اجتماعی حساب می‌شود.
+نمی‌تواند کودتا کند.
+مجموعه‌ها: گروه/عامل ترکیبی ×۴، از ۴ ویژگی هرکدام ۱",شاعر و فعال.,1,"Personality
+Ofelia Cisnemierda
+Media
+Poet and activist.
+Special Abilities and Agenda
+May take control of any Media Group or Agent
+once per Game-turn, discard 1 Popularity Token.
+Personality counts as 1 Social Agent at game end.
+May not attempt Coups.
+Sets: Mixed Groups/Agents x 4, 1 each of 4
+Keywords.",گروه‌ها، ص 5، خانهٔ 5,پیش‌نویس
+38,شخصیت,Santiago Tafador,سانتیاگو تافادور,تبهکار,,"می‌تواند بدون دادن هیچ مهره‌ای دستور حل فوری بحران تبهکاری بدهد.
+مجموعه‌ها: گروه/عامل تبهکار ×۳، گروه/عامل تجاری ×۳، گروه/عامل دولتی ×۴",مغز متفکر تبهکاران.,1,"Personality
+Santiago Tafador
+Criminal
+Criminal mastermind.
+Special Abilities and Agenda
+May order immediate resolution of Criminal Crisis
+without discarding any Token.
+Sets: Criminal Groups/ Agents x 3, Business Groups/
+Agents x 3, Government Groups/ Agents x 4",گروه‌ها، ص 5، خانهٔ 6,پیش‌نویس
+39,شخصیت,Colonel Mostaza,سرهنگ موستازا,دولتی,,"می‌تواند بدون دادن هیچ مهره‌ای دستور حل فوری بحران نظامی بدهد.
+اگر در طول بازی با کودتا رئیس‌جمهور شده باشد ۵+ امتیاز (فقط یک بار).
+مجموعه‌ها: گروه/عامل نظامی ×۴، گروه/عامل دولتی ×۴",افسر جاه‌طلب ارتش و شیفتهٔ ترقی.,1,"Personality
+Colonel Mostaza
+Government
+Ambitious Army officer and avid careerist.
+Special Abilities and Agenda
+May order immediate resolution of Armed Crisis
+without discarding any Token.
++5 VP if player became Presidente via Coup during
+the game (one-time award)
+Sets: Armed Groups/ Agents x 4, Government
+Groups/ Agents x 4",گروه‌ها، ص 5، خانهٔ 7,پیش‌نویس
+40,شخصیت,Captain Mecer,سروان مِسِر,دولتی,,"هر دور بازی ۱ بار می‌تواند کنترل هر گروه یا عاملِ پشتیبان کودتا را بردارد (کارت به میدان برود).
+در پایان بازی، شخصیت ۱ عامل نظامی یا دولتی حساب می‌شود.
+مجموعه‌ها: بحران نظامی ×۳، گروه/عامل دولتی ×۴",رهبر جناح ترقی‌خواه نیروهای مسلح.,1,"Personality
+Captain Mecer
+Government
+Leader of progressive faction in armed forces.
+Special Abilities and Agenda
+May remove control of any Group or Agent that
+assists Coups, once per Game-turn (place
+Group/Agent in Agora).
+Personality counts as 1 Armed or Government
+Agent at game end.
+Sets: Armed Crises x 3, Government Groups/ Agents
+x 4",گروه‌ها، ص 5، خانهٔ 8,پیش‌نویس
+41,شخصیت,Francisco Curador,فرانسیسکو کورادور,اجتماعی,,"هر دور بازی ۱ بار می‌تواند با دادن ۱ مهرهٔ محبوبیت کنترل هر گروه یا عامل اجتماعی را بگیرد.
+مجموعه‌ها: بحران اجتماعی ×۳، گروه/عامل اجتماعی ×۳",کشیش.,1,"Personality
+Francisco Curador
+Social
+Priest.
+Special Abilities and Agenda
+May take control of any Social Group or Agent once
+per Game-turn, discard 1 Popularity Token.
+Sets: Social Crisis x 3, Social Groups/ Agents x 3",گروه‌ها، ص 5، خانهٔ 9,پیش‌نویس
+42,شخصیت,Gilberto Lodombre,خیلبرتو لودومبره,تجاری,,"هر دور بازی ۱ بار می‌تواند با دادن ۱ مهرهٔ محبوبیت کنترل هر گروه یا عامل تجاری را بگیرد.
+در پایان بازی، شخصیت ۱ عامل تجاری حساب می‌شود.
+مجموعه‌ها: گروه یا عامل تجاری ×۳",زمین‌دار.,1,"Personality
+Gilberto Lodombre
+Business
+Landowner.
+Special Abilities and Agenda
+May take control of any Business Group or
+Agent once per Game-turn, discard 1
+Popularity Token.
+Personality counts as 1 Business Agent at
+game end.
+Sets: Business Groups or Agents x 3",گروه‌ها، ص 6، خانهٔ 1,پیش‌نویس
+43,شخصیت,Richie Ricardo,ریچی ریکاردو,تبهکار,,"هر دور بازی ۱ بار می‌تواند سهمی رایگان در یک بحران تبهکاری بگذارد.
+مجموعه‌ها: بحران تجاری ×۳، گروه/عامل تبهکار ×۳",بانکدار.,1,"Personality
+Richie Ricardo
+Criminal
+Banker.
+Special Abilities and Agenda
+May make 1 free contribution to any Criminal
+Crisis once per Game-turn.
+Sets: Business Crises x 3, Criminal Groups/
+Agents x 3",گروه‌ها، ص 6، خانهٔ 2,پیش‌نویس
+44,شخصیت,Luis Libreta,لوئیس لیبرتا,رسانه,,"هر دور بازی ۱ بار می‌تواند سهمی رایگان در یک بحران رسانه‌ای بگذارد.
+مجموعه‌ها: گروه/عامل رسانه ×۳، گروه/عامل اجتماعی ×۴",خبرنگار تلویزیون.,1,"Personality
+Luis Libreta
+Media
+TV journalist.
+Special Abilities and Agenda
+May make 1 free contribution to any Media
+Crisis once per Game-turn.
+Sets: Media Groups/ Agents x 3, Social
+Groups/ Agents x 4",گروه‌ها، ص 6، خانهٔ 3,پیش‌نویس
+45,شخصیت,Sonia Dedomayor,سونیا ددومایور,اجتماعی,,"هر دور بازی ۱ بار می‌تواند سهمی رایگان در یک بحران اجتماعی بگذارد.
+مجموعه‌ها: اجتماعی ترکیبی (هر نوع) ×۴",فعال دانشجویی.,1,"Personality
+Sonia Dedomayor
+Social
+Student activist.
+Special Abilities and Agenda
+May make 1 free contribution to any Social
+Crisis once per Game-turn.
+Sets: Mixed Social (any) x 4",گروه‌ها، ص 6، خانهٔ 4,پیش‌نویس
+46,شخصیت,Tomas Trampajo,توماس ترامپاخو,تجاری,,"می‌تواند بدون دادن هیچ مهره‌ای دستور حل فوری بحران تجاری بدهد.
+مجموعه‌ها: بحران‌های ترکیبی اجتماعی/تجاری ×۴",نظریه‌پرداز شوک‌درمانی.,1,"Personality
+Tomas Trampajo
+Business
+Shock doctrinaire.
+Special Abilities and Agenda
+May order immediate resolution of Business
+Crisis without discarding any Token.
+Sets: Mixed Social/Business Crises x 4",گروه‌ها، ص 6، خانهٔ 5,پیش‌نویس
+47,شخصیت,“El Soplete”,«ال سوپلته»,تبهکار,,"هر دور بازی ۱ بار می‌تواند با دادن ۱ مهرهٔ محبوبیت کنترل هر گروه یا عامل تبهکار را بگیرد.
+در پایان بازی، شخصیت ۱ عامل نظامی حساب می‌شود.
+مهرهٔ محبوبیت را عادی خرج می‌کند، اما در مجموعه‌های پایان بازی به کارش نمی‌برد (کسی دوستش ندارد).
+مجموعه‌ها: نظامی ترکیبی (هر نوع) ×۴",«کارشناس امنیتی».,1,"Personality
+“El Soplete”
+Criminal
+“Security specialist”.
+Special Abilities and Agenda
+May take control of any Criminal Group or
+Agent once per Game-turn, discard 1
+Popularity Token.
+Personality counts as 1 Armed Agent at game
+end.
+May use Pop Tokens normally but may not use
+for sets at game end (nobody likes him).
+Sets: Mixed Armed (any) x 4",گروه‌ها، ص 6، خانهٔ 6,پیش‌نویس
+48,عامل,Alberto,آلبرتو,تبهکار,,"در کنترل: پشتیبان کودتا.
+وابسته: ۱ مهره در یک بحران تبهکاری بگذارید.",افسر پیشین لشکر ۳ پیاده؛ رسوا اما درخشان. تاکتیسینی کارکشته که یورش، مصادره و عملیات خروج در هر اندازه‌ای طراحی می‌کند.,1,"Agent
+Alberto
+Criminal
+Controlled: Assists Coup.
+Affiliated: Contribute 1 token to any Criminal
+Crisis.
+A disgraced but brilliant former officer from the
+3rd Infantry Division, Alberto is an
+accomplished tactician who can plan raids,
+seizures and extractions of any size.",گروه‌ها، ص 6، خانهٔ 7,پیش‌نویس
+49,عامل,Beto,بتو,اجتماعی,,"در کنترل: جریمهٔ هر بحران اجتماعی را نادیده بگیرید.
+وابسته: می‌توانید ۱ مهرهٔ نفوذ در یک بحران اجتماعی بگذارید.",چهره‌ای کلیدی در عرصهٔ اجتماعی با لقبِ نه‌چندان خلاقانهٔ «آقای تفلون». هر که او را داشته باشد از رسوایی و جریمهٔ بحران‌های اجتماعی در امان است.,1,"Agent
+Beto
+Social
+Controlled: Avoid penalty of any Social Crisis.
+Affiliated: May contribute 1 Player Token to
+any Social Crisis.
+A key figure in the Social sphere, Beto is
+unoriginally nicknamed ""El don de Teflon"".
+Those who control Beto find themselves
+uniquely shielded from the public fallout and
+penalties associated with Social Crises.",گروه‌ها، ص 6، خانهٔ 8,پیش‌نویس
+50,عامل,Carlos,کارلوس,تجاری,,"در کنترل: پشتیبان کودتا.
+وابسته: همهٔ گروه‌ها و عامل‌های تجاری در پایگاه قدرت را بازیابی کنید.",همه‌جا دوستان به‌دردبخور دارد. شطرنج‌بازی آماتور است و آن‌ها را هم مهره‌هایی برای نقشه‌های بزرگ‌تر می‌بیند.,1,"Agent
+Carlos
+Business
+Controlled: Assists Coup.
+Affiliated: Refresh all Business Groups or
+Agents in Power Base.
+Carlos has many friends in all the right places. As an
+amateur Chess master, he also regards them as
+pieces to arrange for greater plans.",گروه‌ها، ص 6، خانهٔ 9,پیش‌نویس
+51,عامل,Diego,دیِگو,اجتماعی,,"در کنترل: پشتیبان کودتا.
+وابسته: همهٔ گروه‌ها و عامل‌های اجتماعی در پایگاه قدرت را بازیابی کنید.",هماهنگ‌کننده‌ای که با نفوذ اجتماعی جان تازه‌ای به جنبش سیاسی ازنفس‌افتاده می‌دمد.,1,"Agent
+Diego
+Social
+Controlled: Assists Coup.
+Affiliated: Refresh all Social Groups or Agents
+in Power Base.
+Diego is a coordinator, using social influence to
+breathe new life into a stalled political
+movement.",گروه‌ها، ص 7، خانهٔ 1,پیش‌نویس
+52,عامل,Esteban,استبان,دولتی,,"در کنترل: جریمهٔ هر بحران نظامی را نادیده بگیرید.
+وابسته: همهٔ گروه‌ها و عامل‌های دولتی در پایگاه قدرت را بازیابی کنید.",مأموری دولتی که سازوکار درونی حکومت را می‌شناسد. شخصیت‌ها برای پشتوانهٔ اداریِ حل بحران‌های ملی سراغش می‌روند: چه انداختن تقصیر به گردن دیگران، چه چیدن کارمندان توانمند.,1,"Agent
+Esteban
+Government
+Controlled: Avoid penalty of any Armed Crisis.
+Affiliated: Refresh all Government Groups or
+Agents in Power Base.
+A Government operative who understands the
+inner workings of the state. He is often used by
+Personalities to provide the administrative
+weight needed to address national crises,
+through deflecting blame or organizing talented
+staff.",گروه‌ها، ص 7، خانهٔ 2,پیش‌نویس
+53,عامل,Felipe,فلیپه,تجاری,,"در کنترل: جریمهٔ هر بحران تجاری را نادیده بگیرید.
+وابسته: می‌توانید کنترل یک گروه یا عامل تجاری را در پایگاه قدرت دیگری بردارید.",ستوان پیشین کارتل سینالوآ و استاد دیپلماسی «یا رشوه یا گلوله». می‌گوید پاک شده، اما ماهرانه با ارعاب، پیوند رقیب را با پشتیبانان تجاری‌اش می‌بُرد.,1,"Agent
+Felipe
+Business
+Controlled: Avoid penalty of any Business
+Crisis.
+Affiliated: May remove Control of any Business
+Group or Agent in another Power Base.
+A former lieutenant in the Sinaloa Cartel, Felipe
+is a master of ""silver or lead"" diplomacy.
+Though he maintains he has gone legit, he
+handily uses intimidation to sever the
+connection between a rival leader and their
+business backers.",گروه‌ها، ص 7، خانهٔ 3,پیش‌نویس
+54,عامل,Guillermo,گیرمو,تبهکار,,"در کنترل: جریمهٔ هر بحران تبهکاری را نادیده بگیرید.
+وابسته: ۱ گروه یا عامل تبهکار را از دستهٔ دورریخته‌ها برگردانید و کنترلش کنید (مهره بگذارید).",استاد نگاه بی‌حالت و شاهدِ غیبتِ بی‌نقص. می‌داند جنازه‌ها (هم واقعی، هم مجازی) کجا دفن‌اند و می‌تواند بیرونشان بکشد.,1,"Agent
+Guillermo
+Criminal
+Controlled: Avoid penalty of any Criminal
+Crisis.
+Affiliated: Recover 1 Criminal Group or Agent
+from Discard Pile and gain control of it (place
+Token).
+A master of the blank look and airtight alibi,
+Guillermo knows where the bodies are literally
+and figuratively buried and can dig them up.",گروه‌ها، ص 7، خانهٔ 4,پیش‌نویس
+55,عامل,Herve,اِروه,رسانه,,"در کنترل: پشتیبان کودتا.
+وابسته: ۱ مهره در یک بحران رسانه‌ای بگذارید.",استاد چرخهٔ خبر ۲۴ساعته در ویر تی‌وی. «هماهنگ‌کنندهٔ راهبردی» که همیشه حرفی دارد که هم الهام‌بخش است و هم دست‌کم چهار جور تعبیر می‌شود.,1,"Agent
+Herve
+Media
+Controlled: Assists Coup.
+Affiliated: Contribute 1 token to any Media
+Crisis.
+A master of the 24-hour news cycle at VirTV,
+Herve is a ""Strategic Coordinator"" who always
+has something to say that is both inspiring and
+can be interpreted at least four ways.",گروه‌ها، ص 7، خانهٔ 5,پیش‌نویس
+56,عامل,Inez,اینِس,دولتی,,"در کنترل: جریمهٔ هر بحران دولتی را نادیده بگیرید.
+وابسته: ۱ گروه یا عامل دولتی را از دستهٔ دورریخته‌ها برگردانید و کنترلش کنید (مهره بگذارید).",مقام بلندپایهٔ پیشین وزارت کشور و دادگستری و اکنون مشاور. می‌داند چرخ‌دنده‌ها چطور جفت می‌شوند و چطور آن‌ها را به سود اربابش به کار بیندازد.,1,"Agent
+Inez
+Government
+Controlled: Avoid penalty of any Government
+Crisis.
+Affiliated: Recover 1 Government Group or
+Agent from Discard Pile and gain control of it
+(place Token).
+Once a high-ranking official in the Ministry of
+Interior and Justice, Inez is a consultant who
+knows how the gears mesh and how to link
+them up to do her patron the most good.",گروه‌ها، ص 7، خانهٔ 6,پیش‌نویس
+57,عامل,Juanita,خوانیتا,دولتی,,"در کنترل: پشتیبان کودتا.
+وابسته: ۱ مهرهٔ نفوذ در یک بحران دولتی بگذارید.",دیوان‌سالار کهنه‌کاری که راه دور زدن کاغذبازی و سد معبر را بلد است و مستقیم به قلب بحران می‌زند.,1,"Agent
+Juanita
+Government
+Controlled: Assists Coup.
+Affiliated: Contribute 1 Player Token to any
+Government Crisis.
+A veteran bureaucrat who knows how to
+bypass red tape as well as roadblocks, Juanita
+penetrates right to the heart of a crisis.",گروه‌ها، ص 7، خانهٔ 7,پیش‌نویس
+58,عامل,Kiara,کیارا,تبهکار,,"در کنترل: برای کنش دوم رایگان در نوبت، از کارش بیندازید.
+وابسته: کنترل یک گروه یا عامل تبهکار را در پایگاه قدرت دیگری بردارید.",استاد فشار آوردن؛ چه برای بیرون کشیدن سود بیشتر از معامله‌ای کثیف، چه برای پیچاندن دست کسانی که سرسپردهٔ دیگری بوده‌اند.,1,"Agent
+Kiara
+Criminal
+Controlled: Exhaust to take second action in
+Player-turn Segment for free.
+Affiliated: Remove control of any Criminal
+Group or Agent in another Power Base.
+Kiara is expert at the art of the squeeze - either
+to wring a bit more out of a crooked deal or to
+twist elbows out of previous alignments.",گروه‌ها، ص 7، خانهٔ 8,پیش‌نویس
+59,عامل,Lucia,لوسیا,رسانه,,"در کنترل: برای کنش دوم رایگان در نوبت، از کارش بیندازید.
+وابسته: ۱ گروه یا عامل رسانه را از دستهٔ دورریخته‌ها برگردانید و کنترلش کنید (مهره بگذارید).",سابقه‌اش در مقام روزنامه‌نگار تحقیقی سرشناس پلانتاس نوتیسیاس کمکش می‌کند آشنایان قدیمی را زنده و دوباره به کار بگیرد.,1,"Agent
+Lucia
+Media
+Controlled: Exhaust to take second action in
+Player-turn Segment for free.
+Affiliated: Recover 1 Media Group or Agent
+from Discard Pile and gain control of it (place
+Token).
+Lucia’s history as a prominent investigative
+journalist with Planetas Noticias permits her to
+revive old contacts and make them relevant
+again.",گروه‌ها، ص 7، خانهٔ 9,پیش‌نویس
+60,عامل,Marisol,ماریسول,رسانه,,"در کنترل: جریمهٔ هر بحران رسانه‌ای را نادیده بگیرید.
+وابسته: کنترل یک گروه یا عامل رسانه را در پایگاه قدرت دیگری بردارید.",وقتی در رسانهٔ مردمی کار می‌کرد تکیه‌کلامش این بود: «برایت خُردش می‌کنم.» و همین کار را هم می‌کند.,1,"Agent
+Marisol
+Media
+Controlled: Avoid penalty of any Media Crisis.
+Affiliated: Remove control of any Media Group
+or Agent in another Power Base.
+When she worked for Medias Populares, her
+catch phrase was ""I’ll break it down for you"".
+And so she does.",گروه‌ها، ص 8، خانهٔ 1,پیش‌نویس
+61,عامل,Natalia,ناتالیا,تجاری,,"در کنترل: برای کنش دوم رایگان در نوبت، از کارش بیندازید.
+وابسته: ۱ مهرهٔ نفوذ در یک بحران تجاری بگذارید.",مشاور ارشد اتاق‌های بازرگانی و کارراه‌انداز؛ کمک می‌کند اربابش با سرعت قدرت را تثبیت کند یا دارایی تازه به چنگ آورد.,1,"Agent
+Natalia
+Business
+Controlled: Exhaust to take second action in
+Player-turn Segment for free.
+Affiliated: Contribute 1 Player Token to any
+Business Crisis.
+A high-level consultant for the Federation of
+Chambers of Commerce, Natalia is a fixer who
+can help her patron consolidate power or take
+control of new assets with great speed.",گروه‌ها، ص 8، خانهٔ 2,پیش‌نویس
+62,عامل,Olivia,اولیویا,اجتماعی,,"در کنترل: برای کنش دوم رایگان در نوبت، از کارش بیندازید.
+وابسته: کنترل یک گروه یا عامل اجتماعی را در پایگاه قدرت دیگری بردارید.",سابقهٔ سازماندهی مردمی باعث شده هم در بسیج دل‌خسته‌ها استاد باشد و هم در قانع کردن اعضای تشکل‌های دیگر به تجدیدنظر در وفاداری‌شان.,1,"Agent
+Olivia
+Social
+Controlled: Exhaust to take second action in
+Player-turn Segment for free.
+Affiliated: Remove control of any Social Group
+or Agent in another Power Base.
+Olivia’s background as a grassroots organizer
+lets her excel at both mobilizing the weary and
+persuading members of other social
+organizations to reconsider their allegiances.",گروه‌ها، ص 8، خانهٔ 3,پیش‌نویس
+63,بحران,Security Budget,بودجهٔ امنیتی,نظامی، دولتی,2,"پاداش: ۱ کارت دولتی را از دستهٔ دورریخته‌ها برگردانید و کنترلش کنید (مهره بگذارید)، یا ۱ کارت از دستهٔ کارت‌های اصلی.
+جریمه: دولتی‌ها ۲ کارت از کار بیندازند.",,1,"Security Budget
+Armed, Government
+2
+Reward: Recover and gain control of 1
+Govt card from Discard Pile (place token)
+or draw 1 from Draw Deck.
+Penalty: Govt exhaust 2 cards.",بحران‌ها، ص 1، خانهٔ 1,پیش‌نویس
+64,بحران,Foreign Pressure,فشارهای خارجی,نظامی، دولتی,2,"پاداش: ۱+ مهرهٔ محبوبیت.
+جریمه: تجاری‌ها ۲ کارت از کار بیندازند.",,1,"Foreign Pressure
+Armed, Government
+2
+Reward: Pop Token +1.
+Penalty: Business exhaust 2 cards.",بحران‌ها، ص 1، خانهٔ 2,پیش‌نویس
+65,بحران,Infrastructure Decay,فرسودگی زیرساخت‌ها,تبهکار، دولتی,2,"پاداش: ۱+ مهرهٔ محبوبیت، یا ۲ کارت از دستهٔ کارت‌های اصلی.
+جریمه: دولتی‌ها ۲ مهرهٔ محبوبیت از دست بدهند.",,1,"Infrastructure
+Decay
+Criminal, Government
+2
+Reward: Pop Token +1 or draw 2
+from Draw Deck.
+Penalty: Govt lose 2 Pop Tokens.",بحران‌ها، ص 1، خانهٔ 3,پیش‌نویس
+66,بحران,Strikes,اعتصاب‌ها,نظامی، تجاری، دولتی,2,"پاداش: ۲+ مهرهٔ نفوذ، یا ۳ کارت از دستهٔ کارت‌های اصلی.
+جریمه: همه ۱ کارت تجاری از کار بیندازند و ۱ کارت بحران از ذخیره به میدان ببرند.",,1,"Strikes
+Armed, Business,
+Government
+2
+Reward: Player Token +2 or draw 3 from
+Draw Deck.
+Penalty: ALL exhaust 1 Business card and
+move 1 Crisis card from Stash to CM",بحران‌ها، ص 1، خانهٔ 4,پیش‌نویس
+67,بحران,Tax Reform,اصلاح مالیاتی,تجاری، دولتی,2,"پاداش: ۱ کارت تجاری را از دستهٔ دورریخته‌ها برگردانید و کنترلش کنید (مهره بگذارید).
+جریمه: تجاری‌ها ۲ کارت تجاری از کار بیندازند.",,1,"Tax Reform
+Business, Government
+2
+Reward: Recover and gain control of 1
+Business card from Discard Pile (place
+token).
+Penalty: Business exhaust 2 Business
+cards.",بحران‌ها، ص 1، خانهٔ 5,پیش‌نویس
+68,بحران,Housing Crisis,بحران مسکن,تجاری، اجتماعی,1,"پاداش: ۱+ مهرهٔ نفوذ، یا ۱ کارت از دستهٔ کارت‌های اصلی.
+جریمه: اجتماعی‌ها ۱ کارت از ذخیره دور بریزند.",,1,"Housing Crisis
+Business, Social
+1
+Reward: Player Token +1 or draw 1
+from Draw Deck.
+Penalty: Social discard 1 card from
+Stash.",بحران‌ها، ص 1، خانهٔ 6,پیش‌نویس
+69,بحران,Unemployment,بیکاری,تجاری، اجتماعی، مزمن,2,"پاداش: ۱+ مهرهٔ نفوذ، یا ۱ عامل (هر ویژگی‌ای) را از دستهٔ دورریخته‌ها برگردانید و کنترلش کنید (مهره بگذارید).
+جریمه: تجاری‌ها ۲ کارت بحران از ذخیره به میدان ببرند؛ پیشتاز امتیاز کنترل ۱ کارت تجاری یا اجتماعی و ۲ امتیاز از دست بدهد.",,1,"Unemployment
+Business, Social, Chronic
+2
+Reward: Player Token +1 or recover and gain
+control of 1 Associate (any keyword) from
+Discard Pile (place token).
+Penalty: Business move 2 Crisis cards from
+Stash to CM; Most VP lose control of 1
+Business or Social card and -2 VP.",بحران‌ها، ص 1، خانهٔ 7,پیش‌نویس
+70,بحران,Corruption,فساد,نظامی، تجاری، تبهکار، مزمن,2,"پاداش: ۱ کارت تجاری یا تبهکار را از دستهٔ دورریخته‌ها برگردانید و کنترلش کنید (مهره بگذارید).
+جریمه: همه کنترل ۱ کارت تجاری یا تبهکار را از دست بدهند؛ پیشتاز امتیاز: ۵− امتیاز.",,1,"Corruption
+Armed, Business,
+Criminal, Chronic
+2
+Reward: Recover and gain control of 1
+Business or Criminal card from Discard
+Pile (place token)
+Penalty: ALL lose control of 1 Business or
+Criminal card; most VP: -5 VP",بحران‌ها، ص 1، خانهٔ 8,پیش‌نویس
+71,بحران,Inflation,تورم,تجاری، دولتی، مزمن,2,"پاداش: ۲+ مهرهٔ نفوذ، یا ۳ کارت از دستهٔ کارت‌های اصلی.
+جریمه: همه ۲ کارت تجاری از کار بیندازند؛ پیشتاز امتیاز: ۵− امتیاز.",,1,"Inflation
+Business, Government,
+Chronic
+2
+Reward: Player Token +2 or draw 3 from
+Draw Deck.
+Penalty: ALL exhaust 2 Business cards;
+most VP: -5 VP.",بحران‌ها، ص 1، خانهٔ 9,پیش‌نویس
+72,بحران,Food Supply,تأمین مواد غذایی,تجاری، اجتماعی,2,"پاداش: ۱+ مهرهٔ محبوبیت، یا ۲ کارت از دستهٔ کارت‌های اصلی.
+جریمه: اجتماعی‌ها ۲ کارت از ذخیره دور بریزند.",,1,"Food Supply
+Business, Social
+2
+Reward: Pop Token +1 or draw 2 from
+Draw Deck.
+Penalty: Social discard 2 cards from
+Stash.",بحران‌ها، ص 2، خانهٔ 1,پیش‌نویس
+73,بحران,Crime,جرم و جنایت,نظامی، تبهکار، مزمن,2,"پاداش: ۱+ مهرهٔ نفوذ، یا ۲ بحرانِ رویِ دستهٔ دورریخته‌ها به ذخیره اضافه شود.
+جریمه: دولتی‌ها ۲ کارت از کار بیندازند؛ پیشتاز امتیاز: ۴− امتیاز.",,1,"Crime
+Armed, Criminal, Chronic
+2
+Reward: Player Token +1 or add top 2
+Crises in Discard Pile to Stash
+Penalty: Govt exhaust 2 cards; most
+VP -4 VP",بحران‌ها، ص 2، خانهٔ 2,پیش‌نویس
+74,بحران,Poverty,فقر,تبهکار، اجتماعی، مزمن,2,"پاداش: ۱+ مهرهٔ نفوذ، یا ۲ کارت از دستهٔ کارت‌های اصلی.
+جریمه: همه کنترل ۱ کارت اجتماعی یا تبهکار را از دست بدهند؛ بالاترین بحران مزمنِ دستهٔ دورریخته‌ها به میدان برگردد. پیشتاز امتیاز: ۳− امتیاز.",,1,"Poverty
+Criminal, Social, Chronic
+2
+Reward: Player Token +1 or draw 2 from
+Draw Deck.
+Penalty: ALL: lose control of 1 Social or
+Criminal card; top Chronic Crisis in
+Discard Pile replaced in CM. Most VP -3
+VP.",بحران‌ها، ص 2، خانهٔ 3,پیش‌نویس
+75,تغییر موازنه,Law and Disorder,قانون و آشوب,,,فقط این دور بازی: گروه‌های نظامی، با هر ویژگی‌ای که اعلام شده باشد، می‌توانند در حمله یا دفاعِ تهدید به کار روند.,,1,"Power Shift
+Law and Disorder
+This Game-turn only, Armed Groups
+may be used or included in a Threaten
+regardless of declared Keyword, on
+attack or defence.",بحران‌ها، ص 2، خانهٔ 4,پیش‌نویس
+76,تغییر موازنه,Cyber Chaos,آشوب سایبری,,,همهٔ گروه‌های دولتی فوراً از کار بیفتند.,,1,"Power Shift
+Cyber Chaos
+Exhaust all Government Groups
+immediately.",بحران‌ها، ص 2، خانهٔ 5,پیش‌نویس
+77,تغییر موازنه,Global Slump,رکود جهانی,,,همهٔ گروه‌های تجاری فوراً از کار بیفتند.,,1,"Power Shift
+Global Slump
+Exhaust all Business Groups
+immediately.",بحران‌ها، ص 2، خانهٔ 6,پیش‌نویس
+78,تغییر موازنه,Political Tribalism,قبیله‌گرایی سیاسی,,,فقط این دور بازی: بازیکنان نمی‌توانند پایگاه قدرت دیگران را تهدید کنند (کودتا مجاز است).,,1,"Power Shift
+Political Tribalism
+This Game-turn only, players may not
+Threaten other players’ Power Bases
+this turn (Coups are permitted).",بحران‌ها، ص 2، خانهٔ 7,پیش‌نویس
+79,تغییر موازنه,Communications Failures,اختلال ارتباطات,,,فقط این دور بازی: در تهدید یا کودتا، هر طرف (حمله یا دفاع) حداکثر ۲ گروه یا عامل به کار می‌برد.,,1,"Power Shift
+Communications Failures
+This Game-turn only, no more than 2
+Groups or Agents may be involved in a
+Threaten or Coup, on attack or
+defence.",بحران‌ها، ص 2، خانهٔ 8,پیش‌نویس
+80,تغییر موازنه,Help Thy Neighbor,به همسایه‌ات کمک کن,,,فقط این دور بازی: هر بازیکنی می‌تواند با ازکارانداختن گروه یا عامل مجاز، به مجموع مدافع در تهدید یا کودتا اضافه کند. ازکارانداختن پیش از ریختن تاس. اگر مدافع ببرد، هر یاری‌دهنده ۱ مهرهٔ محبوبیت می‌گیرد.,,1,"Power Shift
+Help Thy Neighbor
+This Game-turn only, any players
+may add to the Defender's total in a
+Threaten or Coup if they exhaust
+eligible Groups or Agents. Exhaust
+before the die is rolled. Each
+assisting player gains 1 Popularity
+Token if the Defender wins.",بحران‌ها، ص 2، خانهٔ 9,پیش‌نویس
+81,بحران,Democratic Reform,اصلاحات دموکراتیک,دولتی، رسانه,2,"پاداش: رئیس‌جمهور شوید.
+جریمه: تبهکارها کنترل ۱ کارت اجتماعی یا تجاری را از دست بدهند.",,1,"Democratic Reform
+Government, Media
+2
+Reward: Become El Presidente.
+Penalty: Criminal: lose control of 1
+Social or Business card.",بحران‌ها، ص 3، خانهٔ 1,پیش‌نویس
+82,بحران,Basic Education,آموزش پایه,تجاری، اجتماعی، مزمن,1,"پاداش: ۱+ مهرهٔ محبوبیت، یا ۱ کارت از دستهٔ کارت‌های اصلی.
+جریمه: رئیس‌جمهور ۱ مهرهٔ محبوبیت از دست بدهد؛ همه ۱ کارت اجتماعی از کار بیندازند.",,1,"Basic Education
+Business, Social. Chronic
+1
+Reward: Pop Token +1 or draw 1 from
+Draw Deck.
+Penalty: El Presidente lose 1 Pop Token;
+ALL exhaust 1 Social card",بحران‌ها، ص 3، خانهٔ 2,پیش‌نویس
+83,بحران,Post-Secondary Education,آموزش پس از متوسطه,تجاری، اجتماعی,1,"پاداش: ۱+ مهرهٔ محبوبیت، یا ۱ کارت از دستهٔ کارت‌های اصلی.
+جریمه: اجتماعی‌ها ۱ مهرهٔ محبوبیت از دست بدهند؛ همه ۱ کارت تجاری از کار بیندازند.",,1,"Post-Secondary
+Education
+Business, Social
+1
+Reward: Pop Token +1 or draw 1 from
+Draw Deck.
+Penalty: Social lose 1 Pop Token; ALL
+exhaust 1 Business card",بحران‌ها، ص 3، خانهٔ 3,پیش‌نویس
+84,بحران,Campaign Finance Scandal,رسوایی تأمین مالی کارزار انتخاباتی,دولتی، رسانه,2,"پاداش: ۱+ مهرهٔ محبوبیت، یا ۱ کارت اجتماعی یا رسانه را از دستهٔ دورریخته‌ها برگردانید و کنترلش کنید (مهره بگذارید).
+جریمه: اجتماعی‌ها ۲ کارت تجاری یا اجتماعی از کار بیندازند.",,1,"Campaign Finance Scandal
+Government, Media
+2
+Reward: Pop Token +1 or recover and gain
+control of 1 Social or Media card from Discard
+Pile (place token).
+Penalty: Social: exhaust 2 Business or Social
+cards.",بحران‌ها، ص 3، خانهٔ 4,پیش‌نویس
+85,بحران,National Identity Crisis,بحران هویت ملی,رسانه، اجتماعی,1,"پاداش: ۱+ مهرهٔ محبوبیت، یا ۱ کارت از دستهٔ کارت‌های اصلی.
+جریمه: رسانه‌ای‌ها ۱ کارت از ذخیره دور بریزند.",,1,"National Identity Crisis
+Media, Social
+1
+Reward: Pop Token +1 or draw 1 from
+Draw Deck.
+Penalty: Media discard 1 card from
+Stash.",بحران‌ها، ص 3، خانهٔ 5,پیش‌نویس
+86,بحران,Telenovela Scandal,رسوایی تله‌نوولا,رسانه، اجتماعی,1,"پاداش: ۱+ مهرهٔ محبوبیت، یا ۱ کارت از دستهٔ کارت‌های اصلی.
+جریمه: تجاری‌ها ۱ بحران از ذخیره دور بریزند.",,1,"Telenovela Scandal
+Media, Social
+1
+Reward: Pop Token +1 or draw 1
+from Draw Deck.
+Penalty: Business discard 1 Crisis
+from Stash.",بحران‌ها، ص 3، خانهٔ 6,پیش‌نویس
+87,بحران,Foreign Policy Crisis,بحران سیاست خارجی,نظامی، دولتی,2,"پاداش: ۱+ مهرهٔ محبوبیت برای شما و ۱+ برای رئیس‌جمهور.
+جریمه: رئیس‌جمهور همهٔ مهره‌های محبوبیتش را از دست بدهد.",,1,"Foreign Policy Crisis
+Armed, Government
+2
+Reward: Pop Token +1, El Presidente
+Pop Token +1.
+Penalty: El Presidente lose all Pop
+Tokens.",بحران‌ها، ص 3، خانهٔ 7,پیش‌نویس
+88,بحران,Border Incident,درگیری مرزی,نظامی، دولتی,2,"پاداش: ۱ کارت نظامی را از دستهٔ دورریخته‌ها برگردانید و کنترلش کنید (مهره بگذارید)، یا ۲ کارت از دستهٔ کارت‌های اصلی.
+جریمه: دولتی‌ها ۱ گروه نظامی دور بریزند.",,1,"Border Incident
+Armed, Government
+2
+Reward: Recover and gain control of 1
+Armed card from Discard Pile (place
+token) or draw 2 from Draw Deck.
+Penalty: Govt discard 1 Armed Group.",بحران‌ها، ص 3، خانهٔ 8,پیش‌نویس
+89,بحران,Censorship,سانسور,رسانه، اجتماعی,1,"پاداش: ۱+ مهرهٔ محبوبیت، یا ۱ کارت از دستهٔ کارت‌های اصلی.
+جریمه: رسانه‌ای‌ها ۲ کارت از کار بیندازند.",,1,"Censorship
+Media, Social
+1
+Reward: Pop Token +1 or draw 1
+from Draw Deck.
+Penalty: Media exhaust 2 cards.",بحران‌ها، ص 3، خانهٔ 9,پیش‌نویس
+90,بحران,National Election,انتخابات سراسری,دولتی، رسانه، اجتماعی,2,"پاداش: رئیس‌جمهور شوید.
+جریمه: همه ۱ کارت اجتماعی یا تجاری دور بریزند.",,1,"National Election
+Government, Media, Social
+2
+Reward: Become El Presidente.
+Penalty: ALL discard 1 Social or
+Business card.",بحران‌ها، ص 4، خانهٔ 1,پیش‌نویس
+91,بحران,Prison Riots,شورش‌های زندان,نظامی، تبهکار,2,"پاداش: ۱+ مهرهٔ محبوبیت، یا ۱ عامل (هر ویژگی‌ای) را از دستهٔ دورریخته‌ها برگردانید و کنترلش کنید (مهره بگذارید).
+جریمه: دولتی‌ها ۱ مهرهٔ محبوبیت از دست بدهند.",,1,"Prison Riots
+Armed, Criminal
+2
+Reward: Pop Token +1 or recover and gain
+control of 1 Associate (any keyword) from
+Discard Pile (place token).
+Penalty: Govt lose 1 Pop Token.",بحران‌ها، ص 4، خانهٔ 2,پیش‌نویس
+92,بحران,Municipal Elections,انتخابات شهری,دولتی، رسانه,2,"پاداش: ۱+ مهرهٔ محبوبیت، یا ۲ کارت از دستهٔ کارت‌های اصلی.
+جریمه: تبهکارها ۲ کارت اجتماعی یا تجاری از کار بیندازند.",,1,"Municipal Elections
+Government, Media
+2
+Reward: Pop Token +1 or draw 2
+from Draw Deck.
+Penalty: Criminal exhaust 2 Social or
+Business cards.",بحران‌ها، ص 4، خانهٔ 3,پیش‌نویس
+93,مرحلهٔ امتیازشماری,Scoring Round,مرحلهٔ امتیازشماری,,,"برای هر گروه یا عاملِ کاملاً در کنترل، ۱+ امتیاز:
+تجاری، تبهکار، دولتی
+(اگر خودتان اجرایش کنید، می‌توانید ۱ ویژگی را نادیده بگیرید)",,1,"Scoring Round
++1 VP each Fully controlled Group/
+Associate:
+Business
+Criminal
+Government
+(if triggered, may ignore 1 Keyword)",بحران‌ها، ص 4، خانهٔ 4,پیش‌نویس
+94,مرحلهٔ امتیازشماری,Scoring Round,مرحلهٔ امتیازشماری,,,"برای هر گروه یا عاملِ کاملاً در کنترل، ۱+ امتیاز:
+دولتی، رسانه، اجتماعی
+(اگر خودتان اجرایش کنید، می‌توانید ۱ ویژگی را نادیده بگیرید)",,1,"Scoring Round
++1 VP each Fully controlled Group/
+Associate:
+Government
+Media
+Social
+(if triggered, may ignore 1 Keyword)",بحران‌ها، ص 4، خانهٔ 5,پیش‌نویس
+95,مرحلهٔ امتیازشماری,Scoring Round,مرحلهٔ امتیازشماری,,,"برای هر گروه یا عاملِ کاملاً در کنترل، ۱+ امتیاز:
+نظامی، تجاری، تبهکار
+(اگر خودتان اجرایش کنید، می‌توانید ۱ ویژگی را نادیده بگیرید)",,1,"Scoring Round
++1 VP each Fully controlled Group/
+Associate:
+Armed
+Business
+Criminal
+(if triggered, may ignore 1 Keyword)",بحران‌ها، ص 4، خانهٔ 6,پیش‌نویس
+96,دستورکار پنهان,Social Justice,عدالت اجتماعی,,,مجموعه‌ها: اجتماعی ترکیبی (هر نوع) ×۴,«همان تغییری باش که می‌خواهی در جهان ببینی.»,1,"Hidden Agenda
+Social Justice
+“Be the change you want to see in the
+world.”
+Sets:
+Mixed Social (any) x 4",بحران‌ها، ص 4، خانهٔ 7,پیش‌نویس
+97,دستورکار پنهان,Hard Power,قدرت سخت,,,"در پایان بازی:
+۲+ برای هر گروه/عامل نظامی در پایگاه قدرت.
+۱+ برای هر بحران نظامی در ذخیره.",«ترس‌انگیز بودن بهتر از محبوب بودن است، اگر هر دو با هم ممکن نباشد.» ماکیاولی,1,"Hidden Agenda
+Hard Power
+“It is better to be feared than loved, if
+you cannot be both.”
+-Machiavelli
++2 each Armed Group/Associate in
+Power Base at game end.
++1 each Armed Crisis in Stash at
+game end.",بحران‌ها، ص 4، خانهٔ 8,پیش‌نویس
+98,مرحلهٔ امتیازشماری,Scoring Round,مرحلهٔ امتیازشماری,,,"برای هر گروه یا عاملِ کاملاً در کنترل، ۱+ امتیاز:
+نظامی، رسانه، اجتماعی
+(اگر خودتان اجرایش کنید، می‌توانید ۱ ویژگی را نادیده بگیرید)",,1,"Scoring Round
++1 VP each Fully controlled Group/
+Associate:
+Armed
+Media
+Social
+(if triggered, may ignore 1 Keyword)",بحران‌ها، ص 4، خانهٔ 9,پیش‌نویس
+99,دستورکار پنهان,Soft Power,قدرت نرم,,,مجموعه‌ها: گروه/عامل ترکیبی اجتماعی/دولتی ×۴,«آب نرم‌ترین چیز است، اما در کوه و زمین نفوذ می‌کند.» لائوتسه,1,"Hidden Agenda
+Soft Power
+“Water is the softest thing, yet it can
+penetrate mountains and earth.”
+-Lao Tzu
+Sets:
+Mixed Social/Government
+Groups/Associates x 4",بحران‌ها، ص 5، خانهٔ 1,پیش‌نویس
+100,دستورکار پنهان,All Business,یکسره اقتصادی,,,مجموعه‌ها: تجاری ترکیبی (هر نوع) ×۴,«کارِ کسب‌وکار، سرشلوغی است.»,1,"Hidden Agenda
+All Business
+“The business of business is
+busyness.”
+Sets:
+Mixed Business (any) x 4",بحران‌ها، ص 5، خانهٔ 2,پیش‌نویس
+101,دستورکار پنهان,All-Seeing Empire,امپراتوری همه‌بین,,,مجموعه‌ها: رسانه ترکیبی (هر نوع) ×۳,«پول می‌دهی تا بفهمی واقعاً چه فکر می‌کنی.» ج. ر. «باب» دابز,1,"Hidden Agenda
+All-Seeing Empire
+“You’ll pay to know what you really
+think.”
+J.R. “Bob” Dobbs ™
+Sets:
+Mixed Media (any) x 3",بحران‌ها، ص 5، خانهٔ 3,پیش‌نویس
+102,دستورکار پنهان,Collector,مجموعه‌دار,,,"امتیاز در پایان بازی:
+۲+ برای هر گروه در پایگاه قدرت.
+۱+ برای هر عامل در پایگاه قدرت.",«باید همه‌شان را بگیرم.»,1,"Hidden Agenda
+Collector
+“Gotta catch ‘em all.”
+VPs:
++2 per Group in Power Base at game
+end.
++1 per Associate in Power Base at
+game end.",بحران‌ها، ص 5، خانهٔ 4,پیش‌نویس
+103,دستورکار پنهان,Coalition Builder,ائتلاف‌ساز,,,مجموعه‌ها: گروه/عامل ×۴، از ۴ ویژگی هرکدام ۱,«نمی‌توانند همهٔ ما را یک‌جا بگیرند.»,1,"Hidden Agenda
+Coalition Builder
+“They can’t get us all at once.”
+Sets:
+Groups/Associates x 4, 1 each of 4
+Keywords",بحران‌ها، ص 5، خانهٔ 5,پیش‌نویس
+104,دستورکار پنهان,Crisis-monger,بحران‌افروز,,,در پایان بازی، ۲+ امتیاز برای هر بحران (هر ویژگی‌ای) در ذخیره.,«وقتی تمام شد، از من تشکر می‌کنی.»,1,"Hidden Agenda
+Crisis-monger
+“You’ll thank me when it’s over.”
+VP:
++2 VP per Crisis (any Keyword) in
+Stash at game end.",بحران‌ها، ص 5، خانهٔ 6,پیش‌نویس
