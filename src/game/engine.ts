@@ -926,6 +926,9 @@ export function getLegalActions(state: GameState, playerId: number): PlayerActio
 
   // THREATEN (blocked by Political Tribalism Power Shift)
   if (!activePS.has('political_tribalism')) {
+    const minPop = isPres && player.popTokens > 0 ? 1 : 0;
+    const maxPop = player.popTokens;
+
     for (const target of state.players) {
       if (target.id === playerId || target.eliminated) continue;
       // Cannot Threaten El Presidente (§5.14)
@@ -941,21 +944,27 @@ export function getLegalActions(state: GameState, playerId: number): PlayerActio
           return d.keywords.includes(kw) || (lawAndDisorder && d.keywords.includes('Armed'));
         });
         if (eligible.length === 0) continue; // Attacker must exhaust at least 1 Group or Agent
-        // Target should have at least 1 card with kw to make threatening meaningful (still legal if target has none, though rule says "from any Group or Agent card that has the same keyword")
+        // Target should have at least 1 card with kw to make threatening meaningful
         const targetHasKw = target.powerBase.some((c) => getCardDef(c.cardId).keywords.includes(kw));
         if (!targetHasKw) continue;
 
-        const commit = eligible.slice(0, commsLimit).map((c) => c.uid);
-        const popSpend = isPres && player.popTokens > 0 ? 1 : 0;
-        actions.push({
-          type: 'THREATEN',
-          playerId,
-          targetPlayerId: target.id,
-          keyword: kw,
-          exhaustCardUids: commit,
-          popSpend,
-          isSecondAction: isSecond,
-        });
+        const maxCommit = Math.min(eligible.length, commsLimit);
+        const commitCounts = maxCommit > 1 ? [1, maxCommit] : [1];
+        for (const count of commitCounts) {
+          const commit = eligible.slice(0, count).map((c) => c.uid);
+          // Per §5.14: Attacker may spend ANY number of available Pop Tokens (min 1 if Presidente has Pop)
+          for (let popSpend = minPop; popSpend <= maxPop; popSpend++) {
+            actions.push({
+              type: 'THREATEN',
+              playerId,
+              targetPlayerId: target.id,
+              keyword: kw,
+              exhaustCardUids: commit,
+              popSpend,
+              isSecondAction: isSecond,
+            });
+          }
+        }
       }
     }
   }
@@ -968,19 +977,26 @@ export function getLegalActions(state: GameState, playerId: number): PlayerActio
     !state.players[state.presidenteId].eliminated
   ) {
     const coupCards = player.powerBase.filter((c) => !c.exhausted && getCardDef(c.cardId).assistsCoup);
-    if (coupCards.length > 0 || player.popTokens > 0) {
-      // Attacker must commit at least 1 coup-assisting card OR wait: rule says "Same procedure as Threaten", where "Attacker must exhaust at least one Group or Agent"
-      if (coupCards.length > 0) {
-        const commit = coupCards.slice(0, commsLimit).map((c) => c.uid);
-        actions.push({
-          type: 'COUP',
-          playerId,
-          targetPlayerId: state.presidenteId,
-          exhaustCardUids: commit,
-          popSpend: Math.min(player.popTokens, 1),
-          coupRewardChoice: 'self_vp_and_pop',
-          isSecondAction: isSecond,
-        });
+    if (coupCards.length > 0) {
+      const maxCommit = Math.min(coupCards.length, commsLimit);
+      const commitCounts = maxCommit > 1 ? [1, maxCommit] : [1];
+      const rewardChoices: Array<'self_vp_and_pop' | 'target_lose_vp'> = ['self_vp_and_pop', 'target_lose_vp'];
+      for (const count of commitCounts) {
+        const commit = coupCards.slice(0, count).map((c) => c.uid);
+        // Per §5.14: Attacker may spend ANY number of available Pop Tokens (0..player.popTokens)
+        for (let popSpend = 0; popSpend <= player.popTokens; popSpend++) {
+          for (const coupRewardChoice of rewardChoices) {
+            actions.push({
+              type: 'COUP',
+              playerId,
+              targetPlayerId: state.presidenteId,
+              exhaustCardUids: commit,
+              popSpend,
+              coupRewardChoice,
+              isSecondAction: isSecond,
+            });
+          }
+        }
       }
     }
   }
@@ -1050,18 +1066,16 @@ export function getLegalActions(state: GameState, playerId: number): PlayerActio
       });
     }
   }
-  // 6c. Free a Player Token from an Agent or redundant Group (respecting No suicides rule)
-  if (player.unassignedTokens === 0) {
-    for (const inst of player.powerBase) {
-      const def = getCardDef(inst.cardId);
-      if (def.type === 'Group' && ownedGroups.length <= 1) continue; // No suicides!
-      actions.push({
-        type: 'CONSOLIDATE',
-        playerId,
-        freeCardUids: [inst.uid],
-        isSecondAction: isSecond,
-      });
-    }
+  // 6c. Free a Player Token from ANY controlled Agent or non-last Group (§5.16, No suicides rule)
+  for (const inst of player.powerBase) {
+    const def = getCardDef(inst.cardId);
+    if (def.type === 'Group' && ownedGroups.length <= 1) continue; // No suicides!
+    actions.push({
+      type: 'CONSOLIDATE',
+      playerId,
+      freeCardUids: [inst.uid],
+      isSecondAction: isSecond,
+    });
   }
 
   // 7. PASS (§5.17) — always legal! (Note: Scoring Round cards in hand cannot be discarded — §5.0! So player must play SR before passing!)
@@ -1073,8 +1087,47 @@ export function getLegalActions(state: GameState, playerId: number): PlayerActio
   return actions;
 }
 
+const VALID_KEYWORDS: Set<Keyword> = new Set([
+  'Armed',
+  'Business',
+  'Criminal',
+  'Government',
+  'Media',
+  'Social',
+]);
+
+function hasDuplicateStrings(arr: string[]): boolean {
+  return new Set(arr).size !== arr.length;
+}
+
+function validateCardForThreatenOrCoup(
+  owner: PlayerState,
+  uid: string,
+  isCoup: boolean,
+  kw: Keyword | undefined,
+  lawAndDisorder: boolean,
+): string | null {
+  const card = owner.powerBase.find((c) => c.uid === uid);
+  if (!card) return `کارت انتخاب‌شده (${uid}) در پایگاه قدرت ${owner.name} وجود ندارد.`;
+  if (card.exhausted) return `کارت «${getCardDef(card.cardId).nameFa}» از قبل ازکارافتاده است.`;
+  const def = getCardDef(card.cardId);
+  if (isCoup) {
+    if (!def.assistsCoup) {
+      return `کارت «${def.nameFa}» پشتیبان کودتا نیست (§5.14).`;
+    }
+  } else {
+    if (!kw || !VALID_KEYWORDS.has(kw)) return 'ویژگی اعلام‌شده برای تهدید نامعتبر است.';
+    const eligible = def.keywords.includes(kw) || (lawAndDisorder && def.keywords.includes('Armed'));
+    if (!eligible) {
+      return `کارت «${def.nameFa}» ویژگی اعلام‌شده (${kw}) را ندارد (§5.14).`;
+    }
+  }
+  return null;
+}
+
 /**
- * Validate an action strictly against rules; returns Persian error string if illegal, or null if valid.
+ * Validate an action strictly and independently against all game rules (§5.11–§5.17, §7.1, §9.3).
+ * Returns Persian error string if illegal, or null if valid.
  */
 export function validateAction(state: GameState, action: PlayerAction): string | null {
   if (state.phase !== 'PLAYER_TURNS') {
@@ -1087,30 +1140,141 @@ export function validateAction(state: GameState, action: PlayerAction): string |
   if (state.activePlayerId !== action.playerId) return 'نوبت این بازیکن نیست (§5.1).';
 
   const activePS = getAllActivePowerShiftIds(state);
+  const lawAndDisorder = activePS.has('law_and_disorder');
+  const commsLimit = activePS.has('communications_failures') ? 2 : Infinity;
   const persDef = getCardDef(player.personalityId);
 
-  if (action.type === 'COUP') {
-    if (state.gameTurn === 1) return 'در دور اول بازی کودتا مجاز نیست (§3.0 / §5.14).';
-    if (action.playerId === state.presidenteId) return 'رئیس‌جمهور نمی‌تواند علیه خودش کودتا کند (§5.14).';
-    if (persDef.personalityNoCoup) return `${persDef.nameFa} اجازهٔ اقدام به کودتا ندارد.`;
-    if ((action.exhaustCardUids?.length ?? 0) === 0) return 'برای کودتا باید حداقل ۱ کارت پشتیبان کودتا از کار بیفتد (§5.14).';
-    return null;
+  if (action.isSecondAction && action.secondActionCost) {
+    if (action.secondActionCost === 'player_token' && player.unassignedTokens <= 0) {
+      return 'برای پرداخت هزینهٔ کنش دوم مهرهٔ نفوذ آزاد موجود نیست (§5.1).';
+    }
+    if (action.secondActionCost === 'pop_token' && player.popTokens <= 0) {
+      return 'برای پرداخت هزینهٔ کنش دوم مهرهٔ محبوبیت موجود نیست (§5.1).';
+    }
+    if (typeof action.secondActionCost === 'object') {
+      const ag = player.powerBase.find((c) => c.uid === (action.secondActionCost as { agentUid: string }).agentUid);
+      if (!ag || ag.exhausted || getCardDef(ag.cardId).agentControlled !== 'free_second_action') {
+        return 'عامل انتخاب‌شده برای کنش دوم رایگان معتبر یا آماده نیست (§5.13).';
+      }
+    }
   }
 
-  if (action.type === 'THREATEN') {
-    if (activePS.has('political_tribalism')) return 'تغییر موازنهٔ «قبیله‌گرایی سیاسی» تهدید را در این دور ممنوع کرده است.';
-    const target = state.players[action.targetPlayerId ?? -1];
-    if (!target || target.id === action.playerId) return 'هدف تهدید نامعتبر است.';
-    if (target.id === state.presidenteId) return 'نمی‌توان رئیس‌جمهور را تهدید کرد؛ فقط کودتا مجاز است (§5.14).';
-    if (target.passed && state.presidenteId !== action.playerId) {
-      return 'بازیکن کنارکشیده (Passed) را فقط رئیس‌جمهور می‌تواند تهدید کند (§5.14 / §5.17).';
+  if (action.type === 'COUP' || action.type === 'THREATEN') {
+    const isCoup = action.type === 'COUP';
+    let target: PlayerState | undefined;
+
+    if (isCoup) {
+      if (state.gameTurn === 1) return 'در دور اول بازی کودتا مجاز نیست (§3.0 / §5.14).';
+      if (action.playerId === state.presidenteId) return 'رئیس‌جمهور نمی‌تواند علیه خودش کودتا کند (§5.14).';
+      if (persDef.personalityNoCoup) return `${persDef.nameFa} اجازهٔ اقدام به کودتا ندارد.`;
+      target = state.players[state.presidenteId];
+      if (!target || target.eliminated) return 'رئیس‌جمهور هدف نامعتبر است.';
+      if (action.targetPlayerId !== undefined && action.targetPlayerId !== state.presidenteId) {
+        return 'کودتا فقط علیه رئیس‌جمهور فعلی مجاز است (§5.14).';
+      }
+    } else {
+      if (activePS.has('political_tribalism')) {
+        return 'تغییر موازنهٔ «قبیله‌گرایی سیاسی» تهدید را در این دور ممنوع کرده است.';
+      }
+      target = state.players[action.targetPlayerId ?? -1];
+      if (!target || target.eliminated || target.id === action.playerId) return 'هدف تهدید نامعتبر است.';
+      if (target.id === state.presidenteId) return 'نمی‌توان رئیس‌جمهور را تهدید کرد؛ فقط کودتا مجاز است (§5.14).';
+      if (target.passed && state.presidenteId !== action.playerId) {
+        return 'بازیکن کنارکشیده (Passed) را فقط رئیس‌جمهور می‌تواند تهدید کند (§5.14 / §5.17).';
+      }
+      if (!action.keyword || !VALID_KEYWORDS.has(action.keyword)) {
+        return 'ویژگی اعلام‌شده برای تهدید نامعتبر است (§5.14).';
+      }
     }
-    if ((action.exhaustCardUids?.length ?? 0) === 0) return 'مهاجم باید حداقل ۱ گروه یا عامل هم‌ویژگی از کار بیندازد (§5.14).';
+
+    // Validate attacker cards
+    const atkUids = action.exhaustCardUids ?? [];
+    if (atkUids.length === 0) {
+      return isCoup
+        ? 'برای کودتا باید حداقل ۱ کارت پشتیبان کودتا از کار بیفتد (§5.14).'
+        : 'مهاجم باید حداقل ۱ گروه یا عامل هم‌ویژگی از کار بیندازد (§5.14).';
+    }
+    if (hasDuplicateStrings(atkUids)) return 'کارت تکراری در فهرست مهاجم مجاز نیست.';
+    if (atkUids.length > commsLimit) {
+      return 'در اثر تغییر موازنهٔ «اختلال ارتباطات»، حداکثر ۲ گروه یا عامل در هر طرف تهدید یا کودتا مجاز است (§9.3).';
+    }
+    for (const uid of atkUids) {
+      const cardErr = validateCardForThreatenOrCoup(player, uid, isCoup, action.keyword, lawAndDisorder);
+      if (cardErr) return cardErr;
+    }
+
+    // Validate attacker popSpend
+    const rawPop = action.popSpend ?? (isCoup ? 0 : state.presidenteId === player.id && player.popTokens > 0 ? 1 : 0);
+    if (!Number.isInteger(rawPop) || rawPop < 0 || rawPop > player.popTokens) {
+      return `تعداد مهرهٔ محبوبیت مهاجم (${rawPop}) نامعتبر است؛ موجودی: ${player.popTokens} (§5.14).`;
+    }
+    if (!isCoup && state.presidenteId === player.id && player.popTokens > 0 && rawPop < 1) {
+      return 'رئیس‌جمهور برای تهدید دیگران باید حداقل ۱ مهرهٔ محبوبیت خرج کند (§5.14 / §7.1).';
+    }
+
+    // Validate optional explicit defender cards & popSpend
+    let defCardCount = 0;
+    if (action.defenderExhaustUids !== undefined) {
+      if (hasDuplicateStrings(action.defenderExhaustUids)) return 'کارت تکراری در فهرست مدافع مجاز نیست.';
+      if (action.defenderExhaustUids.length > commsLimit) {
+        return 'در اثر تغییر موازنهٔ «اختلال ارتباطات»، مدافع نیز حداکثر ۲ گروه یا عامل می‌تواند درگیر کند (§9.3).';
+      }
+      for (const uid of action.defenderExhaustUids) {
+        const cardErr = validateCardForThreatenOrCoup(target, uid, isCoup, action.keyword, lawAndDisorder);
+        if (cardErr) return cardErr;
+      }
+      defCardCount = action.defenderExhaustUids.length;
+    }
+    if (action.defenderPopSpend !== undefined) {
+      if (
+        !Number.isInteger(action.defenderPopSpend) ||
+        action.defenderPopSpend < 0 ||
+        action.defenderPopSpend > target.popTokens
+      ) {
+        return `تعداد مهرهٔ محبوبیت مدافع (${action.defenderPopSpend}) نامعتبر است؛ موجودی: ${target.popTokens} (§5.14).`;
+      }
+    }
+
+    // Validate optional explicit Help Thy Neighbor assists
+    if (action.helpThyNeighborAssists !== undefined) {
+      if (action.helpThyNeighborAssists.length > 0 && !activePS.has('help_thy_neighbor')) {
+        return 'تغییر موازنهٔ «به همسایه‌ات کمک کن» در این دور فعال نیست (§9.3).';
+      }
+      const seenHelpers = new Set<number>();
+      let totalAssistCards = 0;
+      for (const assist of action.helpThyNeighborAssists) {
+        if (seenHelpers.has(assist.playerId)) return 'بازیکن یاور تکراری مجاز نیست.';
+        seenHelpers.add(assist.playerId);
+        const helper = state.players[assist.playerId];
+        if (!helper || helper.eliminated || helper.id === player.id || helper.id === target.id) {
+          return 'بازیکن یاور برای «به همسایه‌ات کمک کن» نامعتبر است.';
+        }
+        if (hasDuplicateStrings(assist.exhaustCardUids)) return 'کارت تکراری در فهرست یاور مجاز نیست.';
+        for (const uid of assist.exhaustCardUids) {
+          const cardErr = validateCardForThreatenOrCoup(helper, uid, isCoup, action.keyword, lawAndDisorder);
+          if (cardErr) return cardErr;
+        }
+        totalAssistCards += assist.exhaustCardUids.length;
+      }
+      if (defCardCount + totalAssistCards > commsLimit) {
+        return 'در اثر «اختلال ارتباطات»، مجموع کارت‌های سمت دفاع (شامل یاوران) نمی‌تواند از ۲ بیشتر شود (§9.3).';
+      }
+    }
     return null;
   }
 
   if (action.type === 'TAKE_CONTROL') {
     if (player.unassignedTokens <= 0) return 'برای کنترل کارت جدید حداقل ۱ مهرهٔ نفوذ آزاد لازم است (§5.11).';
+    if (action.source !== 'hand' && action.source !== 'agora') {
+      return 'منبع کارت برای کنترل نامعتبر است (§5.11).';
+    }
+    const zone = action.source === 'hand' ? player.hand : state.agoraCards;
+    const found = zone.find((c) => c.uid === action.cardUid);
+    if (!found) return 'کارت انتخاب‌شده در دست یا میدان یافت نشد (§5.11).';
+    const d = getCardDef(found.cardId);
+    if (d.type !== 'Group' && d.type !== 'Agent') {
+      return 'فقط کارت‌های گروه یا عامل قابل کنترل در پایگاه قدرت هستند (§5.11).';
+    }
     return null;
   }
 
@@ -1121,14 +1285,187 @@ export function validateAction(state: GameState, action: PlayerAction): string |
     if (cr.tokens.length >= getMaxCrisisContributions(state)) {
       return `سقف مشارکت این بحران (${getMaxCrisisContributions(state)} مهره) پر شده است (§5.12).`;
     }
+
+    const cDef = getCardDef(cr.card.cardId);
+    const modes =
+      (action.usePresidenteFree ? 1 : 0) +
+      (action.usePersonalityFree ? 1 : 0) +
+      (action.useAgentFreeUid ? 1 : 0);
+    if (modes > 1) return 'در هر مشارکت فقط از یک روش پرداخت/توانایی رایگان می‌توان استفاده کرد.';
+
+    if (action.usePresidenteFree) {
+      if (state.presidenteId !== player.id) return 'فقط رئیس‌جمهور می‌تواند از توانایی رایگان کارت ریاست‌جمهوری استفاده کند (§7.1).';
+      if (state.presidenteCardExhausted || player.presidenteContributionUsedThisTurn) {
+        return 'توانایی مشارکت رایگان رئیس‌جمهور در این دور مصرف شده است (§7.1).';
+      }
+      return null;
+    }
+
+    if (action.usePersonalityFree) {
+      if (player.personalityAbilityUsedThisTurn) return 'توانایی شخصیت در این دور قبلاً مصرف شده است.';
+      if (
+        persDef.personalityAbility?.kind !== 'free_contribution' ||
+        !cDef.keywords.includes(persDef.personalityAbility.keyword)
+      ) {
+        return 'شخصیت شما توانایی مشارکت رایگان در این بحران را ندارد.';
+      }
+      return null;
+    }
+
+    if (action.useAgentFreeUid) {
+      const ag = player.powerBase.find((c) => c.uid === action.useAgentFreeUid);
+      if (!ag || ag.exhausted) return 'عامل انتخاب‌شده در پایگاه قدرت آماده نیست (§5.13).';
+      const aDef = getCardDef(ag.cardId);
+      if (
+        !isAffiliated(player, aDef) ||
+        aDef.agentAffiliated?.kind !== 'free_contribution' ||
+        !cDef.keywords.includes(aDef.agentAffiliated.keyword)
+      ) {
+        return `عامل «${aDef.nameFa}» وابسته و واجد شرایط مشارکت رایگان در این بحران نیست (§5.13).`;
+      }
+      return null;
+    }
+
+    // Standard contribution: must exhaust EXACTLY keyNumber distinct unexhausted matching cards
+    const exhaustUids = action.exhaustCardUids ?? [];
+    const need = cDef.keyNumber ?? 1;
+    if (hasDuplicateStrings(exhaustUids)) return 'کارت تکراری برای مشارکت در بحران مجاز نیست (§5.12).';
+    if (exhaustUids.length !== need) {
+      return `تعداد کارت‌های ازکارافتاده (${exhaustUids.length}) باید دقیقاً برابر عدد کلیدی بحران (${need}) باشد (§5.12).`;
+    }
+    for (const uid of exhaustUids) {
+      const card = player.powerBase.find((c) => c.uid === uid);
+      if (!card) return 'کارت انتخاب‌شده برای مشارکت در پایگاه قدرت بازیکن نیست.';
+      if (card.exhausted) return `کارت «${getCardDef(card.cardId).nameFa}» از قبل ازکارافتاده است.`;
+      const d = getCardDef(card.cardId);
+      if (!d.keywords.some((kw) => cDef.keywords.includes(kw))) {
+        return `کارت «${d.nameFa}» هیچ ویژگی مشترکی با بحران «${cDef.nameFa}» ندارد (§5.12).`;
+      }
+    }
+    return null;
+  }
+
+  if (action.type === 'IMMEDIATE_RESOLVE_CRISIS') {
+    const cr = state.agoraCrises.find((c) => c.card.uid === action.crisisUid);
+    if (!cr) return 'این بحران در میدان وجود ندارد.';
+    const cDef = getCardDef(cr.card.cardId);
+    if (action.freeImmediateResolve) {
+      if (
+        persDef.personalityAbility?.kind !== 'free_immediate_resolve' ||
+        !cDef.keywords.includes(persDef.personalityAbility.keyword)
+      ) {
+        return 'شخصیت شما توانایی حل فوری رایگان این بحران را ندارد.';
+      }
+    } else if (player.unassignedTokens <= 0 && player.popTokens <= 0) {
+      return 'برای حل فوری بحران حداقل ۱ مهرهٔ نفوذ آزاد یا محبوبیت لازم است (§5.12).';
+    }
+    return null;
+  }
+
+  if (action.type === 'USE_AGENT_AFFILIATED') {
+    const ag = player.powerBase.find((c) => c.uid === action.cardUid);
+    if (!ag || ag.exhausted) return 'عامل انتخاب‌شده در پایگاه قدرت آماده نیست (§5.13).';
+    const aDef = getCardDef(ag.cardId);
+    if (!isAffiliated(player, aDef) || !aDef.agentAffiliated) {
+      return `عامل «${aDef.nameFa}» وابسته به شخصیت بازیکن نیست (§5.13).`;
+    }
+    const aff = aDef.agentAffiliated;
+    if (aff.kind === 'remove_control') {
+      const victim = state.players[action.targetPlayerId ?? -1];
+      if (!victim || victim.id === player.id) return 'هدف برداشتن کنترل نامعتبر است.';
+      const targetCard = victim.powerBase.find((c) => c.uid === action.targetCardUid);
+      if (!targetCard || !getCardDef(targetCard.cardId).keywords.includes(aff.keyword)) {
+        return 'کارت هدف در پایگاه قدرت رقیب دارای ویژگی لازم نیست.';
+      }
+    } else if (aff.kind === 'recover_discard') {
+      if (player.unassignedTokens <= 0) return 'برای بازیابی کارت از دورریخته‌ها حداقل ۱ مهرهٔ نفوذ آزاد لازم است (§5.13).';
+      const dCard = state.discardPile.find((c) => c.uid === action.targetCardUid);
+      if (!dCard) return 'کارت هدف در دستهٔ دورریخته‌ها نیست.';
+      const dDef = getCardDef(dCard.cardId);
+      if ((dDef.type !== 'Group' && dDef.type !== 'Agent') || !dDef.keywords.includes(aff.keyword)) {
+        return 'کارت دورریخته واجد شرایط بازیابی نیست.';
+      }
+    }
+    return null;
+  }
+
+  if (action.type === 'USE_PERSONALITY_ABILITY') {
+    if (player.personalityAbilityUsedThisTurn) return 'توانایی شخصیت در این دور قبلاً مصرف شده است.';
+    const ab = persDef.personalityAbility;
+    if (!ab) return 'این شخصیت توانایی فعال ندارد.';
+    if (ab.kind === 'take_control_with_pop') {
+      if (player.popTokens <= 0 || player.unassignedTokens <= 0) {
+        return 'برای استفاده از این توانایی حداقل ۱ مهرهٔ محبوبیت و ۱ مهرهٔ نفوذ آزاد لازم است.';
+      }
+      const zone =
+        action.targetPlayerId !== undefined
+          ? state.players[action.targetPlayerId]?.powerBase
+          : state.agoraCards;
+      const targetCard = zone?.find((c) => c.uid === action.targetCardUid);
+      if (!targetCard) return 'کارت هدف یافت نشد.';
+      const d = getCardDef(targetCard.cardId);
+      if ((d.type !== 'Group' && d.type !== 'Agent') || !d.keywords.includes(ab.keyword)) {
+        return 'کارت هدف واجد شرایط توانایی شخصیت نیست.';
+      }
+    } else if (ab.kind === 'remove_coup_assist') {
+      const victim = state.players[action.targetPlayerId ?? -1];
+      if (!victim || victim.id === player.id) return 'هدف برداشتن کنترل نامعتبر است.';
+      const targetCard = victim.powerBase.find((c) => c.uid === action.targetCardUid);
+      if (!targetCard || !getCardDef(targetCard.cardId).assistsCoup) {
+        return 'کارت هدف پشتیبان کودتا نیست.';
+      }
+    }
+    return null;
+  }
+
+  if (action.type === 'PLAY_SCORING_ROUND') {
+    const card = player.hand.find((c) => c.uid === action.cardUid);
+    if (!card) return 'کارت امتیازشماری در دست بازیکن نیست (§5.15).';
+    const def = getCardDef(card.cardId);
+    if (def.type !== 'ScoringRound') return 'این کارت امتیازشماری نیست (§5.15).';
+    if (action.ignoredKeyword && !(def.scoringKeywords ?? []).includes(action.ignoredKeyword)) {
+      return 'ویژگی انتخاب‌شده برای نادیده‌گرفتن روی این کارت امتیازشماری وجود ندارد (§8.2).';
+    }
+    return null;
+  }
+
+  if (action.type === 'PLAY_STASH_CRISIS') {
+    const card = player.stash.find((c) => c.uid === action.cardUid);
+    if (!card || getCardDef(card.cardId).type !== 'Crisis') {
+      return 'بحران انتخاب‌شده در ذخیرهٔ بازیکن وجود ندارد (§5.15).';
+    }
     return null;
   }
 
   if (action.type === 'CONSOLIDATE') {
+    const freeUids = action.freeCardUids ?? [];
+    if (hasDuplicateStrings(freeUids)) return 'کارت تکراری برای آزاد کردن مهره مجاز نیست.';
+    for (const uid of freeUids) {
+      if (!player.powerBase.some((c) => c.uid === uid)) {
+        return 'کارت انتخاب‌شده برای آزاد کردن مهره در پایگاه قدرت بازیکن نیست (§5.16).';
+      }
+    }
+    if (action.discardGroupUid) {
+      if (freeUids.includes(action.discardGroupUid)) {
+        return 'یک گروه نمی‌تواند هم‌زمان هم آزاد و هم دور ریخته شود.';
+      }
+      const grp = player.powerBase.find((c) => c.uid === action.discardGroupUid);
+      if (!grp || getCardDef(grp.cardId).type !== 'Group') {
+        return 'فقط کارت‌های گروه در پایگاه قدرت برای گرفتن مهره قابل دور ریختن هستند (§5.16).';
+      }
+      if (player.poolTokens <= 0) return 'مهرهٔ اضافی در بانک باقی نمانده است (§5.16).';
+    }
+    if (action.stashHiddenAgendaUid) {
+      const arr = action.stashSource === 'agora' ? state.agoraCards : player.hand;
+      const ha = arr.find((c) => c.uid === action.stashHiddenAgendaUid);
+      if (!ha || getCardDef(ha.cardId).type !== 'HiddenAgenda') {
+        return 'دستورکار پنهان انتخاب‌شده در دست یا میدان یافت نشد (§5.16).';
+      }
+    }
     const groupCount = player.powerBase.filter((c) => getCardDef(c.cardId).type === 'Group').length;
     const losingGroups =
       (action.discardGroupUid && player.powerBase.some((c) => c.uid === action.discardGroupUid && getCardDef(c.cardId).type === 'Group') ? 1 : 0) +
-      (action.freeCardUids ?? []).filter((uid) => player.powerBase.some((c) => c.uid === uid && getCardDef(c.cardId).type === 'Group')).length;
+      freeUids.filter((uid) => player.powerBase.some((c) => c.uid === uid && getCardDef(c.cardId).type === 'Group')).length;
     if (groupCount - losingGroups <= 0 && losingGroups > 0) {
       return 'قاعدهٔ منع خودکشی (§5.16): بازیکن نمی‌تواند آخرین گروه خود را داوطلبانه رها کند.';
     }
@@ -1683,7 +2020,21 @@ export function finalizeGame(
 }
 
 /**
- * Helper for defender AI response during Threaten/Coup (§5.14).
+ * Exact probability that Defender wins or ties (defForce + d6 >= atkForce + d6).
+ */
+export function defenseHoldProbability(atkForce: number, defForce: number): number {
+  let wins = 0;
+  for (let a = 1; a <= 6; a++) {
+    for (let d = 1; d <= 6; d++) {
+      if (defForce + d >= atkForce + a) wins += 1;
+    }
+  }
+  return wins / 36;
+}
+
+/**
+ * Tactical defender choice across ALL valid (cardCount, popSpend) options (§5.14).
+ * Respects explicit action.defenderExhaustUids / action.defenderPopSpend when provided.
  */
 function chooseDefenderResponse(
   state: GameState,
@@ -1691,16 +2042,143 @@ function chooseDefenderResponse(
   eligibleCards: CardInstance[],
   commsLimit: number,
   isCoup: boolean,
+  atkForce: number,
+  explicitCardUids?: string[],
+  explicitPopSpend?: number,
 ): { exhaustCards: CardInstance[]; popSpend: number } {
-  const commit = eligibleCards.slice(0, commsLimit);
-  // Defender spends Pop if threatened seriously or defending El Presidente against Coup
-  let popSpend = 0;
-  if (isCoup && defender.popTokens > 0) {
-    popSpend = Math.min(defender.popTokens, 2);
-  } else if (defender.popTokens > 1) {
-    popSpend = 1;
+  const maxCards = Math.min(eligibleCards.length, commsLimit);
+  const chosenCards: CardInstance[] | null =
+    explicitCardUids !== undefined
+      ? explicitCardUids
+          .map((uid) => defender.powerBase.find((c) => c.uid === uid))
+          .filter((c): c is CardInstance => Boolean(c))
+      : null;
+
+  if (chosenCards !== null && explicitPopSpend !== undefined) {
+    return { exhaustCards: chosenCards, popSpend: explicitPopSpend };
   }
-  return { exhaustCards: commit, popSpend };
+
+  const baseBonus = isCoup ? 1 : 0; // El Presidente card grants +1 defensive Force in Coups (§7.1)
+  const arch = defender.archetype;
+  // Stake value of successfully holding off attack (high for keeping El Presidente office!)
+  const holdValue = isCoup
+    ? arch === 'opportunist'
+      ? 24
+      : arch === 'coalition'
+        ? 18
+        : 20
+    : defender.powerBase.length <= 2
+      ? 20
+      : arch === 'economic'
+        ? 12
+        : 14;
+  // Opportunity cost of committing cards vs Pop tokens (Pop is scarcer & worth wildcards at game end)
+  const cardCost = arch === 'economic' ? 1.8 : 1.4;
+  const popCost = arch === 'economic' ? 3.8 : arch === 'disruptor' ? 2.6 : 3.2;
+
+  const cardCounts = chosenCards !== null ? [chosenCards.length] : Array.from({ length: maxCards + 1 }, (_, i) => i);
+  const popOptions =
+    explicitPopSpend !== undefined
+      ? [explicitPopSpend]
+      : Array.from({ length: defender.popTokens + 1 }, (_, i) => i);
+
+  let bestScore = -Infinity;
+  let bestCount = chosenCards !== null ? chosenCards.length : maxCards;
+  let bestPop = explicitPopSpend ?? 0;
+
+  for (const cCount of cardCounts) {
+    for (const pSpend of popOptions) {
+      const defForce = cCount + pSpend + baseBonus;
+      const pHold = defenseHoldProbability(atkForce, defForce);
+      // Defender gains +1 Pop when holding off an attack, so net popCost offsets that slightly
+      const utility = pHold * holdValue - cCount * cardCost - pSpend * popCost;
+      if (utility > bestScore) {
+        bestScore = utility;
+        bestCount = cCount;
+        bestPop = pSpend;
+      }
+    }
+  }
+
+  return {
+    exhaustCards: chosenCards !== null ? chosenCards : eligibleCards.slice(0, bestCount),
+    popSpend: bestPop,
+  };
+}
+
+/**
+ * Evaluate which other players assist the Defender under "Help Thy Neighbor" (§9.3).
+ * Any non-eliminated player (excluding attacker & defender) may exhaust 1 or more eligible cards.
+ * Honors explicit assists plan when supplied by caller/test.
+ */
+export function chooseHelpThyNeighborAssists(
+  state: GameState,
+  attackerId: number,
+  defenderId: number,
+  kw: Keyword | undefined,
+  isCoup: boolean,
+  defCardCount: number,
+  commsLimit: number,
+  lawAndDisorder: boolean,
+  explicitAssists?: Array<{ playerId: number; exhaustCardUids: string[] }>,
+): Array<{ playerId: number; cards: CardInstance[] }> {
+  if (explicitAssists !== undefined) {
+    return explicitAssists
+      .map((a) => ({
+        playerId: a.playerId,
+        cards: a.exhaustCardUids
+          .map((uid) => state.players[a.playerId]?.powerBase.find((c) => c.uid === uid))
+          .filter((c): c is CardInstance => Boolean(c)),
+      }))
+      .filter((a) => a.cards.length > 0);
+  }
+
+  const attacker = state.players[attackerId];
+  const defender = state.players[defenderId];
+  const leaderVp = Math.max(...state.players.filter((p) => !p.eliminated).map((p) => p.vp));
+  let remainingCommsSlots = Math.max(0, commsLimit - defCardCount);
+  const result: Array<{ playerId: number; cards: CardInstance[] }> = [];
+
+  for (const helper of state.players) {
+    if (helper.id === attackerId || helper.id === defenderId || helper.eliminated) continue;
+    if (remainingCommsSlots <= 0) break;
+
+    const eligible = helper.powerBase.filter((c) => {
+      if (c.exhausted) return false;
+      const d = getCardDef(c.cardId);
+      return isCoup
+        ? Boolean(d.assistsCoup)
+        : Boolean(kw && (d.keywords.includes(kw) || (lawAndDisorder && d.keywords.includes('Armed'))));
+    });
+    if (eligible.length === 0) continue;
+
+    // Decide how many eligible cards this helper commits (ANY archetype can help!)
+    const attackerIsLeader = attacker.vp === leaderVp && attacker.vp > defender.vp;
+    const defenderIsLeader = defender.vp === leaderVp && defender.vp > helper.vp + 4;
+    let desired = 0;
+
+    if (helper.archetype === 'coalition') {
+      // Coalition builder eagerly defends neighbors with up to all eligible cards needed
+      desired = defenderIsLeader ? 1 : Math.min(eligible.length, 3);
+    } else if (helper.archetype === 'opportunist') {
+      // Opportunist assists to block the leader or farm Pop tokens when cheap
+      desired = attackerIsLeader ? Math.min(eligible.length, 2) : helper.popTokens <= 1 && !defenderIsLeader ? 1 : 0;
+    } else if (helper.archetype === 'economic') {
+      // Economic player farms the +1 Pop reward (especially when low on Pop or holding spare cards)
+      desired = !defenderIsLeader && (helper.popTokens <= 2 || eligible.length >= 2) ? Math.min(eligible.length, 2) : 0;
+    } else if (helper.archetype === 'disruptor') {
+      // Disruptor enjoys spoiling the attacker's Threaten/Coup, especially against the leader
+      desired = attackerIsLeader || !isCoup ? Math.min(eligible.length, 2) : 1;
+    }
+
+    const commitCount = Math.min(desired, eligible.length, remainingCommsSlots);
+    if (commitCount > 0) {
+      result.push({ playerId: helper.id, cards: eligible.slice(0, commitCount) });
+      remainingCommsSlots -= commitCount;
+    }
+  }
+
+  return result;
 }
 
 /**
@@ -1946,7 +2424,16 @@ export function applyPlayerAction(
         const d = getCardDef(c.cardId);
         return d.keywords.includes(kw) || (lawAndDisorder && d.keywords.includes('Armed'));
       });
-      const defResp = chooseDefenderResponse(state, target, defEligible, commsLimit, false);
+      const defResp = chooseDefenderResponse(
+        state,
+        target,
+        defEligible,
+        commsLimit,
+        false,
+        atkForce,
+        action.defenderExhaustUids,
+        action.defenderPopSpend,
+      );
       for (const c of defResp.exhaustCards) {
         c.exhausted = true;
         involvedCardIds.push(c.cardId);
@@ -1954,18 +2441,32 @@ export function applyPlayerAction(
       losePopTokens(state, target, defResp.popSpend);
       let defForce = defResp.exhaustCards.length + defResp.popSpend;
 
-      // Optional Power Shift: Help Thy Neighbor (§9.3)
+      // Optional Power Shift: Help Thy Neighbor (§9.3) — any eligible player may assist with 1+ cards
       const assists: Array<{ playerId: number; bonus: number }> = [];
       if (activePS.has('help_thy_neighbor')) {
-        for (const helper of state.players) {
-          if (helper.id === player.id || helper.id === target.id || helper.eliminated) continue;
-          const hCard = helper.powerBase.find((c) => !c.exhausted && getCardDef(c.cardId).keywords.includes(kw));
-          if (hCard && helper.archetype === 'coalition') {
-            hCard.exhausted = true;
-            defForce += 1;
-            assists.push({ playerId: helper.id, bonus: 1 });
-            stateDiffFa.push(`یاری همسایه: ${helper.name} ۱ کارت از کار انداخت تا به دفاع ${target.name} کمک کند`);
+        const helperPlans = chooseHelpThyNeighborAssists(
+          state,
+          player.id,
+          target.id,
+          kw,
+          false,
+          defResp.exhaustCards.length,
+          commsLimit,
+          lawAndDisorder,
+          action.helpThyNeighborAssists,
+        );
+        for (const hp of helperPlans) {
+          for (const c of hp.cards) {
+            c.exhausted = true;
+            involvedCardIds.push(c.cardId);
           }
+          const bonus = hp.cards.length;
+          defForce += bonus;
+          assists.push({ playerId: hp.playerId, bonus });
+          const helperName = state.players[hp.playerId].name;
+          stateDiffFa.push(
+            `یاری همسایه: ${helperName} ${bonus} کارت از کار انداخت تا به دفاع ${target.name} کمک کند`,
+          );
         }
       }
 
@@ -2025,7 +2526,16 @@ export function applyPlayerAction(
       const atkForce = atkCards.length + atkPop;
 
       const defEligible = target.powerBase.filter((c) => !c.exhausted && getCardDef(c.cardId).assistsCoup);
-      const defResp = chooseDefenderResponse(state, target, defEligible, commsLimit, true);
+      const defResp = chooseDefenderResponse(
+        state,
+        target,
+        defEligible,
+        commsLimit,
+        true,
+        atkForce,
+        action.defenderExhaustUids,
+        action.defenderPopSpend,
+      );
       for (const c of defResp.exhaustCards) {
         c.exhausted = true;
         involvedCardIds.push(c.cardId);
@@ -2035,14 +2545,29 @@ export function applyPlayerAction(
 
       const assists: Array<{ playerId: number; bonus: number }> = [];
       if (activePS.has('help_thy_neighbor')) {
-        for (const helper of state.players) {
-          if (helper.id === player.id || helper.id === target.id || helper.eliminated) continue;
-          const hCard = helper.powerBase.find((c) => !c.exhausted && getCardDef(c.cardId).assistsCoup);
-          if (hCard && helper.archetype === 'coalition') {
-            hCard.exhausted = true;
-            defForce += 1;
-            assists.push({ playerId: helper.id, bonus: 1 });
+        const helperPlans = chooseHelpThyNeighborAssists(
+          state,
+          player.id,
+          target.id,
+          undefined,
+          true,
+          defResp.exhaustCards.length,
+          commsLimit,
+          lawAndDisorder,
+          action.helpThyNeighborAssists,
+        );
+        for (const hp of helperPlans) {
+          for (const c of hp.cards) {
+            c.exhausted = true;
+            involvedCardIds.push(c.cardId);
           }
+          const bonus = hp.cards.length;
+          defForce += bonus;
+          assists.push({ playerId: hp.playerId, bonus });
+          const helperName = state.players[hp.playerId].name;
+          stateDiffFa.push(
+            `یاری همسایه: ${helperName} ${bonus} کارت از کار انداخت تا به دفاع رئیس‌جمهور (${target.name}) کمک کند`,
+          );
         }
       }
 

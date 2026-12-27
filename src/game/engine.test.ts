@@ -16,6 +16,7 @@ import {
   applyPlayerAction,
   createGame,
   createSnapshot,
+  getLegalActions,
   MAX_PLAYER_TOKENS,
   playerCrisisTokensCount,
   restoreFromSnapshot,
@@ -328,3 +329,246 @@ test('Full 4-AI match completes cleanly across 5 seeds with 14-token invariant i
     assert.ok(s.winnerId !== undefined && s.winnerId >= 0 && s.winnerId < 4, 'Winner ID invalid');
   }
 });
+
+test('Strict validateAction enforces card eligibility, Crisis keyNumber, Pop bounds, and Communications Failures (§5.12, §5.14, §9.3)', () => {
+  const s = createGame('strict-validate');
+  s.gameTurn = 2;
+  s.activePlayerId = 0;
+  s.presidenteId = 1;
+  s.players[0].personalityId = 'per-emilia';
+  s.players[0].popTokens = 2;
+  s.players[0].unassignedTokens = 3;
+  s.players[0].powerBase = [
+    { uid: 'b1', cardId: 'grp-mercantile-bank', exhausted: false }, // Business, NOT assistsCoup
+    { uid: 'a1', cardId: 'grp-3rd-infantry', exhausted: false },    // Armed/Gov, assistsCoup
+    { uid: 'a2', cardId: 'grp-22nd-airborne', exhausted: false },   // Armed/Gov, assistsCoup
+    { uid: 'a3', cardId: 'grp-national-guard', exhausted: false },  // Armed/Gov, assistsCoup
+    { uid: 'ex', cardId: 'grp-grupo-mendez', exhausted: true },       // Business, EXHAUSTED
+  ];
+  s.players[1].popTokens = 2;
+  s.players[1].powerBase = [
+    { uid: 'd1', cardId: 'grp-national-militia', exhausted: false },
+  ];
+  s.players[2].popTokens = 2;
+  s.players[2].powerBase = [
+    { uid: 't1', cardId: 'grp-virbanco', exhausted: false }, // Business, Gov
+  ];
+
+  // COUP with non-assistsCoup card MUST fail
+  assert.ok(
+    validateAction(s, {
+      type: 'COUP',
+      playerId: 0,
+      targetPlayerId: 1,
+      exhaustCardUids: ['b1'],
+    }) !== null,
+  );
+
+  // COUP with invalid popSpend (> popTokens) MUST fail
+  assert.ok(
+    validateAction(s, {
+      type: 'COUP',
+      playerId: 0,
+      targetPlayerId: 1,
+      exhaustCardUids: ['a1'],
+      popSpend: 5,
+    }) !== null,
+  );
+
+  // THREATEN with wrong keyword card MUST fail
+  assert.ok(
+    validateAction(s, {
+      type: 'THREATEN',
+      playerId: 0,
+      targetPlayerId: 2,
+      keyword: 'Business',
+      exhaustCardUids: ['a1'], // Armed/Gov, NOT Business
+    }) !== null,
+  );
+
+  // THREATEN with exhausted card MUST fail
+  assert.ok(
+    validateAction(s, {
+      type: 'THREATEN',
+      playerId: 0,
+      targetPlayerId: 2,
+      keyword: 'Business',
+      exhaustCardUids: ['ex'],
+    }) !== null,
+  );
+
+  // Communications Failures: >2 cards on COUP attack MUST fail
+  const sComms = structuredClone(s);
+  sComms.activePowerShifts = [{ uid: 'ps-cf', cardId: 'ps-comms-failures', exhausted: false }];
+  assert.ok(
+    validateAction(sComms, {
+      type: 'COUP',
+      playerId: 0,
+      targetPlayerId: 1,
+      exhaustCardUids: ['a1', 'a2', 'a3'],
+    }) !== null,
+  );
+  // 2 cards is legal
+  assert.equal(
+    validateAction(sComms, {
+      type: 'COUP',
+      playerId: 0,
+      targetPlayerId: 1,
+      exhaustCardUids: ['a1', 'a2'],
+      popSpend: 2,
+    }),
+    null,
+  );
+  // Combined defender (1) + Help Thy Neighbor assists (2) = 3 > 2 MUST fail under Communications Failures
+  sComms.activePowerShifts.push({ uid: 'ps-htn', cardId: 'ps-help-thy-neighbor', exhausted: false });
+  sComms.players[2].powerBase = [
+    { uid: 'h2a', cardId: 'grp-vado-family', exhausted: false },
+    { uid: 'h2b', cardId: 'grp-golden-cartel', exhausted: false },
+  ];
+  assert.ok(
+    validateAction(sComms, {
+      type: 'COUP',
+      playerId: 0,
+      targetPlayerId: 1,
+      exhaustCardUids: ['a1', 'a2'],
+      defenderExhaustUids: ['d1'],
+      helpThyNeighborAssists: [{ playerId: 2, exhaustCardUids: ['h2a', 'h2b'] }],
+    }) !== null,
+  );
+
+  // CONTRIBUTE_CRISIS: wrong count, wrong keyword, duplicate UIDs MUST fail
+  const sCr = structuredClone(s);
+  sCr.agoraCrises = [
+    { card: { uid: 'cr-sec', cardId: 'crs-security-budget', exhausted: false }, tokens: [] }, // Armed/Gov, key=2
+  ];
+  assert.ok(
+    validateAction(sCr, {
+      type: 'CONTRIBUTE_CRISIS',
+      playerId: 0,
+      crisisUid: 'cr-sec',
+      exhaustCardUids: ['a1'], // only 1 < keyNumber 2
+    }) !== null,
+  );
+  assert.ok(
+    validateAction(sCr, {
+      type: 'CONTRIBUTE_CRISIS',
+      playerId: 0,
+      crisisUid: 'cr-sec',
+      exhaustCardUids: ['a1', 'b1'], // b1 is Business, no Armed/Gov
+    }) !== null,
+  );
+  assert.ok(
+    validateAction(sCr, {
+      type: 'CONTRIBUTE_CRISIS',
+      playerId: 0,
+      crisisUid: 'cr-sec',
+      exhaustCardUids: ['a1', 'a1'], // duplicate
+    }) !== null,
+  );
+  assert.equal(
+    validateAction(sCr, {
+      type: 'CONTRIBUTE_CRISIS',
+      playerId: 0,
+      crisisUid: 'cr-sec',
+      exhaustCardUids: ['a1', 'a2'],
+    }),
+    null,
+  );
+});
+
+test('Help Thy Neighbor (§9.3) allows any non-coalition player to assist with multiple cards', () => {
+  const s = createGame('htn-check');
+  s.gameTurn = 2;
+  s.activePlayerId = 0; // opportunist
+  s.presidenteId = 1;   // coalition
+  s.activePowerShifts = [{ uid: 'ps-htn', cardId: 'ps-help-thy-neighbor', exhausted: false }];
+  s.players[0].popTokens = 0;
+  s.players[0].powerBase = [
+    { uid: 'atk1', cardId: 'grp-3rd-infantry', exhausted: false },
+  ];
+  s.players[1].popTokens = 0;
+  s.players[1].powerBase = [
+    { uid: 'def1', cardId: 'grp-national-militia', exhausted: false },
+  ];
+  // Player 2 (economic) & Player 3 (disruptor) — NEITHER is coalition!
+  s.players[2].archetype = 'economic';
+  s.players[2].popTokens = 0;
+  s.players[2].powerBase = [
+    { uid: 'h2a', cardId: 'grp-vado-family', exhausted: false },      // assistsCoup
+    { uid: 'h2b', cardId: 'grp-golden-cartel', exhausted: false },    // assistsCoup
+  ];
+  s.players[3].archetype = 'disruptor';
+  s.players[3].popTokens = 0;
+  s.players[3].powerBase = [
+    { uid: 'h3a', cardId: 'grp-sinaloa-cartel', exhausted: false },   // assistsCoup
+    { uid: 'h3b', cardId: 'grp-plf', exhausted: false },              // assistsCoup
+  ];
+
+  // Explicit multi-card assist from both non-coalition players -> forces defense win (defForce >= 1+1+1+2+2 = 7 vs atkForce 1!)
+  const after = applyPlayerAction(s, {
+    type: 'COUP',
+    playerId: 0,
+    targetPlayerId: 1,
+    exhaustCardUids: ['atk1'],
+    popSpend: 0,
+    defenderExhaustUids: ['def1'],
+    defenderPopSpend: 0,
+    helpThyNeighborAssists: [
+      { playerId: 2, exhaustCardUids: ['h2a', 'h2b'] },
+      { playerId: 3, exhaustCardUids: ['h3a', 'h3b'] },
+    ],
+  });
+  const lastLog = after.logs[after.logs.length - 1];
+  assert.ok(lastLog.diceRoll);
+  assert.equal(lastLog.diceRoll.assists?.length, 2, 'Both non-coalition helpers must assist');
+  assert.equal(lastLog.diceRoll.defenderForce, 6, '1 (def card) + 1 (Pres) + 2 (P2) + 2 (P3) = 6');
+  assert.ok(after.players[2].powerBase.every((c) => c.exhausted), 'Both P2 cards exhausted');
+  assert.ok(after.players[3].powerBase.every((c) => c.exhausted), 'Both P3 cards exhausted');
+  if (lastLog.diceRoll.defenderTotal >= lastLog.diceRoll.attackerTotal) {
+    assert.equal(after.players[2].popTokens, 1, 'P2 earns +1 Pop on defender win');
+    assert.equal(after.players[3].popTokens, 1, 'P3 earns +1 Pop on defender win');
+  }
+
+  // Also test automatic AI assist selection with no explicit list: non-coalition helpers participate!
+  const autoAfter = applyPlayerAction(s, {
+    type: 'COUP',
+    playerId: 0,
+    targetPlayerId: 1,
+    exhaustCardUids: ['atk1'],
+    popSpend: 0,
+  });
+  const autoLog = autoAfter.logs[autoAfter.logs.length - 1];
+  assert.ok((autoLog.diceRoll?.assists?.length ?? 0) >= 2, 'Automatic Help Thy Neighbor must let non-coalition archetypes assist');
+});
+
+test('getLegalActions exposes full Pop spend range (0..popTokens) and CONSOLIDATE freeing when unassignedTokens > 0', () => {
+  const s = createGame('legal-range-check');
+  s.gameTurn = 2;
+  s.activePlayerId = 0;
+  s.presidenteId = 1;
+  s.players[0].personalityId = 'per-emilia';
+  s.players[0].popTokens = 3;
+  s.players[0].unassignedTokens = 3; // > 0!
+  s.players[0].powerBase = [
+    { uid: 'c1', cardId: 'grp-3rd-infantry', exhausted: false },
+    { uid: 'c2', cardId: 'grp-mercantile-bank', exhausted: false },
+  ];
+  s.players[2].powerBase = [
+    { uid: 't1', cardId: 'grp-grupo-mendez', exhausted: false },
+  ];
+
+  const legal = getLegalActions(s, 0);
+  const coupPops = new Set(legal.filter((a) => a.type === 'COUP').map((a) => a.popSpend));
+  assert.deepEqual([...coupPops].sort(), [0, 1, 2, 3], 'COUP must offer every popSpend from 0 to popTokens');
+
+  const threatenPops = new Set(
+    legal
+      .filter((a) => a.type === 'THREATEN' && a.targetPlayerId === 2 && a.keyword === 'Business')
+      .map((a) => a.popSpend),
+  );
+  assert.deepEqual([...threatenPops].sort(), [0, 1, 2, 3], 'THREATEN must offer every popSpend from 0 to popTokens');
+
+  const freeActions = legal.filter((a) => a.type === 'CONSOLIDATE' && (a.freeCardUids?.length ?? 0) > 0);
+  assert.equal(freeActions.length, 2, 'CONSOLIDATE freeing must be offered for every non-last Group even when unassignedTokens > 0');
+});
+

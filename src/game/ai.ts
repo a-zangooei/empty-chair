@@ -2,6 +2,7 @@ import { getCardDef } from './cards';
 import {
   applyPlayerAction,
   canPlayerAffordSecondAction,
+  defenseHoldProbability,
   endCurrentSegment,
   getLegalActions,
   isAffiliated,
@@ -77,10 +78,17 @@ function describeActionBrief(state: GameState, action: PlayerAction): string {
       return `توانایی عامل «${getName(action.cardUid)}»`;
     case 'USE_PERSONALITY_ABILITY':
       return `توانایی شخصیت`;
-    case 'THREATEN':
-      return `تهدید ${state.players[action.targetPlayerId ?? 0].name} (${kwFa(action.keyword)})`;
-    case 'COUP':
-      return `کودتا علیه ${state.players[action.targetPlayerId ?? 0].name}`;
+    case 'THREATEN': {
+      const c = action.exhaustCardUids?.length ?? 0;
+      const p = action.popSpend ?? 0;
+      return `تهدید ${state.players[action.targetPlayerId ?? 0].name} (${kwFa(action.keyword)} · ${c} کارت${p > 0 ? ` + ${p} محبوبیت` : ''})`;
+    }
+    case 'COUP': {
+      const c = action.exhaustCardUids?.length ?? 0;
+      const p = action.popSpend ?? 0;
+      const r = action.coupRewardChoice === 'target_lose_vp' ? 'کسر امتیاز هدف' : 'امتیاز و محبوبیت';
+      return `کودتا (${c} کارت${p > 0 ? ` + ${p} محبوبیت` : ''} · ${r})`;
+    }
     case 'PLAY_SCORING_ROUND':
       return `امتیازشماری (حذف ${kwFa(action.ignoredKeyword)})`;
     case 'PLAY_STASH_CRISIS':
@@ -264,21 +272,26 @@ function evaluateAction(
     case 'COUP': {
       const pres = state.players[ctx.presidenteId];
       const atkCards = action.exhaustCardUids?.length ?? 0;
-      const atkEst = atkCards + (action.popSpend ?? 0);
+      const atkPop = action.popSpend ?? 0;
+      const atkEst = atkCards + atkPop;
       const defCards = pres.powerBase.filter((c) => !c.exhausted && getCardDef(c.cardId).assistsCoup).length;
-      const defEst = defCards + 1 + Math.min(pres.popTokens, 1);
+      const commsCap = state.activePowerShifts.some((ps) => getCardDef(ps.cardId).powerShiftId === 'communications_failures') ? 2 : 99;
+      const defEst = Math.min(defCards, commsCap) + 1 + Math.min(pres.popTokens, 2);
 
-      const diff = atkEst - defEst;
-      if (diff >= 1) {
-        score += 38 + diff * 10;
-      } else if (diff === 0) {
-        score += arch === 'opportunist' || arch === 'disruptor' ? 22 : 4;
-      } else {
-        score -= 24; // Avoid suicidal coups!
+      // Probability attacker strictly beats defender (1 - defenseHoldProbability)
+      const pWin = 1 - defenseHoldProbability(atkEst, defEst);
+      const popPenalty = atkPop * (arch === 'economic' ? 7 : arch === 'opportunist' ? 4.5 : 5.5);
+      const cardPenalty = atkCards * 1.6;
+      const expectedGain = pWin * 34 - (1 - pWin) * 26 - popPenalty - cardPenalty;
+
+      score += 18 + expectedGain;
+      if (action.coupRewardChoice === 'target_lose_vp') {
+        score += pres.vp === leaderVp && leaderVp > me.vp + 3 ? 6 : -4;
       }
       if (persDef.id === 'per-mostaza' && !me.mostazaCoupBonusAwarded) score += 14;
       if (arch === 'coalition') score -= 12;
-      reasonFa = `موازنهٔ تخمینی کودتا: نیروی من ≈ ${atkEst} در برابر دفاع رئیس‌جمهور ≈ ${defEst}.`;
+      if (arch === 'opportunist') score += 5;
+      reasonFa = `موازنهٔ تخمینی کودتا: نیروی من ${atkEst} (${atkCards} کارت + ${atkPop} محبوبیت) در برابر دفاع تخمینی رئیس‌جمهور ≈ ${defEst} (احتمال پیروزی ≈ ${Math.round(pWin * 100)}%).`;
       break;
     }
 
@@ -286,26 +299,29 @@ function evaluateAction(
       const target = ctx.rivals.find((r) => r.id === action.targetPlayerId);
       if (!target) return { score: -100, reasonFa: 'نامعتبر' };
       const kw = action.keyword!;
-      const atkEst = (action.exhaustCardUids?.length ?? 0) + (action.popSpend ?? 0);
+      const atkCards = action.exhaustCardUids?.length ?? 0;
+      const atkPop = action.popSpend ?? 0;
+      const atkEst = atkCards + atkPop;
+      const lawActive = state.activePowerShifts.some((ps) => getCardDef(ps.cardId).powerShiftId === 'law_and_disorder');
+      const commsCap = state.activePowerShifts.some((ps) => getCardDef(ps.cardId).powerShiftId === 'communications_failures') ? 2 : 99;
       const defCards = target.powerBaseCardIds.filter((cid, i) => {
         if (target.powerBaseExhausted[i]) return false;
-        return getCardDef(cid).keywords.includes(kw);
+        const d = getCardDef(cid);
+        return d.keywords.includes(kw) || (lawActive && d.keywords.includes('Armed'));
       }).length;
-      const defEst = defCards + (target.popTokens > 1 ? 1 : 0);
-      const diff = atkEst - defEst;
+      const defEst = Math.min(defCards, commsCap) + (target.popTokens > 0 ? Math.min(target.popTokens, 1) : 0);
 
-      if (diff >= 1) {
-        score += 20 + diff * 8;
-      } else if (diff === 0) {
-        score += arch === 'disruptor' ? 14 : -4;
-      } else {
-        score -= 28;
-      }
+      const pWin = 1 - defenseHoldProbability(atkEst, defEst);
+      const popPenalty = atkPop * (arch === 'economic' ? 7 : arch === 'disruptor' ? 4.5 : 5.5);
+      const cardPenalty = atkCards * 1.4;
+      const expectedGain = pWin * 22 - (1 - pWin) * 18 - popPenalty - cardPenalty;
+
+      score += 12 + expectedGain;
       if (target.vp === leaderVp && leaderVp > me.vp) score += 8;
       if (arch === 'disruptor') score += 10;
       if (arch === 'coalition') score -= 10;
       if (arch === 'economic') score -= 6;
-      reasonFa = `تهدید ${state.players[target.id].name} روی ویژگی ${kwFa(kw)} (نیروی من ≈ ${atkEst} در برابر دفاع تخمینی ≈ ${defEst}).`;
+      reasonFa = `تهدید ${state.players[target.id].name} روی ویژگی ${kwFa(kw)} (نیروی من ${atkEst} = ${atkCards} کارت + ${atkPop} محبوبیت در برابر دفاع تخمینی ≈ ${defEst}؛ شانس برد ≈ ${Math.round(pWin * 100)}%).`;
       break;
     }
 

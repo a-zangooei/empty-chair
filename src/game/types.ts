@@ -186,8 +186,9 @@ export interface PlayerAction {
   targetPlayerId?: number;
   keyword?: Keyword;
   popSpend?: number;
-  defenderExhaustUids?: string[]; // resolved during execution by defender AI
-  defenderPopSpend?: number;
+  defenderExhaustUids?: string[]; // optional explicit defender card choices; otherwise chosen by defender AI
+  defenderPopSpend?: number;      // optional explicit defender pop spend (0..defender.popTokens)
+  helpThyNeighborAssists?: Array<{ playerId: number; exhaustCardUids: string[] }>; // optional explicit assists for Help Thy Neighbor
   coupRewardChoice?: 'self_vp_and_pop' | 'target_lose_vp';
   ignoredKeyword?: Keyword;
   // Consolidate payload
