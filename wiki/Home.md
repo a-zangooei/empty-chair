@@ -9,8 +9,8 @@ Welcome to the complete bilingual (Persian & English) documentation and GitHub W
 ## فهرست صفحات / Wiki Contents
 
 ### قوانین بازی / Official Rules Reference
-- **فارسی:** [[Rules-FA]] — دفترچهٔ کامل قوانین نسخهٔ ۱.۷ (§1.0 تا §9.5)
-- **English:** [[Rules-EN]] — Complete Rules Reference v1.7 (§1.0–§9.5)
+- **فارسی:** [[Rules-FA]] — دفترچهٔ کامل قوانین نسخهٔ ۱.۷ (بندهای 1.0 تا 9.5)
+- **English:** [[Rules-EN]] — Complete Rules Reference v1.7 (بند 1.0–بند 9.5)
 
 ### آموزش نحوهٔ بازی / How to Play Tutorials
 - **فارسی:** [[How-to-Play-FA]] — آموزش گام‌به‌گام چیدمان، کنش‌ها، بحران‌ها، کودتا و امتیازشماری

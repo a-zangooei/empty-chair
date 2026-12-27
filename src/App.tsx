@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { AgoraBoard } from './components/AgoraBoard';
 import { CardModal } from './components/CardModal';
-import { CatalogModal } from './components/CatalogModal';
+import { CatalogModal, CatalogTab } from './components/CatalogModal';
 import { GameOverModal } from './components/GameOverModal';
 import { LearningPanel } from './components/LearningPanel';
 import { InspectPayload, PlayerZone } from './components/PlayerZone';
@@ -103,8 +103,8 @@ export default function App() {
   const [inspectCard, setInspectCard] = useState<InspectPayload | null>(null);
   const [catalogModal, setCatalogModal] = useState<{
     open: boolean;
-    tab: 'cards' | 'discard' | 'audit' | 'termux';
-  }>({ open: false, tab: 'cards' });
+    tab: CatalogTab;
+  }>({ open: false, tab: 'guide' });
 
   const stateRef = useRef<GameState | null>(null);
   stateRef.current = gameState;
@@ -290,6 +290,7 @@ export default function App() {
         <CatalogModal
           open={catalogModal.open}
           initialTab={catalogModal.tab}
+          escapeDisabled={Boolean(inspectCard)}
           onClose={() => setCatalogModal((prev) => ({ ...prev, open: false }))}
           onInspectCard={setInspectCard}
         />
@@ -414,12 +415,12 @@ export default function App() {
 
             <button
               type="button"
-              onClick={() => setCatalogModal({ open: true, tab: 'cards' })}
-              aria-label="فهرست کارت‌ها و مستندات"
+              onClick={() => setCatalogModal({ open: true, tab: 'guide' })}
+              aria-label="راهنما، قوانین کامل و کارت‌ها"
               className="px-2.5 py-1.5 rounded text-xs bg-[#1d312b] hover:bg-[#274038] text-[#f7f3e9] inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
             >
               <BookOpen className="w-3.5 h-3.5" />
-              <span className="hidden lg:inline">کارت‌ها و قوانین</span>
+              <span className="hidden lg:inline">راهنما و قوانین</span>
             </button>
 
             {gameState.phase === 'GAME_OVER' && (
@@ -452,7 +453,7 @@ export default function App() {
               <>
                 <span aria-hidden="true">·</span>
                 <span className="text-[#e6c470]">
-                  دور اول: کودتا ممنوع (<span dir="ltr">§3.0</span>)
+                  دور اول: کودتا ممنوع (بند 3.0)
                 </span>
               </>
             )}
@@ -548,6 +549,7 @@ export default function App() {
         open={catalogModal.open}
         initialTab={catalogModal.tab}
         discardPile={gameState.discardPile}
+        escapeDisabled={Boolean(inspectCard)}
         onClose={() => setCatalogModal((prev) => ({ ...prev, open: false }))}
         onInspectCard={setInspectCard}
       />

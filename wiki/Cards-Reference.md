@@ -3,7 +3,7 @@
 > این صفحه به‌صورت خودکار با دستور `npm run docs:wiki` از فایل مرجع `src/game/cards.ts` تولید می‌شود.
 > *This page is auto-generated from `src/game/cards.ts` via `npm run docs:wiki`.*
 
-## آمار و تطبیق موجودی کارت‌ها (§2.0) / Deck Inventory Reconciliation
+## آمار و تطبیق موجودی کارت‌ها (بند 2.0) / Deck Inventory Reconciliation
 
 | دسته / Category | نوع کد / Type | تعداد فیزیکی / Count | صفحه مرجع / Wiki Page |
 | --- | --- | :---: | --- |
@@ -13,7 +13,7 @@
 | شخصیت‌ها / Personalities | `Personality` | 15 | [[Cards-Characters]] |
 | عامل‌ها / Agents | `Agent` | 15 | [[Cards-Characters]] |
 | بحران‌ها / Crises | `Crisis` | 24 | [[Cards-Events-and-Scoring]] |
-| تغییر موازنه / Power Shifts (Optional §9.3) | `PowerShift` | 6 | [[Cards-Events-and-Scoring]] |
+| تغییر موازنه / Power Shifts (Optional بند 9.3) | `PowerShift` | 6 | [[Cards-Events-and-Scoring]] |
 | مراحل امتیازشماری / Scoring Rounds | `ScoringRound` | 4 | [[Cards-Events-and-Scoring]] |
 | دستورکارهای پنهان / Hidden Agendas | `HiddenAgenda` | 8 | [[Cards-Events-and-Scoring]] |
 | **مجموع کل / Total** | — | **108** | — |

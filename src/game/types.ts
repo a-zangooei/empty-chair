@@ -292,7 +292,7 @@ export interface GameState {
   activePowerShifts: CardInstance[]; // Effects limited to current Game-turn
   pendingNextTurnPowerShifts: CardInstance[]; // Drawn from Crisis reward during Final Phase
   removedCards: CardInstance[]; // Scoring Rounds executed, shallow deck removals
-  // Shared Pop Token supply (reference: rulebook §2.2 says 12 Pop Tokens; counter sheet shows 13)
+  // Shared Pop Token supply (reference: rulebook بند 2.2 says 12 Pop Tokens; counter sheet shows 13)
   popSupply: number;
   // Resolution queues
   pendingCrisisOrder: string[]; // uids of Agora Crises left to resolve

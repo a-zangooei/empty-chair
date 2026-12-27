@@ -328,7 +328,7 @@ function evaluateAction(
     case 'CONSOLIDATE': {
       if (action.stashHiddenAgendaUid) {
         score += 36;
-        reasonFa = 'انتقال دستورکار پنهان به ذخیره برای استفاده در امتیازشماری پایان بازی (§8.3).';
+        reasonFa = 'انتقال دستورکار پنهان به ذخیره برای استفاده در امتیازشماری پایان بازی (بند 8.3).';
       } else if (action.discardGroupUid) {
         const hasMoreCards = me.hand.some((c) => {
           const t = getCardDef(c.cardId).type;
@@ -448,7 +448,7 @@ export function runOneAITurnStep(state: GameState): GameState {
   const playerId = state.activePlayerId;
   const player = state.players[playerId];
 
-  // If this player already took 1 action this segment, decide whether to take a 2nd action (§5.1)
+  // If this player already took 1 action this segment, decide whether to take a 2nd action (بند 5.1)
   if (state.actionsTakenThisSegment === 1) {
     const costOptions = canPlayerAffordSecondAction(state, player);
     if (costOptions.length === 0) {

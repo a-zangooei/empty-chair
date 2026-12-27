@@ -38,13 +38,9 @@ export function GameOverModal({
           </div>
           <div className="text-xs text-[#e6c470]">
             {state.endReason === 'player_eliminated' ? (
-              <>
-                پایان بازی به دلیل حذف بازیکن (<span dir="ltr">§6.1</span>)
-              </>
+              <>پایان بازی به دلیل حذف بازیکن (بند 6.1)</>
             ) : (
-              <>
-                پایان بازی پس از اجرای چهارمین امتیازشماری (<span dir="ltr">§8.0</span>)
-              </>
+              <>پایان بازی پس از اجرای چهارمین امتیازشماری (بند 8.0)</>
             )}
           </div>
           <h2 className="text-2xl font-bold text-[#f7f3e9]">
@@ -52,7 +48,7 @@ export function GameOverModal({
           </h2>
           {sorted.filter((s) => s.totalVp === winner.totalVp).length > 1 && (
             <p className="text-xs text-[#e6c470]">
-              تساوی امتیاز کل با حکم ریاست‌جمهوری (<span dir="ltr">§8.0</span>) به سود{' '}
+              تساوی امتیاز کل با حکم ریاست‌جمهوری (بند 8.0) به سود{' '}
               {winner.playerName} شکسته شد.
             </p>
           )}

@@ -173,21 +173,30 @@ export function CardFaceFull({
   const def = getCardDef(cardId);
   const accent = TYPE_STRIPE_COLOR[def.type];
 
+  const faLines = def.rulesFa ? def.rulesFa.split('\n').map((s) => s.trim()).filter(Boolean) : [];
+  const enLines = def.rulesEn ? def.rulesEn.split('\n').map((s) => s.trim()).filter(Boolean) : [];
+  const pairCount = Math.max(faLines.length, enLines.length);
+  const rulePairs = Array.from({ length: pairCount }, (_, i) => ({
+    fa: faLines[i] ?? '',
+    en: enLines[i] ?? '',
+  }));
+
   return (
     <article className="card-paper rounded-lg border-2 border-[#1b1a17] shadow-xl overflow-hidden text-[#1b1a17]">
-      {/* Header Band */}
+      {/* Clean Header Band: only card type (and Chronic marker for Chronic Crises) */}
       <div
-        className="px-4 py-2.5 flex items-center justify-between text-[#f7f3e9]"
+        className="px-4 py-2 flex items-center justify-between text-[#f7f3e9]"
         style={{ backgroundColor: accent }}
       >
         <div className="text-xs font-semibold tracking-wide">
           {TYPE_LABEL_FA[def.type]}
-          {def.chronic ? ' · مزمن (Chronic)' : ''}
-          {def.assistsCoup ? ' · پشتیبان کودتا' : ''}
+          {def.chronic ? ' · مزمن' : ''}
         </div>
-        <div className="text-[11px] opacity-90 tabular-nums">
-          {def.pdfRef}
-        </div>
+        {def.quantity > 1 && (
+          <div className="text-[11px] opacity-90 tabular-nums">
+            {def.quantity} نسخه
+          </div>
+        )}
       </div>
 
       {/* Main Title & Key Number */}
@@ -233,49 +242,58 @@ export function CardFaceFull({
           <span className="text-[#4a453c]">{statusTextFa ?? ''}</span>
           {exhausted !== undefined && (
             <span className={`font-semibold ${exhausted ? 'text-[#8f302e]' : 'text-[#2b6b4c]'}`}>
-              {exhausted ? 'وضعیت: ازکارافتاده (Exhausted)' : 'وضعیت: آماده (Refreshed)'}
+              {exhausted ? 'ازکارافتاده' : 'آماده'}
             </span>
           )}
         </div>
       )}
 
-      {/* Verbatim Rules Text (Persian + English) */}
-      <div className="p-4 space-y-3">
-        {def.rulesFa && (
-          <div>
-            <div className="text-[11px] font-semibold text-[#575248] mb-1">متن قوانین (فارسی)</div>
-            <p className="text-sm leading-relaxed whitespace-pre-line text-[#1b1a17]">
-              {def.rulesFa}
-            </p>
-          </div>
-        )}
+      {/* Unified Rules + Flavor Block */}
+      {(rulePairs.length > 0 || def.flavorFa || def.flavorEn) && (
+        <div className="p-4 space-y-3">
+          {rulePairs.length > 0 && (
+            <div>
+              <div className="text-[11px] font-bold text-[#575248] mb-2">قانون</div>
+              <div className="space-y-2.5">
+                {rulePairs.map((pair, idx) => (
+                  <div
+                    key={idx}
+                    className={idx > 0 ? 'pt-2 border-t border-[#1b1a17]/10 space-y-0.5' : 'space-y-0.5'}
+                  >
+                    {pair.fa && (
+                      <p className="text-sm leading-relaxed text-[#1b1a17]">{pair.fa}</p>
+                    )}
+                    {pair.en && (
+                      <p
+                        className="font-card-en text-[11.5px] leading-relaxed text-[#4a453c] text-right"
+                        dir="ltr"
+                      >
+                        {pair.en}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
-        <div className="pt-2 border-t border-[#1b1a17]/10">
-          <div className="text-[11px] font-semibold text-[#575248] mb-1">متن اصلی انگلیسی کارت</div>
-          <p className="font-card-en text-xs leading-relaxed whitespace-pre-line text-[#3b3730]" dir="ltr">
-            {def.rulesEn}
-          </p>
+          {(def.flavorFa || def.flavorEn) && (
+            <div className={`${rulePairs.length > 0 ? 'pt-2.5 border-t border-[#1b1a17]/12' : ''} space-y-0.5`}>
+              {def.flavorFa && (
+                <p className="text-xs italic text-[#575248] leading-relaxed">{def.flavorFa}</p>
+              )}
+              {def.flavorEn && (
+                <p
+                  className="font-card-en text-[11px] italic text-[#6d665b] leading-relaxed text-right"
+                  dir="ltr"
+                >
+                  {def.flavorEn}
+                </p>
+              )}
+            </div>
+          )}
         </div>
-
-        {(def.flavorFa || def.flavorEn) && (
-          <div className="pt-2 border-t border-[#1b1a17]/10 space-y-1">
-            {def.flavorFa && (
-              <p className="text-xs italic text-[#575248] leading-relaxed">{def.flavorFa}</p>
-            )}
-            {def.flavorEn && (
-              <p className="font-card-en text-[11px] italic text-[#6d665b] leading-relaxed" dir="ltr">
-                {def.flavorEn}
-              </p>
-            )}
-          </div>
-        )}
-      </div>
-
-      {/* Footer Reference */}
-      <div className="px-4 py-2 bg-[#ede5d4]/80 border-t border-[#1b1a17]/15 flex items-center justify-between text-[11px] text-[#575248] tabular-nums">
-        <span>تعداد نسخه در بازی: {def.quantity}</span>
-        <span>ردیف مرجع CSV: {def.csvRow}</span>
-      </div>
+      )}
     </article>
   );
 }

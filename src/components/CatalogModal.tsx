@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { X } from 'lucide-react';
+import { BookOpen, GraduationCap, ScrollText, X } from 'lucide-react';
 import { ALL_CARDS, TOTAL_PHYSICAL_CARDS } from '../game/cards';
 import { DISCREPANCIES_AUDIT } from '../game/glossary';
+import { DocSection, FULL_RULES_SECTIONS, HOW_TO_PLAY_SECTIONS } from '../game/rulesDocs';
 import { CardInstance, CardType } from '../game/types';
 import { CardChipButton } from './CardView';
 import { InspectPayload } from './PlayerZone';
+
+export type CatalogTab = 'guide' | 'rules' | 'cards' | 'discard' | 'audit' | 'termux';
 
 const FILTER_OPTIONS: Array<{ value: 'ALL' | CardType; labelFa: string }> = [
   { value: 'ALL', labelFa: 'همه' },
@@ -19,20 +22,124 @@ const FILTER_OPTIONS: Array<{ value: 'ALL' | CardType; labelFa: string }> = [
   { value: 'Reminder', labelFa: 'یادآور (۵)' },
 ];
 
+function DocSectionList({
+  sections,
+  lang,
+}: {
+  sections: DocSection[];
+  lang: 'fa' | 'en';
+}) {
+  const isEn = lang === 'en';
+  return (
+    <div className="space-y-4" dir={isEn ? 'ltr' : 'rtl'}>
+      {/* Quick jump navigation */}
+      <nav
+        aria-label={isEn ? 'Jump to section' : 'پرش به بخش'}
+        className="flex flex-wrap gap-1.5 pb-2 border-b border-[#e6dcc6]/12"
+      >
+        {sections.map((sec) => (
+          <a
+            key={sec.id}
+            href={`#doc-${sec.id}`}
+            className="px-2 py-1 text-[11px] rounded bg-[#12201b] hover:bg-[#243d34] text-[#d6ccb6] hover:text-[#f7f3e9] transition-colors"
+          >
+            {(isEn ? sec.titleEn : sec.titleFa).split('(')[0].trim()}
+          </a>
+        ))}
+      </nav>
+
+      {sections.map((sec) => {
+        const paragraphs = isEn ? sec.paragraphsEn : sec.paragraphsFa;
+        const bullets = isEn ? sec.bulletsEn : sec.bulletsFa;
+        return (
+          <article
+            key={sec.id}
+            id={`doc-${sec.id}`}
+            className="rounded-md border border-[#e6dcc6]/15 bg-[#12201b] p-3.5 space-y-2.5 scroll-mt-4"
+          >
+            <h3 className="text-sm font-bold text-[#e6c470]">
+              {isEn ? sec.titleEn : sec.titleFa}
+            </h3>
+
+            {paragraphs.map((p, idx) => (
+              <p
+                key={idx}
+                className={`text-xs leading-relaxed text-[#f3efe4] ${isEn ? 'font-card-en' : ''}`}
+              >
+                {p}
+              </p>
+            ))}
+
+            {sec.table && (
+              <div className="overflow-x-auto">
+                <table className="w-full text-[11px] border-collapse">
+                  <thead>
+                    <tr className="border-b border-[#e6dcc6]/20 text-[#e6c470]">
+                      {(isEn ? sec.table.headersEn : sec.table.headersFa).map((h, i) => (
+                        <th
+                          key={i}
+                          className={`py-1.5 px-2 font-semibold ${
+                            i === 1 ? 'text-center' : isEn ? 'text-left' : 'text-right'
+                          }`}
+                        >
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(isEn ? sec.table.rowsEn : sec.table.rowsFa).map((row, rIdx) => (
+                      <tr key={rIdx} className="border-b border-[#e6dcc6]/10 last:border-b-0">
+                        {row.map((cell, cIdx) => (
+                          <td
+                            key={cIdx}
+                            className={`py-1.5 px-2 text-[#e6dcc6] ${
+                              cIdx === 1 ? 'tabular-nums font-semibold text-center' : ''
+                            }`}
+                          >
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            {bullets && bullets.length > 0 && (
+              <ul className="space-y-1.5 text-xs text-[#e6dcc6] leading-relaxed list-disc list-inside">
+                {bullets.map((b, idx) => (
+                  <li key={idx} className={isEn ? 'font-card-en' : ''}>
+                    {b}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </article>
+        );
+      })}
+    </div>
+  );
+}
+
 export function CatalogModal({
   open,
   initialTab = 'cards',
   discardPile,
+  escapeDisabled = false,
   onClose,
   onInspectCard,
 }: {
   open: boolean;
-  initialTab?: 'cards' | 'discard' | 'audit' | 'termux';
+  initialTab?: CatalogTab;
   discardPile?: CardInstance[];
+  escapeDisabled?: boolean;
   onClose: () => void;
   onInspectCard: (payload: InspectPayload) => void;
 }) {
-  const [tab, setTab] = useState<'cards' | 'discard' | 'audit' | 'termux'>(initialTab);
+  const [tab, setTab] = useState<CatalogTab>(initialTab);
+  const [docLang, setDocLang] = useState<'fa' | 'en'>('fa');
   const [filterType, setFilterType] = useState<'ALL' | CardType>('ALL');
   const [query, setQuery] = useState('');
 
@@ -41,13 +148,13 @@ export function CatalogModal({
   }, [initialTab, open]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || escapeDisabled) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+  }, [open, escapeDisabled, onClose]);
 
   if (!open) return null;
 
@@ -63,12 +170,14 @@ export function CatalogModal({
     );
   });
 
+  const showLangSwitch = tab === 'guide' || tab === 'rules';
+
   return (
     <div
       className="fixed inset-0 z-40 flex items-center justify-center p-3 sm:p-6 bg-black/75 animate-pop"
       role="dialog"
       aria-modal="true"
-      aria-label="فهرست کارت‌ها و مستندات منابع"
+      aria-label="راهنما، قوانین کامل و فهرست کارت‌ها"
       onClick={onClose}
     >
       <div
@@ -78,7 +187,7 @@ export function CatalogModal({
         {/* Header */}
         <div className="px-4 py-3 border-b border-[#e6dcc6]/15 flex items-center justify-between gap-4 bg-[#12201b]">
           <h2 className="text-base font-bold text-[#f7f3e9]">
-            مرجع کامل بازی ({TOTAL_PHYSICAL_CARDS} کارت) و گزارش تطبیق منابع
+            راهنما، قوانین کامل و مرجع {TOTAL_PHYSICAL_CARDS} کارت
           </h2>
           <button
             type="button"
@@ -91,49 +200,99 @@ export function CatalogModal({
         </div>
 
         {/* Tabs */}
-        <div className="flex flex-wrap items-center gap-1 p-2 border-b border-[#e6dcc6]/12 bg-[#14231e]">
-          <button
-            type="button"
-            onClick={() => setTab('cards')}
-            className={`px-3 py-1.5 text-xs font-medium rounded cursor-pointer ${
-              tab === 'cards' ? 'bg-[#c49a45] text-[#14211d]' : 'text-[#d6ccb6] hover:bg-white/10'
-            }`}
-          >
-            فهرست ۱۰۸ کارت
-          </button>
-          {discardPile !== undefined && (
+        <div className="flex flex-wrap items-center justify-between gap-2 p-2 border-b border-[#e6dcc6]/12 bg-[#14231e]">
+          <div className="flex flex-wrap items-center gap-1">
             <button
               type="button"
-              onClick={() => setTab('discard')}
-              className={`px-3 py-1.5 text-xs font-medium rounded cursor-pointer ${
-                tab === 'discard' ? 'bg-[#c49a45] text-[#14211d]' : 'text-[#d6ccb6] hover:bg-white/10'
+              onClick={() => setTab('guide')}
+              className={`px-2.5 py-1.5 text-xs font-medium rounded cursor-pointer inline-flex items-center gap-1 ${
+                tab === 'guide' ? 'bg-[#c49a45] text-[#14211d]' : 'text-[#d6ccb6] hover:bg-white/10'
               }`}
             >
-              دستهٔ دورریخته‌ها ({discardPile.length})
+              <GraduationCap className="w-3.5 h-3.5" />
+              راهنما
             </button>
+            <button
+              type="button"
+              onClick={() => setTab('rules')}
+              className={`px-2.5 py-1.5 text-xs font-medium rounded cursor-pointer inline-flex items-center gap-1 ${
+                tab === 'rules' ? 'bg-[#c49a45] text-[#14211d]' : 'text-[#d6ccb6] hover:bg-white/10'
+              }`}
+            >
+              <ScrollText className="w-3.5 h-3.5" />
+              قوانین کامل
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab('cards')}
+              className={`px-2.5 py-1.5 text-xs font-medium rounded cursor-pointer inline-flex items-center gap-1 ${
+                tab === 'cards' ? 'bg-[#c49a45] text-[#14211d]' : 'text-[#d6ccb6] hover:bg-white/10'
+              }`}
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              کارت‌ها ({TOTAL_PHYSICAL_CARDS})
+            </button>
+            {discardPile !== undefined && (
+              <button
+                type="button"
+                onClick={() => setTab('discard')}
+                className={`px-2.5 py-1.5 text-xs font-medium rounded cursor-pointer ${
+                  tab === 'discard' ? 'bg-[#c49a45] text-[#14211d]' : 'text-[#d6ccb6] hover:bg-white/10'
+                }`}
+              >
+                دورریخته‌ها ({discardPile.length})
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setTab('audit')}
+              className={`px-2.5 py-1.5 text-xs font-medium rounded cursor-pointer ${
+                tab === 'audit' ? 'bg-[#c49a45] text-[#14211d]' : 'text-[#d6ccb6] hover:bg-white/10'
+              }`}
+            >
+              تطبیق منابع ({DISCREPANCIES_AUDIT.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab('termux')}
+              className={`px-2.5 py-1.5 text-xs font-medium rounded cursor-pointer ${
+                tab === 'termux' ? 'bg-[#c49a45] text-[#14211d]' : 'text-[#d6ccb6] hover:bg-white/10'
+              }`}
+            >
+              اجرای آفلاین (Termux)
+            </button>
+          </div>
+
+          {showLangSwitch && (
+            <div className="flex items-center rounded bg-[#0f1b17] border border-[#e6dcc6]/15 p-0.5 text-[11px]">
+              <button
+                type="button"
+                onClick={() => setDocLang('fa')}
+                className={`px-2 py-0.5 rounded cursor-pointer ${
+                  docLang === 'fa' ? 'bg-[#2a4a3f] text-[#f7f3e9] font-semibold' : 'text-[#b8c4bc]'
+                }`}
+              >
+                فارسی
+              </button>
+              <button
+                type="button"
+                onClick={() => setDocLang('en')}
+                className={`px-2 py-0.5 rounded cursor-pointer ${
+                  docLang === 'en' ? 'bg-[#2a4a3f] text-[#f7f3e9] font-semibold' : 'text-[#b8c4bc]'
+                }`}
+              >
+                EN
+              </button>
+            </div>
           )}
-          <button
-            type="button"
-            onClick={() => setTab('audit')}
-            className={`px-3 py-1.5 text-xs font-medium rounded cursor-pointer ${
-              tab === 'audit' ? 'bg-[#c49a45] text-[#14211d]' : 'text-[#d6ccb6] hover:bg-white/10'
-            }`}
-          >
-            تطبیق منابع و ابهامات ({DISCREPANCIES_AUDIT.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab('termux')}
-            className={`px-3 py-1.5 text-xs font-medium rounded cursor-pointer ${
-              tab === 'termux' ? 'bg-[#c49a45] text-[#14211d]' : 'text-[#d6ccb6] hover:bg-white/10'
-            }`}
-          >
-            راهنمای اجرای Termux
-          </button>
         </div>
 
         {/* Body */}
         <div className="p-4 overflow-y-auto scroll-thin flex-1">
+          {tab === 'guide' && <DocSectionList sections={HOW_TO_PLAY_SECTIONS} lang={docLang} />}
+
+          {tab === 'rules' && <DocSectionList sections={FULL_RULES_SECTIONS} lang={docLang} />}
+
           {tab === 'cards' && (
             <div className="space-y-3">
               <div className="flex flex-col sm:flex-row gap-2">
@@ -170,7 +329,7 @@ export function CatalogModal({
                     onClick={() =>
                       onInspectCard({
                         cardId: c.id,
-                        statusTextFa: `نسخهٔ مرجع (${c.quantity} عدد در کل بازی)`,
+                        statusTextFa: c.quantity > 1 ? `${c.quantity} نسخه در بازی` : undefined,
                       })
                     }
                   />
@@ -220,34 +379,22 @@ export function CatalogModal({
                 قوانین (v1.7, 10 Dec 25)، کارت یادآور (5 Nov 25)، برگهٔ شمارنده‌ها و فایل‌های PDF کارت‌ها
                 در اینجا به‌طور شفاف ثبت شده‌اند و برای هیچ‌یک قانون فرضی اختراع نشده است.
               </p>
-              {DISCREPANCIES_AUDIT.map((item) => {
-                const renderRefs = (text: string) =>
-                  text.split(/(§\d+(?:\.\d+)?)/g).map((part, i) =>
-                    part.startsWith('§') ? (
-                      <span key={i} dir="ltr" className="inline-block">
-                        {part}
-                      </span>
-                    ) : (
-                      part
-                    ),
-                  );
-                return (
-                  <article
-                    key={item.id}
-                    className="rounded border border-[#e6dcc6]/18 bg-[#12201b] p-3 space-y-1.5"
-                  >
-                    <h3 className="text-sm font-bold text-[#e6c470]">{renderRefs(item.titleFa)}</h3>
-                    <p className="text-xs text-[#f3efe4] leading-relaxed">
-                      <strong>تفاوت در منابع: </strong>
-                      {renderRefs(item.sourceConflictFa)}
-                    </p>
-                    <p className="text-xs text-[#b8c4bc] leading-relaxed">
-                      <strong className="text-[#d6ccb6]">رویکرد پیاده‌سازی: </strong>
-                      {renderRefs(item.resolutionFa)}
-                    </p>
-                  </article>
-                );
-              })}
+              {DISCREPANCIES_AUDIT.map((item) => (
+                <article
+                  key={item.id}
+                  className="rounded border border-[#e6dcc6]/18 bg-[#12201b] p-3 space-y-1.5"
+                >
+                  <h3 className="text-sm font-bold text-[#e6c470]">{item.titleFa}</h3>
+                  <p className="text-xs text-[#f3efe4] leading-relaxed">
+                    <strong>تفاوت در منابع: </strong>
+                    {item.sourceConflictFa}
+                  </p>
+                  <p className="text-xs text-[#b8c4bc] leading-relaxed">
+                    <strong className="text-[#d6ccb6]">رویکرد پیاده‌سازی: </strong>
+                    {item.resolutionFa}
+                  </p>
+                </article>
+              ))}
             </div>
           )}
 
@@ -274,7 +421,7 @@ export function CatalogModal({
                 برای اجرای تست‌های خودکار موتور قوانین در Termux:
               </p>
               <div className="rounded bg-[#0e1815] border border-[#e6dcc6]/15 px-3 py-2 font-mono text-[11px] text-[#e6c470]" dir="ltr">
-                npx tsx --test src/game/engine.test.ts
+                npm test
               </div>
             </div>
           )}

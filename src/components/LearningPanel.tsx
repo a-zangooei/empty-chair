@@ -76,10 +76,7 @@ export function LearningPanel({
             <div className="flex items-start justify-between gap-2 pb-2 border-b border-[#e6dcc6]/12">
               <div>
                 <div className="text-[11px] text-[#e6c470] font-medium tabular-nums">
-                  دور {latest.gameTurn} · گام {latest.step} · قاعده{' '}
-                  <span dir="ltr" className="inline-block">
-                    {latest.ruleRef}
-                  </span>
+                  دور {latest.gameTurn} · گام {latest.step} · {latest.ruleRef}
                 </div>
                 <h3 className="text-sm font-bold text-[#f7f3e9] mt-0.5">
                   {latest.actorName} — {latest.actionLabelFa}
@@ -97,7 +94,7 @@ export function LearningPanel({
             {latest.diceRoll && (
               <div className="rounded bg-[#111e1a] border border-[#c49a45]/35 p-2.5 text-xs tabular-nums">
                 <div className="font-semibold text-[#e6c470] mb-1">
-                  محاسبهٔ تاس و نیرو (<span dir="ltr" className="inline-block">§5.14</span>)
+                  محاسبهٔ تاس و نیرو (بند 5.14)
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-[#f3efe4]">
                   <div>
@@ -117,7 +114,7 @@ export function LearningPanel({
               <div className="space-y-2.5 pt-2 border-t border-[#e6dcc6]/12">
                 <div>
                   <div className="text-[10.5px] font-semibold text-[#e6c470] mb-1">
-                    توضیح آموزشی قانون (<span dir="ltr" className="inline-block">{latest.ruleRef}</span>)
+                    توضیح آموزشی قانون ({latest.ruleRef})
                   </div>
                   <p className="text-xs leading-relaxed text-[#e6dcc6]">{latest.educationalFa}</p>
                 </div>
@@ -216,7 +213,7 @@ export function LearningPanel({
                           ({g.termEn})
                         </span>
                       </strong>{' '}
-                      <span className="text-[#e6c470] inline-block" dir="ltr">
+                      <span className="text-[#e6c470] inline-block">
                         {g.ruleRef}
                       </span>
                       <p className="mt-0.5 text-[#d6ccb6] leading-relaxed">{g.definitionFa}</p>
@@ -248,10 +245,7 @@ export function LearningPanel({
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <div className="text-[10px] text-[#b8c4bc] tabular-nums">
-                          دور {entry.gameTurn} · گام {entry.step} ·{' '}
-                          <span dir="ltr" className="inline-block">
-                            {entry.ruleRef}
-                          </span>
+                          دور {entry.gameTurn} · گام {entry.step} · {entry.ruleRef}
                         </div>
                         <div className="font-semibold text-[#f7f3e9] truncate">
                           {entry.actorName}: {entry.actionLabelFa}
@@ -289,7 +283,7 @@ export function LearningPanel({
               >
                 <div className="flex items-center justify-between gap-2">
                   <strong className="text-[#f7f3e9]">{g.termFa}</strong>
-                  <span className="text-[10px] text-[#e6c470] tabular-nums inline-block" dir="ltr">
+                  <span className="text-[10px] text-[#e6c470] tabular-nums inline-block">
                     {g.ruleRef}
                   </span>
                 </div>

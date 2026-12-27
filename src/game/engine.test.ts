@@ -25,7 +25,7 @@ import {
 import { runOneAITurnStep } from './ai';
 import { calculateFinalScores, calculateScoringRound, setCountToVp } from './scoring';
 
-test('Card inventory matches rulebook §2.0 (108 total cards, zero duplicate IDs)', () => {
+test('Card inventory matches rulebook بند 2.0 (108 total cards, zero duplicate IDs)', () => {
   assert.equal(TOTAL_PHYSICAL_CARDS, 108);
   assert.equal(GROUPS.length, 30);
   assert.equal(CRISES.length, 24);
@@ -44,7 +44,7 @@ test('Card inventory matches rulebook §2.0 (108 total cards, zero duplicate IDs
   assert.equal(ids.size, ALL_CARDS.length, 'Duplicate card ID detected');
 });
 
-test('Setup (§3.0) enforces exact token distribution, seating, and deck composition', () => {
+test('Setup (بند 3.0) enforces exact token distribution, seating, and deck composition', () => {
   const s = createGame('test-seed-1', { powerShift: false });
   assert.equal(s.players.length, 4);
   assert.equal(s.gameTurn, 1);
@@ -75,7 +75,7 @@ test('Setup (§3.0) enforces exact token distribution, seating, and deck composi
     1; // minus Doom pile revealed card
   assert.equal(totalDeckCards, 6 + 12 + 15 + 8 + 4); // 45 cards!
 
-  // With Power Shifts enabled (§9.3), +6 cards
+  // With Power Shifts enabled (بند 9.3), +6 cards
   const sPS = createGame('test-seed-1', { powerShift: true });
   const totalPS =
     sPS.drawDeck.length +
@@ -102,7 +102,7 @@ test('Seeded determinism produces identical games', () => {
   );
 });
 
-test('Rules Engine rejects illegal actions (§3.0, §5.14, §5.16, §5.17)', () => {
+test('Rules Engine rejects illegal actions (بند 3.0، 5.14، 5.16, بند 5.17)', () => {
   const s = createGame('illegal-check');
   const active = s.activePlayerId;
 
@@ -156,13 +156,13 @@ test('Rules Engine rejects illegal actions (§3.0, §5.14, §5.16, §5.17)', () 
     }) !== null,
   );
 
-  // Cannot Pass while holding a Scoring Round card (§2.1 / §5.0)
+  // Cannot Pass while holding a Scoring Round card (بند 2.1 / 5.0)
   const s4 = structuredClone(s);
   s4.players[active].hand.push({ uid: 'sr-test', cardId: 'sr-bus-crim-gov', exhausted: false });
   assert.ok(validateAction(s4, { type: 'PASS', playerId: active }) !== null);
 });
 
-test('Scoring Round (§8.2) & Game End Agenda Sets (§8.3) + El Presidente tie-break (§8.0)', () => {
+test('Scoring Round (بند 8.2) & Game End Agenda Sets (بند 8.3) + El Presidente tie-break (بند 8.0)', () => {
   assert.equal(setCountToVp(0), 0);
   assert.equal(setCountToVp(1), 5);
   assert.equal(setCountToVp(2), 10);
@@ -181,7 +181,7 @@ test('Scoring Round (§8.2) & Game End Agenda Sets (§8.3) + El Presidente tie-b
     assert.equal(r.perKeyword.Criminal, undefined, 'Ignored keyword must not score');
   }
 
-  // Test Rulebook §8.3 example: Richie Ricardo (Business Crises x3, Criminal Groups/Agents x3) -> 2 sets = 15 VP
+  // Test Rulebook بند 8.3 example: Richie Ricardo (Business Crises x3, Criminal Groups/Agents x3) -> 2 sets = 15 VP
   const p = s.players[0];
   p.personalityId = 'per-richie';
   p.vp = 10;
@@ -210,7 +210,7 @@ test('Scoring Round (§8.2) & Game End Agenda Sets (§8.3) + El Presidente tie-b
   assert.equal(richieScore.totalVp, 25);
   assert.equal(final.winnerId, 1, 'Tie-break must go to El Presidente!');
 
-  // Test Hidden Agenda in HAND is ignored (§8.3), in STASH counts!
+  // Test Hidden Agenda in HAND is ignored (بند 8.3), in STASH counts!
   p.hand = [{ uid: 'ha1', cardId: 'ha-crisis-monger', exhausted: false }];
   // Add non-Business Crises so Richie's own Business-Crisis sets stay at 15 VP while Crisis-monger hits 8*2 = 16 VP
   p.stash.push({ uid: 'c4', cardId: 'crs-crime', exhausted: false });
@@ -238,7 +238,7 @@ test('Snapshot save & restore preserves exact game state', () => {
   assert.equal(restored.logs.length, s.logs.length);
 });
 
-test('Crisis resolution (§6.2): resolved ties break left, unresolved keeps Chronic in Agora', () => {
+test('Crisis resolution (بند 6.2): resolved ties break left, unresolved keeps Chronic in Agora', () => {
   const s = createGame('crisis-res-check');
   s.agoraCrises = [
     {
@@ -330,7 +330,7 @@ test('Full 4-AI match completes cleanly across 5 seeds with 14-token invariant i
   }
 });
 
-test('Strict validateAction enforces card eligibility, Crisis keyNumber, Pop bounds, and Communications Failures (§5.12, §5.14, §9.3)', () => {
+test('Strict validateAction enforces card eligibility, Crisis keyNumber, Pop bounds, and Communications Failures (بند 5.12، 5.14، 9.3)', () => {
   const s = createGame('strict-validate');
   s.gameTurn = 2;
   s.activePlayerId = 0;
@@ -476,7 +476,7 @@ test('Strict validateAction enforces card eligibility, Crisis keyNumber, Pop bou
   );
 });
 
-test('Help Thy Neighbor (§9.3) allows any non-coalition player to assist with multiple cards', () => {
+test('Help Thy Neighbor (بند 9.3) allows any non-coalition player to assist with multiple cards', () => {
   const s = createGame('htn-check');
   s.gameTurn = 2;
   s.activePlayerId = 0; // opportunist

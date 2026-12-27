@@ -13,31 +13,31 @@ const OPTIONAL_RULES_LIST: Array<{
   {
     key: 'powerShift',
     titleFa: 'کارت‌های تغییر موازنه (Power Shift)',
-    ref: '§9.3',
+    ref: 'بند 9.3',
     descFa: '۶ کارت رویداد که قوانین آن دور را موقتاً تغییر می‌دهند (مثلاً آشوب سایبری یا اختلال ارتباطات).',
   },
   {
     key: 'shallowDeck',
     titleFa: 'دستهٔ کم‌عمق (Shallow Deck)',
-    ref: '§9.1',
+    ref: 'بند 9.1',
     descFa: 'خروج تصادفی ۳ بحران، ۲ گروه، ۲ عامل، ۱ دستورکار پنهان (و ۱ تغییر موازنه) برای مسابقه کوتاه‌تر.',
   },
   {
     key: 'doomGeneration',
     titleFa: 'تولید قریب‌الوقوع (Doom Generation)',
-    ref: '§9.2',
+    ref: 'بند 9.2',
     descFa: 'حذف دستهٔ Doom Pile؛ همهٔ ۲۴ بحران از ابتدا در دستهٔ اصلی بُر می‌خورند.',
   },
   {
     key: 'criminalCronies',
     titleFa: 'هم‌پیاله‌های تبهکار (Criminal Cronies)',
-    ref: '§9.4',
+    ref: 'بند 9.4',
     descFa: 'اگر رئیس‌جمهور تبهکار نباشد اما گروه/عامل تبهکار داشته باشد، در خانه‌تکانی ۱ محبوبیت از دست می‌دهد.',
   },
   {
     key: 'voteEarlyAndOften',
     titleFa: 'رأی زود و مکرر (Vote Early and Often)',
-    ref: '§9.5',
+    ref: 'بند 9.5',
     descFa: 'افزایش سقف کل مشارکت در هر بحران از ۴ نفر به ۵ مهره.',
   },
 ];
@@ -63,7 +63,7 @@ export function SetupScreen({
   hasSavedGame: boolean;
   savedSummaryFa?: string;
   onResumeSaved: () => void;
-  onOpenCatalog: (tab: 'cards' | 'audit' | 'termux') => void;
+  onOpenCatalog: (tab: 'guide' | 'rules' | 'cards' | 'audit' | 'termux') => void;
 }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -190,7 +190,7 @@ export function SetupScreen({
             <div className="pt-2 border-t border-[#e6dcc6]/12">
               <div className="flex items-center justify-between mb-2">
                 <h2 className="text-sm font-bold text-[#f7f3e9]">
-                  قوانین اختیاری (<span dir="ltr">§9.0</span>)
+                  قوانین اختیاری (بند 9.0)
                 </h2>
                 <span className="text-[10.5px] text-[#b8c4bc]">پیش‌فرض: غیرفعال</span>
               </div>
@@ -208,7 +208,7 @@ export function SetupScreen({
                     />
                     <div>
                       <span className="font-semibold text-[#f7f3e9]">{opt.titleFa}</span>{' '}
-                      <span className="text-[10.5px] text-[#e6c470]" dir="ltr">
+                      <span className="text-[10.5px] text-[#e6c470]">
                         {opt.ref}
                       </span>
                       <div className="text-[10.5px] text-[#b8c4bc] leading-snug mt-0.5">
@@ -223,14 +223,30 @@ export function SetupScreen({
         </div>
 
         {/* Bottom Quiet Reference Links */}
-        <footer className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-[#b8c4bc] pt-1">
+        <footer className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[#b8c4bc] pt-1">
           <button
             type="button"
-            onClick={() => onOpenCatalog('cards')}
+            onClick={() => onOpenCatalog('guide')}
             className="hover:text-[#f7f3e9] inline-flex items-center gap-1.5 cursor-pointer"
           >
             <BookOpen className="w-3.5 h-3.5" />
-            مشاهدهٔ همهٔ ۱۰۸ کارت اصلی
+            راهنمای بازی
+          </button>
+          <span aria-hidden="true">·</span>
+          <button
+            type="button"
+            onClick={() => onOpenCatalog('rules')}
+            className="hover:text-[#f7f3e9] cursor-pointer"
+          >
+            قوانین کامل
+          </button>
+          <span aria-hidden="true">·</span>
+          <button
+            type="button"
+            onClick={() => onOpenCatalog('cards')}
+            className="hover:text-[#f7f3e9] cursor-pointer"
+          >
+            ۱۰۸ کارت اصلی
           </button>
           <span aria-hidden="true">·</span>
           <button
@@ -238,7 +254,7 @@ export function SetupScreen({
             onClick={() => onOpenCatalog('audit')}
             className="hover:text-[#f7f3e9] cursor-pointer"
           >
-            تطبیق منابع و ابهامات قوانین
+            تطبیق منابع
           </button>
           <span aria-hidden="true">·</span>
           <button
@@ -246,7 +262,7 @@ export function SetupScreen({
             onClick={() => onOpenCatalog('termux')}
             className="hover:text-[#f7f3e9] cursor-pointer"
           >
-            راهنمای اجرای آفلاین در Termux
+            اجرای آفلاین (Termux)
           </button>
         </footer>
       </div>

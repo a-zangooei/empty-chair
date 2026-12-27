@@ -63,23 +63,26 @@ function fmtCardSection(card: CardDef): string {
   lines.push(`| ردیف مرجع CSV / CSV Row | ${card.csvRow} |`);
   lines.push('');
 
-  if (card.rulesFa) {
-    lines.push(`**متن قوانین (فارسی):**`);
+  const faLines = card.rulesFa ? card.rulesFa.split('\n').map((s) => s.trim()).filter(Boolean) : [];
+  const enLines = card.rulesEn ? card.rulesEn.split('\n').map((s) => s.trim()).filter(Boolean) : [];
+  const pairCount = Math.max(faLines.length, enLines.length);
+
+  if (pairCount > 0) {
+    lines.push(`**قانون:**`);
     lines.push('');
-    lines.push(`> ${card.rulesFa.replace(/\n/g, '\n> ')}`);
+    for (let i = 0; i < pairCount; i++) {
+      if (faLines[i]) lines.push(`> ${faLines[i]}`);
+      if (enLines[i]) lines.push(`> *${enLines[i]}*`);
+      if (i < pairCount - 1) lines.push('>');
+    }
     lines.push('');
   }
 
-  lines.push(`**Original English Text:**`);
-  lines.push('');
-  lines.push(`> ${card.rulesEn.replace(/\n/g, '\n> ')}`);
-  lines.push('');
-
   if (card.flavorFa || card.flavorEn) {
-    lines.push(`**متن داستانی / Flavor Text:**`);
+    lines.push(`**متن داستانی / Flavor:**`);
     lines.push('');
-    if (card.flavorFa) lines.push(`- FA: *${card.flavorFa}*`);
-    if (card.flavorEn) lines.push(`- EN: *${card.flavorEn}*`);
+    if (card.flavorFa) lines.push(`> ${card.flavorFa}`);
+    if (card.flavorEn) lines.push(`> *${card.flavorEn}*`);
     lines.push('');
   }
 
@@ -95,7 +98,7 @@ const refLines: string[] = [
   '> این صفحه به‌صورت خودکار با دستور `npm run docs:wiki` از فایل مرجع `src/game/cards.ts` تولید می‌شود.',
   '> *This page is auto-generated from `src/game/cards.ts` via `npm run docs:wiki`.*',
   '',
-  '## آمار و تطبیق موجودی کارت‌ها (§2.0) / Deck Inventory Reconciliation',
+  '## آمار و تطبیق موجودی کارت‌ها (بند 2.0) / Deck Inventory Reconciliation',
   '',
   '| دسته / Category | نوع کد / Type | تعداد فیزیکی / Count | صفحه مرجع / Wiki Page |',
   '| --- | --- | :---: | --- |',
@@ -105,7 +108,7 @@ const refLines: string[] = [
   `| شخصیت‌ها / Personalities | \`Personality\` | ${PERSONALITIES.length} | [[Cards-Characters]] |`,
   `| عامل‌ها / Agents | \`Agent\` | ${AGENTS.length} | [[Cards-Characters]] |`,
   `| بحران‌ها / Crises | \`Crisis\` | ${CRISES.length} | [[Cards-Events-and-Scoring]] |`,
-  `| تغییر موازنه / Power Shifts (Optional §9.3) | \`PowerShift\` | ${POWER_SHIFTS.length} | [[Cards-Events-and-Scoring]] |`,
+  `| تغییر موازنه / Power Shifts (Optional بند 9.3) | \`PowerShift\` | ${POWER_SHIFTS.length} | [[Cards-Events-and-Scoring]] |`,
   `| مراحل امتیازشماری / Scoring Rounds | \`ScoringRound\` | ${SCORING_ROUNDS.length} | [[Cards-Events-and-Scoring]] |`,
   `| دستورکارهای پنهان / Hidden Agendas | \`HiddenAgenda\` | ${HIDDEN_AGENDAS.length} | [[Cards-Events-and-Scoring]] |`,
   `| **مجموع کل / Total** | — | **${TOTAL_PHYSICAL_CARDS}** | — |`,
@@ -170,7 +173,7 @@ const evLines: string[] = [
   `## ۱. بحران‌ها / Crises (${CRISES.length} cards)`,
   '',
   ...CRISES.map(fmtCardSection),
-  `## ۲. تغییر موازنه‌ها / Power Shifts — Optional §9.3 (${POWER_SHIFTS.length} cards)`,
+  `## ۲. تغییر موازنه‌ها / Power Shifts — Optional بند 9.3 (${POWER_SHIFTS.length} cards)`,
   '',
   ...POWER_SHIFTS.map(fmtCardSection),
   `## ۳. مراحل امتیازشماری / Scoring Rounds (${SCORING_ROUNDS.length} cards)`,

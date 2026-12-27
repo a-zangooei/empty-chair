@@ -16,15 +16,13 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 1، خانهٔ 1 |
 | ردیف مرجع CSV / CSV Row | 63 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > پاداش: ۱ کارت دولتی را از دستهٔ دورریخته‌ها برگردانید و کنترلش کنید (مهره بگذارید)، یا ۱ کارت از دستهٔ کارت‌های اصلی.
+> *Reward: Recover and gain control of 1 Govt card from Discard Pile (place token) or draw 1 from Draw Deck.*
+>
 > جریمه: دولتی‌ها ۲ کارت از کار بیندازند.
-
-**Original English Text:**
-
-> Reward: Recover and gain control of 1 Govt card from Discard Pile (place token) or draw 1 from Draw Deck.
-> Penalty: Govt exhaust 2 cards.
+> *Penalty: Govt exhaust 2 cards.*
 
 ---
 
@@ -40,15 +38,13 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 1، خانهٔ 2 |
 | ردیف مرجع CSV / CSV Row | 64 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > پاداش: ۱+ مهرهٔ محبوبیت.
+> *Reward: Pop Token +1.*
+>
 > جریمه: تجاری‌ها ۲ کارت از کار بیندازند.
-
-**Original English Text:**
-
-> Reward: Pop Token +1.
-> Penalty: Business exhaust 2 cards.
+> *Penalty: Business exhaust 2 cards.*
 
 ---
 
@@ -64,15 +60,13 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 1، خانهٔ 3 |
 | ردیف مرجع CSV / CSV Row | 65 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > پاداش: ۱+ مهرهٔ محبوبیت، یا ۲ کارت از دستهٔ کارت‌های اصلی.
+> *Reward: Pop Token +1 or draw 2 from Draw Deck.*
+>
 > جریمه: دولتی‌ها ۲ مهرهٔ محبوبیت از دست بدهند.
-
-**Original English Text:**
-
-> Reward: Pop Token +1 or draw 2 from Draw Deck.
-> Penalty: Govt lose 2 Pop Tokens.
+> *Penalty: Govt lose 2 Pop Tokens.*
 
 ---
 
@@ -88,15 +82,13 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 1، خانهٔ 4 |
 | ردیف مرجع CSV / CSV Row | 66 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > پاداش: ۲+ مهرهٔ نفوذ، یا ۳ کارت از دستهٔ کارت‌های اصلی.
+> *Reward: Player Token +2 or draw 3 from Draw Deck.*
+>
 > جریمه: همه ۱ کارت تجاری از کار بیندازند و ۱ کارت بحران از ذخیره به میدان ببرند.
-
-**Original English Text:**
-
-> Reward: Player Token +2 or draw 3 from Draw Deck.
-> Penalty: ALL exhaust 1 Business card and move 1 Crisis card from Stash to CM
+> *Penalty: ALL exhaust 1 Business card and move 1 Crisis card from Stash to CM*
 
 ---
 
@@ -112,15 +104,13 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 1، خانهٔ 5 |
 | ردیف مرجع CSV / CSV Row | 67 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > پاداش: ۱ کارت تجاری را از دستهٔ دورریخته‌ها برگردانید و کنترلش کنید (مهره بگذارید).
+> *Reward: Recover and gain control of 1 Business card from Discard Pile (place token).*
+>
 > جریمه: تجاری‌ها ۲ کارت تجاری از کار بیندازند.
-
-**Original English Text:**
-
-> Reward: Recover and gain control of 1 Business card from Discard Pile (place token).
-> Penalty: Business exhaust 2 Business cards.
+> *Penalty: Business exhaust 2 Business cards.*
 
 ---
 
@@ -136,15 +126,13 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 1، خانهٔ 6 |
 | ردیف مرجع CSV / CSV Row | 68 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > پاداش: ۱+ مهرهٔ نفوذ، یا ۱ کارت از دستهٔ کارت‌های اصلی.
+> *Reward: Player Token +1 or draw 1 from Draw Deck.*
+>
 > جریمه: اجتماعی‌ها ۱ کارت از ذخیره دور بریزند.
-
-**Original English Text:**
-
-> Reward: Player Token +1 or draw 1 from Draw Deck.
-> Penalty: Social discard 1 card from Stash.
+> *Penalty: Social discard 1 card from Stash.*
 
 ---
 
@@ -161,15 +149,13 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 1، خانهٔ 7 |
 | ردیف مرجع CSV / CSV Row | 69 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > پاداش: ۱+ مهرهٔ نفوذ، یا ۱ عامل (هر ویژگی‌ای) را از دستهٔ دورریخته‌ها برگردانید و کنترلش کنید (مهره بگذارید).
+> *Reward: Player Token +1 or recover and gain control of 1 Associate (any keyword) from Discard Pile (place token).*
+>
 > جریمه: تجاری‌ها ۲ کارت بحران از ذخیره به میدان ببرند؛ پیشتاز امتیاز کنترل ۱ کارت تجاری یا اجتماعی و ۲ امتیاز از دست بدهد.
-
-**Original English Text:**
-
-> Reward: Player Token +1 or recover and gain control of 1 Associate (any keyword) from Discard Pile (place token).
-> Penalty: Business move 2 Crisis cards from Stash to CM; Most VP lose control of 1 Business or Social card and -2 VP.
+> *Penalty: Business move 2 Crisis cards from Stash to CM; Most VP lose control of 1 Business or Social card and -2 VP.*
 
 ---
 
@@ -186,15 +172,13 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 1، خانهٔ 8 |
 | ردیف مرجع CSV / CSV Row | 70 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > پاداش: ۱ کارت تجاری یا تبهکار را از دستهٔ دورریخته‌ها برگردانید و کنترلش کنید (مهره بگذارید).
+> *Reward: Recover and gain control of 1 Business or Criminal card from Discard Pile (place token)*
+>
 > جریمه: همه کنترل ۱ کارت تجاری یا تبهکار را از دست بدهند؛ پیشتاز امتیاز: ۵− امتیاز.
-
-**Original English Text:**
-
-> Reward: Recover and gain control of 1 Business or Criminal card from Discard Pile (place token)
-> Penalty: ALL lose control of 1 Business or Criminal card; most VP: -5 VP
+> *Penalty: ALL lose control of 1 Business or Criminal card; most VP: -5 VP*
 
 ---
 
@@ -211,15 +195,13 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 1، خانهٔ 9 |
 | ردیف مرجع CSV / CSV Row | 71 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > پاداش: ۲+ مهرهٔ نفوذ، یا ۳ کارت از دستهٔ کارت‌های اصلی.
+> *Reward: Player Token +2 or draw 3 from Draw Deck.*
+>
 > جریمه: همه ۲ کارت تجاری از کار بیندازند؛ پیشتاز امتیاز: ۵− امتیاز.
-
-**Original English Text:**
-
-> Reward: Player Token +2 or draw 3 from Draw Deck.
-> Penalty: ALL exhaust 2 Business cards; most VP: -5 VP.
+> *Penalty: ALL exhaust 2 Business cards; most VP: -5 VP.*
 
 ---
 
@@ -235,15 +217,13 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 2، خانهٔ 1 |
 | ردیف مرجع CSV / CSV Row | 72 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > پاداش: ۱+ مهرهٔ محبوبیت، یا ۲ کارت از دستهٔ کارت‌های اصلی.
+> *Reward: Pop Token +1 or draw 2 from Draw Deck.*
+>
 > جریمه: اجتماعی‌ها ۲ کارت از ذخیره دور بریزند.
-
-**Original English Text:**
-
-> Reward: Pop Token +1 or draw 2 from Draw Deck.
-> Penalty: Social discard 2 cards from Stash.
+> *Penalty: Social discard 2 cards from Stash.*
 
 ---
 
@@ -260,15 +240,13 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 2، خانهٔ 2 |
 | ردیف مرجع CSV / CSV Row | 73 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > پاداش: ۱+ مهرهٔ نفوذ، یا ۲ بحرانِ رویِ دستهٔ دورریخته‌ها به ذخیره اضافه شود.
+> *Reward: Player Token +1 or add top 2 Crises in Discard Pile to Stash*
+>
 > جریمه: دولتی‌ها ۲ کارت از کار بیندازند؛ پیشتاز امتیاز: ۴− امتیاز.
-
-**Original English Text:**
-
-> Reward: Player Token +1 or add top 2 Crises in Discard Pile to Stash
-> Penalty: Govt exhaust 2 cards; most VP -4 VP
+> *Penalty: Govt exhaust 2 cards; most VP -4 VP*
 
 ---
 
@@ -285,15 +263,13 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 2، خانهٔ 3 |
 | ردیف مرجع CSV / CSV Row | 74 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > پاداش: ۱+ مهرهٔ نفوذ، یا ۲ کارت از دستهٔ کارت‌های اصلی.
+> *Reward: Player Token +1 or draw 2 from Draw Deck.*
+>
 > جریمه: همه کنترل ۱ کارت اجتماعی یا تبهکار را از دست بدهند؛ بالاترین بحران مزمنِ دستهٔ دورریخته‌ها به میدان برگردد. پیشتاز امتیاز: ۳− امتیاز.
-
-**Original English Text:**
-
-> Reward: Player Token +1 or draw 2 from Draw Deck.
-> Penalty: ALL: lose control of 1 Social or Criminal card; top Chronic Crisis in Discard Pile replaced in CM. Most VP -3 VP.
+> *Penalty: ALL: lose control of 1 Social or Criminal card; top Chronic Crisis in Discard Pile replaced in CM. Most VP -3 VP.*
 
 ---
 
@@ -309,15 +285,13 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 3، خانهٔ 1 |
 | ردیف مرجع CSV / CSV Row | 81 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > پاداش: رئیس‌جمهور شوید.
+> *Reward: Become El Presidente.*
+>
 > جریمه: تبهکارها کنترل ۱ کارت اجتماعی یا تجاری را از دست بدهند.
-
-**Original English Text:**
-
-> Reward: Become El Presidente.
-> Penalty: Criminal: lose control of 1 Social or Business card.
+> *Penalty: Criminal: lose control of 1 Social or Business card.*
 
 ---
 
@@ -334,15 +308,13 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 3، خانهٔ 2 |
 | ردیف مرجع CSV / CSV Row | 82 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > پاداش: ۱+ مهرهٔ محبوبیت، یا ۱ کارت از دستهٔ کارت‌های اصلی.
+> *Reward: Pop Token +1 or draw 1 from Draw Deck.*
+>
 > جریمه: رئیس‌جمهور ۱ مهرهٔ محبوبیت از دست بدهد؛ همه ۱ کارت اجتماعی از کار بیندازند.
-
-**Original English Text:**
-
-> Reward: Pop Token +1 or draw 1 from Draw Deck.
-> Penalty: El Presidente lose 1 Pop Token; ALL exhaust 1 Social card
+> *Penalty: El Presidente lose 1 Pop Token; ALL exhaust 1 Social card*
 
 ---
 
@@ -358,15 +330,13 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 3، خانهٔ 3 |
 | ردیف مرجع CSV / CSV Row | 83 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > پاداش: ۱+ مهرهٔ محبوبیت، یا ۱ کارت از دستهٔ کارت‌های اصلی.
+> *Reward: Pop Token +1 or draw 1 from Draw Deck.*
+>
 > جریمه: اجتماعی‌ها ۱ مهرهٔ محبوبیت از دست بدهند؛ همه ۱ کارت تجاری از کار بیندازند.
-
-**Original English Text:**
-
-> Reward: Pop Token +1 or draw 1 from Draw Deck.
-> Penalty: Social lose 1 Pop Token; ALL exhaust 1 Business card
+> *Penalty: Social lose 1 Pop Token; ALL exhaust 1 Business card*
 
 ---
 
@@ -382,15 +352,13 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 3، خانهٔ 4 |
 | ردیف مرجع CSV / CSV Row | 84 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > پاداش: ۱+ مهرهٔ محبوبیت، یا ۱ کارت اجتماعی یا رسانه را از دستهٔ دورریخته‌ها برگردانید و کنترلش کنید (مهره بگذارید).
+> *Reward: Pop Token +1 or recover and gain control of 1 Social or Media card from Discard Pile (place token).*
+>
 > جریمه: اجتماعی‌ها ۲ کارت تجاری یا اجتماعی از کار بیندازند.
-
-**Original English Text:**
-
-> Reward: Pop Token +1 or recover and gain control of 1 Social or Media card from Discard Pile (place token).
-> Penalty: Social: exhaust 2 Business or Social cards.
+> *Penalty: Social: exhaust 2 Business or Social cards.*
 
 ---
 
@@ -406,15 +374,13 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 3، خانهٔ 5 |
 | ردیف مرجع CSV / CSV Row | 85 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > پاداش: ۱+ مهرهٔ محبوبیت، یا ۱ کارت از دستهٔ کارت‌های اصلی.
+> *Reward: Pop Token +1 or draw 1 from Draw Deck.*
+>
 > جریمه: رسانه‌ای‌ها ۱ کارت از ذخیره دور بریزند.
-
-**Original English Text:**
-
-> Reward: Pop Token +1 or draw 1 from Draw Deck.
-> Penalty: Media discard 1 card from Stash.
+> *Penalty: Media discard 1 card from Stash.*
 
 ---
 
@@ -430,15 +396,13 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 3، خانهٔ 6 |
 | ردیف مرجع CSV / CSV Row | 86 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > پاداش: ۱+ مهرهٔ محبوبیت، یا ۱ کارت از دستهٔ کارت‌های اصلی.
+> *Reward: Pop Token +1 or draw 1 from Draw Deck.*
+>
 > جریمه: تجاری‌ها ۱ بحران از ذخیره دور بریزند.
-
-**Original English Text:**
-
-> Reward: Pop Token +1 or draw 1 from Draw Deck.
-> Penalty: Business discard 1 Crisis from Stash.
+> *Penalty: Business discard 1 Crisis from Stash.*
 
 ---
 
@@ -454,15 +418,13 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 3، خانهٔ 7 |
 | ردیف مرجع CSV / CSV Row | 87 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > پاداش: ۱+ مهرهٔ محبوبیت برای شما و ۱+ برای رئیس‌جمهور.
+> *Reward: Pop Token +1, El Presidente Pop Token +1.*
+>
 > جریمه: رئیس‌جمهور همهٔ مهره‌های محبوبیتش را از دست بدهد.
-
-**Original English Text:**
-
-> Reward: Pop Token +1, El Presidente Pop Token +1.
-> Penalty: El Presidente lose all Pop Tokens.
+> *Penalty: El Presidente lose all Pop Tokens.*
 
 ---
 
@@ -478,15 +440,13 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 3، خانهٔ 8 |
 | ردیف مرجع CSV / CSV Row | 88 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > پاداش: ۱ کارت نظامی را از دستهٔ دورریخته‌ها برگردانید و کنترلش کنید (مهره بگذارید)، یا ۲ کارت از دستهٔ کارت‌های اصلی.
+> *Reward: Recover and gain control of 1 Armed card from Discard Pile (place token) or draw 2 from Draw Deck.*
+>
 > جریمه: دولتی‌ها ۱ گروه نظامی دور بریزند.
-
-**Original English Text:**
-
-> Reward: Recover and gain control of 1 Armed card from Discard Pile (place token) or draw 2 from Draw Deck.
-> Penalty: Govt discard 1 Armed Group.
+> *Penalty: Govt discard 1 Armed Group.*
 
 ---
 
@@ -502,15 +462,13 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 3، خانهٔ 9 |
 | ردیف مرجع CSV / CSV Row | 89 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > پاداش: ۱+ مهرهٔ محبوبیت، یا ۱ کارت از دستهٔ کارت‌های اصلی.
+> *Reward: Pop Token +1 or draw 1 from Draw Deck.*
+>
 > جریمه: رسانه‌ای‌ها ۲ کارت از کار بیندازند.
-
-**Original English Text:**
-
-> Reward: Pop Token +1 or draw 1 from Draw Deck.
-> Penalty: Media exhaust 2 cards.
+> *Penalty: Media exhaust 2 cards.*
 
 ---
 
@@ -526,15 +484,13 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 4، خانهٔ 1 |
 | ردیف مرجع CSV / CSV Row | 90 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > پاداش: رئیس‌جمهور شوید.
+> *Reward: Become El Presidente.*
+>
 > جریمه: همه ۱ کارت اجتماعی یا تجاری دور بریزند.
-
-**Original English Text:**
-
-> Reward: Become El Presidente.
-> Penalty: ALL discard 1 Social or Business card.
+> *Penalty: ALL discard 1 Social or Business card.*
 
 ---
 
@@ -550,15 +506,13 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 4، خانهٔ 2 |
 | ردیف مرجع CSV / CSV Row | 91 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > پاداش: ۱+ مهرهٔ محبوبیت، یا ۱ عامل (هر ویژگی‌ای) را از دستهٔ دورریخته‌ها برگردانید و کنترلش کنید (مهره بگذارید).
+> *Reward: Pop Token +1 or recover and gain control of 1 Associate (any keyword) from Discard Pile (place token).*
+>
 > جریمه: دولتی‌ها ۱ مهرهٔ محبوبیت از دست بدهند.
-
-**Original English Text:**
-
-> Reward: Pop Token +1 or recover and gain control of 1 Associate (any keyword) from Discard Pile (place token).
-> Penalty: Govt lose 1 Pop Token.
+> *Penalty: Govt lose 1 Pop Token.*
 
 ---
 
@@ -574,19 +528,17 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 4، خانهٔ 3 |
 | ردیف مرجع CSV / CSV Row | 92 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > پاداش: ۱+ مهرهٔ محبوبیت، یا ۲ کارت از دستهٔ کارت‌های اصلی.
+> *Reward: Pop Token +1 or draw 2 from Draw Deck.*
+>
 > جریمه: تبهکارها ۲ کارت اجتماعی یا تجاری از کار بیندازند.
-
-**Original English Text:**
-
-> Reward: Pop Token +1 or draw 2 from Draw Deck.
-> Penalty: Criminal exhaust 2 Social or Business cards.
+> *Penalty: Criminal exhaust 2 Social or Business cards.*
 
 ---
 
-## ۲. تغییر موازنه‌ها / Power Shifts — Optional §9.3 (6 cards)
+## ۲. تغییر موازنه‌ها / Power Shifts — Optional بند 9.3 (6 cards)
 
 ### قانون و آشوب — Law and Disorder
 
@@ -600,13 +552,10 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 2، خانهٔ 4 |
 | ردیف مرجع CSV / CSV Row | 75 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > فقط این دور بازی: گروه‌های نظامی، با هر ویژگی‌ای که اعلام شده باشد، می‌توانند در حمله یا دفاعِ تهدید به کار روند.
-
-**Original English Text:**
-
-> This Game-turn only, Armed Groups may be used or included in a Threaten regardless of declared Keyword, on attack or defence.
+> *This Game-turn only, Armed Groups may be used or included in a Threaten regardless of declared Keyword, on attack or defence.*
 
 ---
 
@@ -622,13 +571,10 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 2، خانهٔ 5 |
 | ردیف مرجع CSV / CSV Row | 76 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > همهٔ گروه‌های دولتی فوراً از کار بیفتند.
-
-**Original English Text:**
-
-> Exhaust all Government Groups immediately.
+> *Exhaust all Government Groups immediately.*
 
 ---
 
@@ -644,13 +590,10 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 2، خانهٔ 6 |
 | ردیف مرجع CSV / CSV Row | 77 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > همهٔ گروه‌های تجاری فوراً از کار بیفتند.
-
-**Original English Text:**
-
-> Exhaust all Business Groups immediately.
+> *Exhaust all Business Groups immediately.*
 
 ---
 
@@ -666,13 +609,10 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 2، خانهٔ 7 |
 | ردیف مرجع CSV / CSV Row | 78 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > فقط این دور بازی: بازیکنان نمی‌توانند پایگاه قدرت دیگران را تهدید کنند (کودتا مجاز است).
-
-**Original English Text:**
-
-> This Game-turn only, players may not Threaten other players' Power Bases this turn (Coups are permitted).
+> *This Game-turn only, players may not Threaten other players' Power Bases this turn (Coups are permitted).*
 
 ---
 
@@ -688,13 +628,10 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 2، خانهٔ 8 |
 | ردیف مرجع CSV / CSV Row | 79 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > فقط این دور بازی: در تهدید یا کودتا، هر طرف (حمله یا دفاع) حداکثر ۲ گروه یا عامل به کار می‌برد.
-
-**Original English Text:**
-
-> This Game-turn only, no more than 2 Groups or Agents may be involved in a Threaten or Coup, on attack or defence.
+> *This Game-turn only, no more than 2 Groups or Agents may be involved in a Threaten or Coup, on attack or defence.*
 
 ---
 
@@ -710,13 +647,10 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 2، خانهٔ 9 |
 | ردیف مرجع CSV / CSV Row | 80 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > فقط این دور بازی: هر بازیکنی می‌تواند با ازکارانداختن گروه یا عامل مجاز، به مجموع مدافع در تهدید یا کودتا اضافه کند. ازکارانداختن پیش از ریختن تاس. اگر مدافع ببرد، هر یاری‌دهنده ۱ مهرهٔ محبوبیت می‌گیرد.
-
-**Original English Text:**
-
-> This Game-turn only, any players may add to the Defender's total in a Threaten or Coup if they exhaust eligible Groups or Agents. Exhaust before the die is rolled. Each assisting player gains 1 Popularity Token if the Defender wins.
+> *This Game-turn only, any players may add to the Defender's total in a Threaten or Coup if they exhaust eligible Groups or Agents. Exhaust before the die is rolled. Each assisting player gains 1 Popularity Token if the Defender wins.*
 
 ---
 
@@ -733,19 +667,16 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 4، خانهٔ 4 |
 | ردیف مرجع CSV / CSV Row | 93 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > برای هر گروه یا عاملِ کاملاً در کنترل، ۱+ امتیاز:
+> *+1 VP each Fully controlled Group/ Associate:*
+>
 > تجاری، تبهکار، دولتی
+> *Business, Criminal, Government*
+>
 > (اگر خودتان اجرایش کنید، می‌توانید ۱ ویژگی را نادیده بگیرید)
-
-**Original English Text:**
-
-> +1 VP each Fully controlled Group/ Associate:
-> Business
-> Criminal
-> Government
-> (if triggered, may ignore 1 Keyword)
+> *(if triggered, may ignore 1 Keyword)*
 
 ---
 
@@ -760,19 +691,16 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 4، خانهٔ 5 |
 | ردیف مرجع CSV / CSV Row | 94 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > برای هر گروه یا عاملِ کاملاً در کنترل، ۱+ امتیاز:
+> *+1 VP each Fully controlled Group/ Associate:*
+>
 > دولتی، رسانه، اجتماعی
+> *Government, Media, Social*
+>
 > (اگر خودتان اجرایش کنید، می‌توانید ۱ ویژگی را نادیده بگیرید)
-
-**Original English Text:**
-
-> +1 VP each Fully controlled Group/ Associate:
-> Government
-> Media
-> Social
-> (if triggered, may ignore 1 Keyword)
+> *(if triggered, may ignore 1 Keyword)*
 
 ---
 
@@ -787,19 +715,16 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 4، خانهٔ 6 |
 | ردیف مرجع CSV / CSV Row | 95 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > برای هر گروه یا عاملِ کاملاً در کنترل، ۱+ امتیاز:
+> *+1 VP each Fully controlled Group/ Associate:*
+>
 > نظامی، تجاری، تبهکار
+> *Armed, Business, Criminal*
+>
 > (اگر خودتان اجرایش کنید، می‌توانید ۱ ویژگی را نادیده بگیرید)
-
-**Original English Text:**
-
-> +1 VP each Fully controlled Group/ Associate:
-> Armed
-> Business
-> Criminal
-> (if triggered, may ignore 1 Keyword)
+> *(if triggered, may ignore 1 Keyword)*
 
 ---
 
@@ -814,19 +739,16 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 4، خانهٔ 9 |
 | ردیف مرجع CSV / CSV Row | 98 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > برای هر گروه یا عاملِ کاملاً در کنترل، ۱+ امتیاز:
+> *+1 VP each Fully controlled Group/ Associate:*
+>
 > نظامی، رسانه، اجتماعی
+> *Armed, Media, Social*
+>
 > (اگر خودتان اجرایش کنید، می‌توانید ۱ ویژگی را نادیده بگیرید)
-
-**Original English Text:**
-
-> +1 VP each Fully controlled Group/ Associate:
-> Armed
-> Media
-> Social
-> (if triggered, may ignore 1 Keyword)
+> *(if triggered, may ignore 1 Keyword)*
 
 ---
 
@@ -843,19 +765,15 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 4، خانهٔ 7 |
 | ردیف مرجع CSV / CSV Row | 96 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > مجموعه‌ها: اجتماعی ترکیبی (هر نوع) ×۴
+> *Sets: Mixed Social (any) x 4*
 
-**Original English Text:**
+**متن داستانی / Flavor:**
 
-> Sets:
-> Mixed Social (any) x 4
-
-**متن داستانی / Flavor Text:**
-
-- FA: *«همان تغییری باش که می‌خواهی در جهان ببینی.»*
-- EN: *“Be the change you want to see in the world.”*
+> «همان تغییری باش که می‌خواهی در جهان ببینی.»
+> *“Be the change you want to see in the world.”*
 
 ---
 
@@ -870,21 +788,18 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 4، خانهٔ 8 |
 | ردیف مرجع CSV / CSV Row | 97 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
-> در پایان بازی:
-> ۲+ برای هر گروه/عامل نظامی در پایگاه قدرت.
-> ۱+ برای هر بحران نظامی در ذخیره.
+> ۲+ برای هر گروه/عامل نظامی در پایگاه قدرت در پایان بازی.
+> *+2 each Armed Group/Associate in Power Base at game end.*
+>
+> ۱+ برای هر بحران نظامی در ذخیره در پایان بازی.
+> *+1 each Armed Crisis in Stash at game end.*
 
-**Original English Text:**
+**متن داستانی / Flavor:**
 
-> +2 each Armed Group/Associate in Power Base at game end.
-> +1 each Armed Crisis in Stash at game end.
-
-**متن داستانی / Flavor Text:**
-
-- FA: *«ترس‌انگیز بودن بهتر از محبوب بودن است، اگر هر دو با هم ممکن نباشد.» ماکیاولی*
-- EN: *“It is better to be feared than loved, if you cannot be both.” -Machiavelli*
+> «ترس‌انگیز بودن بهتر از محبوب بودن است، اگر هر دو با هم ممکن نباشد.» ماکیاولی
+> *“It is better to be feared than loved, if you cannot be both.” -Machiavelli*
 
 ---
 
@@ -899,19 +814,15 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 5، خانهٔ 1 |
 | ردیف مرجع CSV / CSV Row | 99 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > مجموعه‌ها: گروه/عامل ترکیبی اجتماعی/دولتی ×۴
+> *Sets: Mixed Social/Government Groups/Associates x 4*
 
-**Original English Text:**
+**متن داستانی / Flavor:**
 
-> Sets:
-> Mixed Social/Government Groups/Associates x 4
-
-**متن داستانی / Flavor Text:**
-
-- FA: *«آب نرم‌ترین چیز است، اما در کوه و زمین نفوذ می‌کند.» لائوتسه*
-- EN: *“Water is the softest thing, yet it can penetrate mountains and earth.” -Lao Tzu*
+> «آب نرم‌ترین چیز است، اما در کوه و زمین نفوذ می‌کند.» لائوتسه
+> *“Water is the softest thing, yet it can penetrate mountains and earth.” -Lao Tzu*
 
 ---
 
@@ -926,19 +837,15 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 5، خانهٔ 2 |
 | ردیف مرجع CSV / CSV Row | 100 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > مجموعه‌ها: تجاری ترکیبی (هر نوع) ×۴
+> *Sets: Mixed Business (any) x 4*
 
-**Original English Text:**
+**متن داستانی / Flavor:**
 
-> Sets:
-> Mixed Business (any) x 4
-
-**متن داستانی / Flavor Text:**
-
-- FA: *«کارِ کسب‌وکار، سرشلوغی است.»*
-- EN: *“The business of business is busyness.”*
+> «کارِ کسب‌وکار، سرشلوغی است.»
+> *“The business of business is busyness.”*
 
 ---
 
@@ -953,19 +860,15 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 5، خانهٔ 3 |
 | ردیف مرجع CSV / CSV Row | 101 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > مجموعه‌ها: رسانه ترکیبی (هر نوع) ×۳
+> *Sets: Mixed Media (any) x 3*
 
-**Original English Text:**
+**متن داستانی / Flavor:**
 
-> Sets:
-> Mixed Media (any) x 3
-
-**متن داستانی / Flavor Text:**
-
-- FA: *«پول می‌دهی تا بفهمی واقعاً چه فکر می‌کنی.» ج. ر. «باب» دابز*
-- EN: *“You’ll pay to know what you really think.” J.R. “Bob” Dobbs ™*
+> «پول می‌دهی تا بفهمی واقعاً چه فکر می‌کنی.» ج. ر. «باب» دابز
+> *“You’ll pay to know what you really think.” J.R. “Bob” Dobbs ™*
 
 ---
 
@@ -980,22 +883,18 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 5، خانهٔ 4 |
 | ردیف مرجع CSV / CSV Row | 102 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
-> امتیاز در پایان بازی:
-> ۲+ برای هر گروه در پایگاه قدرت.
-> ۱+ برای هر عامل در پایگاه قدرت.
+> ۲+ برای هر گروه در پایگاه قدرت در پایان بازی.
+> *+2 per Group in Power Base at game end.*
+>
+> ۱+ برای هر عامل در پایگاه قدرت در پایان بازی.
+> *+1 per Associate in Power Base at game end.*
 
-**Original English Text:**
+**متن داستانی / Flavor:**
 
-> VPs:
-> +2 per Group in Power Base at game end.
-> +1 per Associate in Power Base at game end.
-
-**متن داستانی / Flavor Text:**
-
-- FA: *«باید همه‌شان را بگیرم.»*
-- EN: *“Gotta catch ‘em all.”*
+> «باید همه‌شان را بگیرم.»
+> *“Gotta catch ‘em all.”*
 
 ---
 
@@ -1010,19 +909,15 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 5، خانهٔ 5 |
 | ردیف مرجع CSV / CSV Row | 103 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > مجموعه‌ها: گروه/عامل ×۴، از ۴ ویژگی هرکدام ۱
+> *Sets: Groups/Associates x 4, 1 each of 4 Keywords*
 
-**Original English Text:**
+**متن داستانی / Flavor:**
 
-> Sets:
-> Groups/Associates x 4, 1 each of 4 Keywords
-
-**متن داستانی / Flavor Text:**
-
-- FA: *«نمی‌توانند همهٔ ما را یک‌جا بگیرند.»*
-- EN: *“They can’t get us all at once.”*
+> «نمی‌توانند همهٔ ما را یک‌جا بگیرند.»
+> *“They can’t get us all at once.”*
 
 ---
 
@@ -1037,18 +932,14 @@
 | مرجع PDF / PDF Ref | بحران‌ها، ص 5، خانهٔ 6 |
 | ردیف مرجع CSV / CSV Row | 104 |
 
-**متن قوانین (فارسی):**
+**قانون:**
 
 > در پایان بازی، ۲+ امتیاز برای هر بحران (هر ویژگی‌ای) در ذخیره.
+> *+2 VP per Crisis (any Keyword) in Stash at game end.*
 
-**Original English Text:**
+**متن داستانی / Flavor:**
 
-> VP:
-> +2 VP per Crisis (any Keyword) in Stash at game end.
-
-**متن داستانی / Flavor Text:**
-
-- FA: *«وقتی تمام شد، از من تشکر می‌کنی.»*
-- EN: *“You’ll thank me when it’s over.”*
+> «وقتی تمام شد، از من تشکر می‌کنی.»
+> *“You’ll thank me when it’s over.”*
 
 ---

@@ -55,11 +55,11 @@ export function AgoraBoard({
         </div>
       </div>
 
-      {/* Active Power Shift Banner (Optional §9.3) */}
+      {/* Active Power Shift Banner (Optional بند 9.3) */}
       {state.activePowerShifts.length > 0 && (
         <div className="flex flex-col gap-1.5">
           <div className="text-[11px] font-semibold text-[#e6c470]">
-            تغییر موازنهٔ فعال در این دور (<span dir="ltr">§9.3</span>)
+            تغییر موازنهٔ فعال در این دور (بند 9.3)
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {state.activePowerShifts.map((ps) => {
@@ -247,7 +247,7 @@ export function AgoraBoard({
                 onClick={() =>
                   onInspectCard({
                     cardId: c.cardId,
-                    statusTextFa: 'روباز در میدان (Agora) — قابل کنترل با کنش \u2066§5.11\u2069',
+                    statusTextFa: 'روباز در میدان (Agora) — قابل کنترل با کنش بند 5.11',
                   })
                 }
               />
@@ -260,7 +260,7 @@ export function AgoraBoard({
       <div className="pt-2 border-t border-[#e6dcc6]/12">
         <div className="flex items-center justify-between text-[11px] text-[#b8c4bc] mb-1.5">
           <span>
-            مسیر امتیاز (VP Track · <span dir="ltr">§2.2</span>)
+            مسیر امتیاز (VP Track · بند 2.2)
           </span>
           <span className="tabular-nums">مقیاس ۰ تا ۴۹ (عبور از ۵۰: چرخش نشان)</span>
         </div>

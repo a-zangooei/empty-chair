@@ -15,7 +15,7 @@ export interface ScoringRoundPlayerBreakdown {
 }
 
 /**
- * Rule §8.2: Scoring Round VP calculation.
+ * Rule بند 8.2: Scoring Round VP calculation.
  * Players score 1 VP for each matching Keyword among their controlled Groups or Agents.
  * If voluntarily executed from hand, the triggering player may ignore 1 Keyword for all players.
  */
@@ -44,7 +44,7 @@ export function calculateScoringRound(
 }
 
 /**
- * Rule §8.3: Escalating set VP: 1st = 5 VP, 2nd = 10 VP, 3rd+ = 15 VP each.
+ * Rule بند 8.3: Escalating set VP: 1st = 5 VP, 2nd = 10 VP, 3rd+ = 15 VP each.
  */
 export function setCountToVp(setCount: number): number {
   if (setCount <= 0) return 0;
@@ -227,7 +227,7 @@ function evaluateAgendaScheme(
     return { vp, sets: [], flatDetailsFa };
   }
 
-  // Greedy-optimal non-overlapping set builder (§8.3)
+  // Greedy-optimal non-overlapping set builder (بند 8.3)
   let pool = buildEligiblePool(player, personalityCountsAsKw);
   let remainingPop = player.popTokens;
   const sets: SetBreakdown[] = [];
@@ -316,7 +316,7 @@ function evaluateAgendaScheme(
 
   // For single-requirement agendas (like Mixed Business x 4), build as many sets as possible!
   // For multi-requirement agendas (like Santiago: Crim x3, Bus x3, Gov x4), build each requirement once
-  // and if cards remain, check repeated sets of that same requirement (rule §8.3: "3rd and each succeeding set").
+  // and if cards remain, check repeated sets of that same requirement (rule بند 8.3: "3rd and each succeeding set").
   let madeProgress = true;
   while (madeProgress) {
     madeProgress = false;
@@ -394,7 +394,7 @@ export function evaluateBestAgendaForCard(
 
 /**
  * Compute full final scores for all non-eliminated players (and display eliminated players too).
- * Rule §8.0: Tie-breaker goes to El Presidente (regardless of VP total!).
+ * Rule بند 8.0: Tie-breaker goes to El Presidente (regardless of VP total!).
  */
 export function calculateFinalScores(
   players: PlayerState[],
@@ -404,7 +404,7 @@ export function calculateFinalScores(
     const personalityDef = getCardDef(p.personalityId);
     const persEval = evaluateBestAgendaForCard(p, personalityDef);
 
-    // Check Hidden Agendas strictly in STASH (never in hand — §8.3)
+    // Check Hidden Agendas strictly in STASH (never in hand — بند 8.3)
     const stashAgendas = p.stash
       .map((c) => getCardDef(c.cardId))
       .filter((d) => d.type === 'HiddenAgenda');
@@ -459,7 +459,7 @@ export function calculateFinalScores(
 
   let winnerId = tied[0].playerId;
   if (tied.length > 1) {
-    // §8.0: "If there is a tie, the player who is El Presidente wins (no matter what their VP total is!)"
+    // بند 8.0: "If there is a tie, the player who is El Presidente wins (no matter what their VP total is!)"
     winnerId = presidenteId;
   }
 
