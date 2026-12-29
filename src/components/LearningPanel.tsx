@@ -12,6 +12,7 @@ export function LearningPanel({
   learningMode,
   onJumpToSnapshot,
   onInspectCard,
+  mobileFullPage = false,
 }: {
   logs: RuleLogEntry[];
   snapshots: GameSnapshot[];
@@ -19,6 +20,7 @@ export function LearningPanel({
   learningMode: boolean;
   onJumpToSnapshot: (snap: GameSnapshot) => void;
   onInspectCard: (payload: InspectPayload) => void;
+  mobileFullPage?: boolean;
 }) {
   const [tab, setTab] = useState<'latest' | 'log' | 'glossary'>('latest');
   const latest = logs[logs.length - 1];
@@ -26,14 +28,14 @@ export function LearningPanel({
   return (
     <aside
       aria-label="پنل روایت، آموزش و گزارش رویدادها"
-      className="rounded-lg border border-[#e6dcc6]/18 bg-[#182924] flex flex-col overflow-hidden"
+      className="rounded-xl xl:rounded-lg border border-[#e6dcc6]/18 bg-[#182924] flex flex-col overflow-hidden"
     >
       {/* Segmented Tabs */}
       <div className="flex items-center border-b border-[#e6dcc6]/15 bg-[#12201b] p-1 gap-1">
         <button
           type="button"
           onClick={() => setTab('latest')}
-          className={`flex-1 py-1.5 px-2 text-xs font-medium rounded flex items-center justify-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap ${
+          className={`flex-1 min-h-[44px] xl:min-h-0 py-2 xl:py-1.5 px-2 text-xs font-medium rounded-lg xl:rounded flex items-center justify-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap ${
             tab === 'latest'
               ? 'bg-[#264038] text-[#f7f3e9]'
               : 'text-[#b8c4bc] hover:text-[#f7f3e9]'
@@ -45,7 +47,7 @@ export function LearningPanel({
         <button
           type="button"
           onClick={() => setTab('log')}
-          className={`flex-1 py-1.5 px-2 text-xs font-medium rounded flex items-center justify-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap ${
+          className={`flex-1 min-h-[44px] xl:min-h-0 py-2 xl:py-1.5 px-2 text-xs font-medium rounded-lg xl:rounded flex items-center justify-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap ${
             tab === 'log'
               ? 'bg-[#264038] text-[#f7f3e9]'
               : 'text-[#b8c4bc] hover:text-[#f7f3e9]'
@@ -57,7 +59,7 @@ export function LearningPanel({
         <button
           type="button"
           onClick={() => setTab('glossary')}
-          className={`flex-1 py-1.5 px-2 text-xs font-medium rounded flex items-center justify-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap ${
+          className={`flex-1 min-h-[44px] xl:min-h-0 py-2 xl:py-1.5 px-2 text-xs font-medium rounded-lg xl:rounded flex items-center justify-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap ${
             tab === 'glossary'
               ? 'bg-[#264038] text-[#f7f3e9]'
               : 'text-[#b8c4bc] hover:text-[#f7f3e9]'
@@ -69,7 +71,13 @@ export function LearningPanel({
       </div>
 
       {/* Body */}
-      <div className="p-3 overflow-y-auto scroll-thin max-h-[calc(100vh-140px)] lg:max-h-[calc(100vh-120px)] flex-1">
+      <div
+        className={`p-3.5 xl:p-3 flex-1 ${
+          mobileFullPage
+            ? ''
+            : 'overflow-y-auto scroll-thin max-h-[calc(100vh-140px)] lg:max-h-[calc(100vh-120px)]'
+        }`}
+      >
         {tab === 'latest' && latest && (
           <div className="space-y-3 animate-pop" key={latest.step}>
             {/* Header */}
@@ -186,7 +194,7 @@ export function LearningPanel({
                         key={cid}
                         type="button"
                         onClick={() => onInspectCard({ cardId: cid })}
-                        className="text-[11px] px-2 py-1 rounded bg-[#f7f3e9]/12 hover:bg-[#f7f3e9]/22 text-[#f7f3e9] cursor-pointer transition-colors"
+                        className="text-xs xl:text-[11px] min-h-[40px] xl:min-h-0 px-3 py-1.5 xl:px-2 xl:py-1 rounded-md xl:rounded bg-[#f7f3e9]/12 hover:bg-[#f7f3e9]/22 active:scale-[0.98] text-[#f7f3e9] cursor-pointer transition-all"
                       >
                         {d.nameFa}
                       </button>
@@ -255,7 +263,7 @@ export function LearningPanel({
                         <button
                           type="button"
                           onClick={() => onJumpToSnapshot(snap)}
-                          className="text-[10px] px-1.5 py-0.5 rounded bg-[#f7f3e9]/12 hover:bg-[#c49a45]/35 text-[#f7f3e9] inline-flex items-center gap-1 cursor-pointer shrink-0"
+                          className="text-[11px] xl:text-[10px] min-h-[38px] xl:min-h-0 px-3 py-1.5 xl:px-1.5 xl:py-0.5 rounded-md xl:rounded bg-[#f7f3e9]/12 hover:bg-[#c49a45]/35 active:scale-[0.98] text-[#f7f3e9] inline-flex items-center gap-1.5 xl:gap-1 cursor-pointer shrink-0 transition-all"
                           title="پرش به وضعیت بازی در این لحظه"
                         >
                           <RotateCcw className="w-3 h-3" />

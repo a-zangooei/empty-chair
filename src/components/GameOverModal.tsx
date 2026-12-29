@@ -26,13 +26,16 @@ export function GameOverModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/78 animate-pop"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-black/78"
       role="dialog"
       aria-modal="true"
       aria-label="پایان مسابقه و امتیازشماری نهایی"
     >
-      <div className="w-full max-w-3xl max-h-[90vh] overflow-y-auto scroll-thin bg-[#162621] border-2 border-[#c49a45] rounded-lg shadow-2xl p-5 space-y-5">
-        <div className="text-center space-y-1.5 border-b border-[#e6dcc6]/15 pb-4">
+      <div className="w-full max-w-3xl max-h-[92dvh] sm:max-h-[90vh] overflow-y-auto scroll-thin bg-[#162621] border-t-2 sm:border-2 border-[#c49a45] rounded-t-2xl sm:rounded-lg shadow-2xl p-4 sm:p-5 pb-safe space-y-4 sm:space-y-5 animate-sheet-up">
+        <div className="sm:hidden -mt-1 flex justify-center" aria-hidden="true">
+          <div className="w-10 h-1 rounded-full bg-[#e6dcc6]/35" />
+        </div>
+        <div className="text-center space-y-1.5 border-b border-[#e6dcc6]/15 pb-3.5 sm:pb-4">
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#c49a45]/20 text-[#e6c470] mx-auto">
             <Award className="w-7 h-7" />
           </div>
@@ -43,7 +46,7 @@ export function GameOverModal({
               <>پایان بازی پس از اجرای چهارمین امتیازشماری (بند 8.0)</>
             )}
           </div>
-          <h2 className="text-2xl font-bold text-[#f7f3e9]">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#f7f3e9]">
             برنده: {winner.playerName} با {winner.totalVp} امتیاز
           </h2>
           {sorted.filter((s) => s.totalVp === winner.totalVp).length > 1 && (
@@ -147,12 +150,12 @@ export function GameOverModal({
         </div>
 
         {/* Actions */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+        <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-2 sm:gap-2.5 pt-2 pb-1">
           <button
             type="button"
             data-start="true"
             onClick={onNewSeed}
-            className="px-5 py-2.5 rounded bg-[#c49a45] hover:bg-[#d4ab54] text-[#14211d] font-bold text-sm inline-flex items-center gap-2 cursor-pointer"
+            className="w-full sm:w-auto min-h-[48px] px-5 py-2.5 rounded-xl sm:rounded bg-[#c49a45] hover:bg-[#d4ab54] active:scale-[0.98] text-[#14211d] font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer transition-all"
           >
             <Shuffle className="w-4 h-4" />
             مسابقه با بذر جدید
@@ -160,7 +163,7 @@ export function GameOverModal({
           <button
             type="button"
             onClick={onRestartSameSeed}
-            className="px-4 py-2.5 rounded border border-[#e6dcc6]/30 bg-[#1e332c] hover:bg-[#284239] text-[#f7f3e9] text-sm font-medium inline-flex items-center gap-2 cursor-pointer"
+            className="w-full sm:w-auto min-h-[48px] px-4 py-2.5 rounded-xl sm:rounded border border-[#e6dcc6]/30 bg-[#1e332c] hover:bg-[#284239] active:scale-[0.98] text-[#f7f3e9] text-sm font-medium inline-flex items-center justify-center gap-2 cursor-pointer transition-all"
           >
             <RotateCcw className="w-4 h-4" />
             تکرار همین بذر (#{state.seed})
@@ -168,7 +171,7 @@ export function GameOverModal({
           <button
             type="button"
             onClick={onCloseToInspect}
-            className="px-4 py-2.5 rounded text-[#d6ccb6] hover:text-[#f7f3e9] hover:bg-white/10 text-sm cursor-pointer"
+            className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl sm:rounded text-[#d6ccb6] hover:text-[#f7f3e9] hover:bg-white/10 text-sm inline-flex items-center justify-center cursor-pointer transition-all"
           >
             بازبینی میز و گزارش
           </button>

@@ -79,17 +79,17 @@ export function SetupScreen({
   }, [onStart]);
 
   return (
-    <main className="min-h-screen felt-surface flex items-center justify-center p-4 sm:p-8">
-      <div className="w-full max-w-4xl space-y-6">
+    <main className="min-h-dvh felt-surface flex items-center justify-center p-4 pt-safe pb-safe sm:p-8">
+      <div className="w-full max-w-4xl space-y-5 sm:space-y-6 py-2">
         {/* Emblem & Title Lockup */}
-        <header className="text-center space-y-3">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-lg border border-[#c49a45]/60 bg-[#14231e] text-[#e6c470] shadow-lg mx-auto">
+        <header className="text-center space-y-2.5 sm:space-y-3">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl sm:rounded-lg border border-[#c49a45]/60 bg-[#14231e] text-[#e6c470] shadow-lg mx-auto">
             <PresidentePodiumIcon className="w-8 h-8" />
           </div>
           <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#f7f3e9] leading-tight">
             صندلی خالی است
           </h1>
-          <p className="font-card-en text-base sm:text-lg text-[#e6c470]" dir="ltr">
+          <p className="font-card-en text-sm sm:text-lg text-[#e6c470]" dir="ltr">
             The Chair Is Empty · Brian Train (v1.7)
           </p>
           <p className="text-xs sm:text-sm text-[#d6ccb6] max-w-2xl mx-auto leading-relaxed">
@@ -99,12 +99,12 @@ export function SetupScreen({
         </header>
 
         {/* Primary Action Strip */}
-        <div className="flex flex-wrap items-center justify-center gap-3">
+        <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-3">
           <button
             type="button"
             data-start="true"
             onClick={onStart}
-            className="px-7 py-3 rounded-md bg-[#c49a45] hover:bg-[#d4ab54] text-[#14211d] font-bold text-sm inline-flex items-center gap-2 shadow-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f7f3e9]"
+            className="w-full sm:w-auto min-h-[48px] px-7 py-3 rounded-xl sm:rounded-md bg-[#c49a45] hover:bg-[#d4ab54] active:scale-[0.98] text-[#14211d] font-bold text-sm inline-flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f7f3e9]"
           >
             <Play className="w-4 h-4 fill-current" />
             شروع مسابقه چهارنفره
@@ -114,10 +114,10 @@ export function SetupScreen({
             <button
               type="button"
               onClick={onResumeSaved}
-              className="px-5 py-3 rounded-md border border-[#e6dcc6]/35 bg-[#1b2f28] hover:bg-[#243d34] text-[#f7f3e9] font-semibold text-sm inline-flex items-center gap-2 transition-colors cursor-pointer"
+              className="w-full sm:w-auto min-h-[48px] px-5 py-3 rounded-xl sm:rounded-md border border-[#e6dcc6]/35 bg-[#1b2f28] hover:bg-[#243d34] active:scale-[0.98] text-[#f7f3e9] font-semibold text-sm inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
-              <RotateCcw className="w-4 h-4" />
-              ادامهٔ مسابقه ذخیره‌شده
+              <RotateCcw className="w-4 h-4 shrink-0" />
+              <span>ادامهٔ مسابقه ذخیره‌شده</span>
               {savedSummaryFa && (
                 <span className="text-xs font-normal text-[#b8c4bc]">({savedSummaryFa})</span>
               )}
@@ -154,7 +154,7 @@ export function SetupScreen({
           </section>
 
           {/* Seed & Optional Rules */}
-          <section className="rounded-lg border border-[#e6dcc6]/15 bg-[#14231e]/90 p-4 space-y-4">
+          <section className="rounded-xl sm:rounded-lg border border-[#e6dcc6]/15 bg-[#14231e]/90 p-4 space-y-4">
             <div>
               <label
                 htmlFor="match-seed-input"
@@ -168,7 +168,7 @@ export function SetupScreen({
                   type="text"
                   value={seedInput}
                   onChange={(e) => onSeedChange(e.target.value)}
-                  className="flex-1 rounded border border-[#e6dcc6]/25 bg-[#0f1b17] px-3 py-2 text-sm text-[#f7f3e9] tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c49a45]"
+                  className="flex-1 min-h-[44px] rounded-lg sm:rounded border border-[#e6dcc6]/25 bg-[#0f1b17] px-3 py-2 text-base sm:text-sm text-[#f7f3e9] tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c49a45]"
                   dir="ltr"
                   placeholder="virtualia-1925"
                 />
@@ -176,13 +176,13 @@ export function SetupScreen({
                   type="button"
                   onClick={onRandomSeed}
                   aria-label="تولید بذر تصادفی جدید"
-                  className="px-3 py-2 rounded border border-[#e6dcc6]/25 bg-[#1e332c] hover:bg-[#284239] text-[#f7f3e9] inline-flex items-center gap-1.5 text-xs cursor-pointer"
+                  className="min-h-[44px] px-3.5 py-2 rounded-lg sm:rounded border border-[#e6dcc6]/25 bg-[#1e332c] hover:bg-[#284239] active:scale-95 text-[#f7f3e9] inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer shrink-0 transition-all"
                 >
-                  <Shuffle className="w-3.5 h-3.5" />
+                  <Shuffle className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                   تصادفی
                 </button>
               </div>
-              <p className="text-[11px] text-[#b8c4bc] mt-1">
+              <p className="text-[11px] text-[#b8c4bc] mt-1.5 leading-relaxed">
                 استفاده از یک بذر یکسان، دقیقاً همان توزیع کارت‌ها و همان مسابقه را بازتولید می‌کند.
               </p>
             </div>
@@ -194,24 +194,24 @@ export function SetupScreen({
                 </h2>
                 <span className="text-[10.5px] text-[#b8c4bc]">پیش‌فرض: غیرفعال</span>
               </div>
-              <div className="space-y-2">
+              <div className="divide-y divide-[#e6dcc6]/8">
                 {OPTIONAL_RULES_LIST.map((opt) => (
                   <label
                     key={opt.key}
-                    className="flex items-start gap-2.5 cursor-pointer text-xs text-[#d6ccb6] hover:text-[#f7f3e9]"
+                    className="flex items-start gap-3 py-2.5 first:pt-1 last:pb-0 min-h-[44px] cursor-pointer text-xs text-[#d6ccb6] hover:text-[#f7f3e9]"
                   >
                     <input
                       type="checkbox"
                       checked={optionalRules[opt.key]}
                       onChange={() => onToggleOptionalRule(opt.key)}
-                      className="mt-0.5 w-4 h-4 accent-[#c49a45] shrink-0 cursor-pointer"
+                      className="mt-0.5 w-5 h-5 sm:w-4 sm:h-4 accent-[#c49a45] shrink-0 cursor-pointer"
                     />
-                    <div>
+                    <div className="min-w-0">
                       <span className="font-semibold text-[#f7f3e9]">{opt.titleFa}</span>{' '}
                       <span className="text-[10.5px] text-[#e6c470]">
                         {opt.ref}
                       </span>
-                      <div className="text-[10.5px] text-[#b8c4bc] leading-snug mt-0.5">
+                      <div className="text-[11px] sm:text-[10.5px] text-[#b8c4bc] leading-snug mt-0.5">
                         {opt.descFa}
                       </div>
                     </div>
@@ -223,44 +223,44 @@ export function SetupScreen({
         </div>
 
         {/* Bottom Quiet Reference Links */}
-        <footer className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[#b8c4bc] pt-1">
+        <footer className="flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-1 text-xs text-[#b8c4bc] pt-1 pb-2">
           <button
             type="button"
             onClick={() => onOpenCatalog('guide')}
-            className="hover:text-[#f7f3e9] inline-flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[40px] px-2 hover:text-[#f7f3e9] inline-flex items-center gap-1.5 cursor-pointer"
           >
             <BookOpen className="w-3.5 h-3.5" />
             راهنمای بازی
           </button>
-          <span aria-hidden="true">·</span>
+          <span aria-hidden="true" className="hidden sm:inline">·</span>
           <button
             type="button"
             onClick={() => onOpenCatalog('rules')}
-            className="hover:text-[#f7f3e9] cursor-pointer"
+            className="min-h-[40px] px-2 hover:text-[#f7f3e9] inline-flex items-center cursor-pointer"
           >
             قوانین کامل
           </button>
-          <span aria-hidden="true">·</span>
+          <span aria-hidden="true" className="hidden sm:inline">·</span>
           <button
             type="button"
             onClick={() => onOpenCatalog('cards')}
-            className="hover:text-[#f7f3e9] cursor-pointer"
+            className="min-h-[40px] px-2 hover:text-[#f7f3e9] inline-flex items-center cursor-pointer"
           >
             ۱۰۸ کارت اصلی
           </button>
-          <span aria-hidden="true">·</span>
+          <span aria-hidden="true" className="hidden sm:inline">·</span>
           <button
             type="button"
             onClick={() => onOpenCatalog('audit')}
-            className="hover:text-[#f7f3e9] cursor-pointer"
+            className="min-h-[40px] px-2 hover:text-[#f7f3e9] inline-flex items-center cursor-pointer"
           >
             تطبیق منابع
           </button>
-          <span aria-hidden="true">·</span>
+          <span aria-hidden="true" className="hidden sm:inline">·</span>
           <button
             type="button"
             onClick={() => onOpenCatalog('termux')}
-            className="hover:text-[#f7f3e9] cursor-pointer"
+            className="min-h-[40px] px-2 hover:text-[#f7f3e9] inline-flex items-center cursor-pointer"
           >
             اجرای آفلاین (Termux)
           </button>

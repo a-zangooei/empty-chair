@@ -21,27 +21,29 @@ export function AgoraBoard({
   return (
     <section
       aria-label="میدان مرکزی بازی"
-      className="rounded-lg border border-[#c49a45]/30 bg-[#14231e] p-3.5 flex flex-col gap-3.5"
+      className="rounded-xl xl:rounded-lg border border-[#c49a45]/30 bg-[#14231e] p-3 sm:p-3.5 flex flex-col gap-3.5"
     >
       {/* Deck & Supply Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#e6dcc6]/12 text-xs tabular-nums">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[#d6ccb6]">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-y-1.5 gap-x-3 pb-2.5 border-b border-[#e6dcc6]/12 text-xs tabular-nums">
+        <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[#d6ccb6]">
           <span>
-            دستهٔ اصلی: <strong className="text-[#f7f3e9]">{state.drawDeck.length}</strong>
+            دسته: <strong className="text-[#f7f3e9]">{state.drawDeck.length}</strong>
           </span>
           <span>
-            قریب‌الوقوع (Doom): <strong className="text-[#f7f3e9]">{state.doomPile.length}</strong>
+            قریب‌الوقوع: <strong className="text-[#f7f3e9]">{state.doomPile.length}</strong>
           </span>
           <button
             type="button"
             onClick={onOpenDiscard}
-            className="text-[#e6c470] hover:underline cursor-pointer"
+            className="text-[#e6c470] hover:underline cursor-pointer min-h-[32px] sm:min-h-0 inline-flex items-center px-1 -mx-1"
             aria-label={`مشاهده دستهٔ دورریخته‌ها (${state.discardPile.length} کارت)`}
           >
-            دورریخته‌ها: <strong>{state.discardPile.length}</strong>
+            دورریخته‌ها: <strong className="mr-1">{state.discardPile.length}</strong>
           </button>
+        </div>
+        <div className="flex flex-wrap items-center justify-between sm:justify-end gap-x-3.5 gap-y-1 text-[11px] text-[#b8c4bc]">
           <span>
-            محبوبیت بانک: <strong className="text-[#f7f3e9]">{state.popSupply}</strong>
+            بانک محبوبیت: <strong className="text-[#f7f3e9]">{state.popSupply}</strong>
           </span>
           <span>
             امتیازشماری:{' '}
@@ -49,9 +51,9 @@ export function AgoraBoard({
               {state.scoringRoundsExecuted}/4
             </strong>
           </span>
-        </div>
-        <div className="text-[11px] text-[#b8c4bc]">
-          سقف مهره روی هر بحران: <strong className="text-[#f7f3e9]">{maxContrib}</strong>
+          <span>
+            سقف بحران: <strong className="text-[#f7f3e9]">{maxContrib}</strong>
+          </span>
         </div>
       </div>
 
@@ -74,7 +76,7 @@ export function AgoraBoard({
                       statusTextFa: 'تغییر موازنهٔ فعال این دور',
                     })
                   }
-                  className="text-right rounded border border-[#a86a24]/60 bg-[#a86a24]/18 hover:bg-[#a86a24]/28 px-3 py-2 cursor-pointer transition-colors"
+                  className="text-right rounded-md border border-[#a86a24]/60 bg-[#a86a24]/18 hover:bg-[#a86a24]/28 active:scale-[0.99] px-3 py-2.5 min-h-[48px] cursor-pointer transition-all"
                 >
                   <div className="text-xs font-bold text-[#f7f3e9]">
                     {d.nameFa}{' '}
@@ -92,12 +94,12 @@ export function AgoraBoard({
 
       {/* Active Crises in Agora */}
       <div>
-        <div className="flex items-center justify-between mb-2">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 mb-2">
           <h2 className="text-xs font-bold text-[#f7f3e9]">
             بحران‌های فعال در میدان ({state.agoraCrises.length})
           </h2>
-          <span className="text-[10px] text-[#b8c4bc]">
-            مهره‌ها از چپ به راست ثبت می‌شوند (تساوی به سود سهم‌گذار زودتر)
+          <span className="text-[10.5px] sm:text-[10px] text-[#b8c4bc]">
+            ثبت چپ ← راست (تساوی به سود زودتر)
           </span>
         </div>
 
@@ -114,7 +116,7 @@ export function AgoraBoard({
               return (
                 <div
                   key={entry.card.uid}
-                  className={`card-paper rounded-md border p-2.5 flex flex-col gap-2 ${
+                  className={`card-paper rounded-lg sm:rounded-md border p-3 sm:p-2.5 flex flex-col gap-2 ${
                     isResolved
                       ? 'border-[#2f7d57] ring-1 ring-[#2f7d57]/35'
                       : 'border-[#1b1a17]/30'
@@ -128,7 +130,7 @@ export function AgoraBoard({
                         statusTextFa: `بحران در میدان · \u2066${entry.tokens.length}/${keyNum}\u2069 مهره${isResolved ? ' (آمادهٔ حل)' : ' (حل‌نشده)'}`,
                       })
                     }
-                    className="w-full text-right flex items-start justify-between gap-2 cursor-pointer group"
+                    className="w-full min-h-[44px] text-right flex items-start justify-between gap-2 cursor-pointer group active:opacity-80"
                     aria-label={`مشاهده بحران ${def.nameFa} با ${entry.tokens.length} از ${keyNum} مهره`}
                   >
                     <div className="min-w-0">
@@ -199,7 +201,7 @@ export function AgoraBoard({
                         return (
                           <div
                             key={slotIdx}
-                            className={`h-7 rounded-[3px] border flex items-center justify-center ${
+                            className={`h-8 sm:h-7 rounded-[3px] border flex items-center justify-center ${
                               locked
                                 ? 'bg-[#1b1a17]/10 border-dashed border-[#1b1a17]/20'
                                 : 'bg-white/75 border-[#1b1a17]/35'
@@ -238,7 +240,7 @@ export function AgoraBoard({
           <div className="text-[11px] font-semibold text-[#d6ccb6] mb-1.5">
             کارت‌های بدون مالک در میدان ({state.agoraCards.length})
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1.5">
+          <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 sm:gap-1.5">
             {state.agoraCards.map((c) => (
               <CardChipButton
                 key={c.uid}
@@ -258,26 +260,32 @@ export function AgoraBoard({
 
       {/* Compact Victory Point Track Strip (0–49 / +50) matching PAC PDF */}
       <div className="pt-2 border-t border-[#e6dcc6]/12">
-        <div className="flex items-center justify-between text-[11px] text-[#b8c4bc] mb-1.5">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-[11px] text-[#b8c4bc] mb-1.5">
           <span>
             مسیر امتیاز (VP Track · بند 2.2)
           </span>
-          <span className="tabular-nums">مقیاس ۰ تا ۴۹ (عبور از ۵۰: چرخش نشان)</span>
+          <span className="tabular-nums text-[10.5px]">مقیاس ۰ تا ۴۹</span>
         </div>
-        <div className="relative h-7 rounded bg-[#0f1b17] border border-[#e6dcc6]/15 overflow-hidden px-1">
+        <div className="relative h-8 sm:h-7 rounded bg-[#0f1b17] border border-[#e6dcc6]/15 overflow-hidden px-1">
           {/* Ruler ticks every 10 */}
-          {[0, 10, 20, 30, 40, 50].map((mark) => (
-            <div
-              key={mark}
-              className="absolute top-0 bottom-0 border-r border-[#e6dcc6]/15 flex items-end pb-0.5 pr-0.5"
-              style={{ right: `${(mark / 50) * 94 + 3}%` }}
-            >
-              <span className="text-[9px] text-[#b8c4bc]/60 tabular-nums">{mark}</span>
-            </div>
-          ))}
+          {[0, 10, 20, 30, 40, 50].map((mark) => {
+            const pct = (mark / 50) * 92 + 4;
+            const isEnd = mark === 50;
+            return (
+              <div
+                key={mark}
+                className={`absolute top-0 bottom-0 flex items-end pb-0.5 ${
+                  isEnd ? 'border-l pl-1' : 'border-r pr-0.5'
+                } border-[#e6dcc6]/15`}
+                style={isEnd ? { left: '4%' } : { right: `${pct}%` }}
+              >
+                <span className="text-[9px] text-[#b8c4bc]/60 tabular-nums leading-none">{mark}</span>
+              </div>
+            );
+          })}
           {state.players.map((p, idx) => {
             const modVp = Math.max(0, Math.min(49, ((p.vp % 50) + 50) % 50));
-            const pct = (modVp / 50) * 94 + 3;
+            const pct = (modVp / 50) * 92 + 4;
             const offsetPx = (idx - 1.5) * 4;
             return (
               <div

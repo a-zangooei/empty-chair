@@ -73,9 +73,9 @@ export function CardChipButton({
       type="button"
       onClick={onClick}
       aria-label={`مشاهده جزئیات کارت ${def.nameFa} (${def.nameEn})${exhausted ? ' — ازکارافتاده' : ''}`}
-      className={`card-paper group relative text-right rounded-md border border-[#1b1a17]/30 shadow-sm hover:shadow-md hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c49a45] transition-all cursor-pointer ${
+      className={`card-paper group relative text-right rounded-md border border-[#1b1a17]/30 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c49a45] transition-all cursor-pointer min-h-[48px] sm:min-h-0 flex flex-col justify-between ${
         exhausted ? 'exhausted-card border-dashed border-[#8f302e]/60' : ''
-      } ${compact ? 'px-2 py-1.5 w-full' : 'px-2.5 py-2 w-full'}`}
+      } ${compact ? 'px-2.5 py-2 sm:px-2 sm:py-1.5 w-full' : 'px-3 py-2.5 sm:px-2.5 sm:py-2 w-full'}`}
     >
       {/* Top hairline type stripe */}
       <div

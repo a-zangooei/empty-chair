@@ -32,16 +32,16 @@ function DocSectionList({
   const isEn = lang === 'en';
   return (
     <div className="space-y-4" dir={isEn ? 'ltr' : 'rtl'}>
-      {/* Quick jump navigation */}
+      {/* Quick jump navigation — single-row scroll on mobile, wrap on desktop */}
       <nav
         aria-label={isEn ? 'Jump to section' : 'پرش به بخش'}
-        className="flex flex-wrap gap-1.5 pb-2 border-b border-[#e6dcc6]/12"
+        className="flex sm:flex-wrap items-center gap-1.5 pb-2 border-b border-[#e6dcc6]/12 overflow-x-auto no-scrollbar -mx-1 px-1"
       >
         {sections.map((sec) => (
           <a
             key={sec.id}
             href={`#doc-${sec.id}`}
-            className="px-2 py-1 text-[11px] rounded bg-[#12201b] hover:bg-[#243d34] text-[#d6ccb6] hover:text-[#f7f3e9] transition-colors"
+            className="px-3 py-1.5 sm:px-2 sm:py-1 min-h-[36px] sm:min-h-0 inline-flex items-center text-[11px] rounded-md sm:rounded bg-[#12201b] hover:bg-[#243d34] text-[#d6ccb6] hover:text-[#f7f3e9] transition-colors whitespace-nowrap shrink-0"
           >
             {(isEn ? sec.titleEn : sec.titleFa).split('(')[0].trim()}
           </a>
@@ -174,38 +174,67 @@ export function CatalogModal({
 
   return (
     <div
-      className="fixed inset-0 z-40 flex items-center justify-center p-3 sm:p-6 bg-black/75 animate-pop"
+      className="fixed inset-0 z-40 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-black/75"
       role="dialog"
       aria-modal="true"
       aria-label="راهنما، قوانین کامل و فهرست کارت‌ها"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-4xl max-h-[88vh] bg-[#162621] border border-[#c49a45]/40 rounded-lg shadow-2xl flex flex-col overflow-hidden"
+        className="w-full max-w-4xl h-[93dvh] sm:h-auto sm:max-h-[88vh] bg-[#162621] border-t sm:border border-[#c49a45]/40 rounded-t-2xl sm:rounded-lg shadow-2xl flex flex-col overflow-hidden animate-sheet-up pb-safe"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="px-4 py-3 border-b border-[#e6dcc6]/15 flex items-center justify-between gap-4 bg-[#12201b]">
-          <h2 className="text-base font-bold text-[#f7f3e9]">
-            راهنما، قوانین کامل و مرجع {TOTAL_PHYSICAL_CARDS} کارت
-          </h2>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="بستن"
-            className="w-8 h-8 rounded bg-white/10 hover:bg-white/20 text-[#f7f3e9] flex items-center justify-center cursor-pointer"
-          >
-            <X className="w-4 h-4" />
-          </button>
+        {/* Mobile grab handle */}
+        <div className="sm:hidden pt-2 pb-1 flex justify-center bg-[#12201b] shrink-0" aria-hidden="true">
+          <div className="w-10 h-1 rounded-full bg-[#e6dcc6]/35" />
         </div>
 
-        {/* Tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-2 p-2 border-b border-[#e6dcc6]/12 bg-[#14231e]">
-          <div className="flex flex-wrap items-center gap-1">
+        {/* Header */}
+        <div className="px-3.5 sm:px-4 py-2.5 sm:py-3 border-b border-[#e6dcc6]/15 flex items-center justify-between gap-2 bg-[#12201b] shrink-0">
+          <h2 className="text-sm sm:text-base font-bold text-[#f7f3e9] truncate">
+            راهنما، قوانین کامل و مرجع {TOTAL_PHYSICAL_CARDS} کارت
+          </h2>
+          <div className="flex items-center gap-1.5 shrink-0">
+            {showLangSwitch && (
+              <div className="flex sm:hidden items-center rounded-lg bg-[#0f1b17] border border-[#e6dcc6]/15 p-0.5 text-[11px]">
+                <button
+                  type="button"
+                  onClick={() => setDocLang('fa')}
+                  className={`min-h-[34px] px-2.5 rounded-md cursor-pointer ${
+                    docLang === 'fa' ? 'bg-[#2a4a3f] text-[#f7f3e9] font-semibold' : 'text-[#b8c4bc]'
+                  }`}
+                >
+                  فا
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDocLang('en')}
+                  className={`min-h-[34px] px-2.5 rounded-md cursor-pointer ${
+                    docLang === 'en' ? 'bg-[#2a4a3f] text-[#f7f3e9] font-semibold' : 'text-[#b8c4bc]'
+                  }`}
+                >
+                  EN
+                </button>
+              </div>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="بستن"
+              className="w-11 h-11 sm:w-8 sm:h-8 rounded-xl sm:rounded bg-white/10 hover:bg-white/20 active:scale-95 text-[#f7f3e9] flex items-center justify-center cursor-pointer transition-all"
+            >
+              <X className="w-5 h-5 sm:w-4 sm:h-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Tabs — single-row scrollable on mobile */}
+        <div className="flex items-center justify-between gap-2 px-2 py-1.5 sm:p-2 border-b border-[#e6dcc6]/12 bg-[#14231e] shrink-0">
+          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar sm:flex-wrap min-w-0 flex-1">
             <button
               type="button"
               onClick={() => setTab('guide')}
-              className={`px-2.5 py-1.5 text-xs font-medium rounded cursor-pointer inline-flex items-center gap-1 ${
+              className={`min-h-[42px] sm:min-h-0 px-3 sm:px-2.5 py-2 sm:py-1.5 text-xs font-medium rounded-lg sm:rounded cursor-pointer inline-flex items-center gap-1.5 sm:gap-1 whitespace-nowrap shrink-0 transition-colors ${
                 tab === 'guide' ? 'bg-[#c49a45] text-[#14211d]' : 'text-[#d6ccb6] hover:bg-white/10'
               }`}
             >
@@ -215,7 +244,7 @@ export function CatalogModal({
             <button
               type="button"
               onClick={() => setTab('rules')}
-              className={`px-2.5 py-1.5 text-xs font-medium rounded cursor-pointer inline-flex items-center gap-1 ${
+              className={`min-h-[42px] sm:min-h-0 px-3 sm:px-2.5 py-2 sm:py-1.5 text-xs font-medium rounded-lg sm:rounded cursor-pointer inline-flex items-center gap-1.5 sm:gap-1 whitespace-nowrap shrink-0 transition-colors ${
                 tab === 'rules' ? 'bg-[#c49a45] text-[#14211d]' : 'text-[#d6ccb6] hover:bg-white/10'
               }`}
             >
@@ -225,7 +254,7 @@ export function CatalogModal({
             <button
               type="button"
               onClick={() => setTab('cards')}
-              className={`px-2.5 py-1.5 text-xs font-medium rounded cursor-pointer inline-flex items-center gap-1 ${
+              className={`min-h-[42px] sm:min-h-0 px-3 sm:px-2.5 py-2 sm:py-1.5 text-xs font-medium rounded-lg sm:rounded cursor-pointer inline-flex items-center gap-1.5 sm:gap-1 whitespace-nowrap shrink-0 transition-colors ${
                 tab === 'cards' ? 'bg-[#c49a45] text-[#14211d]' : 'text-[#d6ccb6] hover:bg-white/10'
               }`}
             >
@@ -236,7 +265,7 @@ export function CatalogModal({
               <button
                 type="button"
                 onClick={() => setTab('discard')}
-                className={`px-2.5 py-1.5 text-xs font-medium rounded cursor-pointer ${
+                className={`min-h-[42px] sm:min-h-0 px-3 sm:px-2.5 py-2 sm:py-1.5 text-xs font-medium rounded-lg sm:rounded cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
                   tab === 'discard' ? 'bg-[#c49a45] text-[#14211d]' : 'text-[#d6ccb6] hover:bg-white/10'
                 }`}
               >
@@ -246,7 +275,7 @@ export function CatalogModal({
             <button
               type="button"
               onClick={() => setTab('audit')}
-              className={`px-2.5 py-1.5 text-xs font-medium rounded cursor-pointer ${
+              className={`min-h-[42px] sm:min-h-0 px-3 sm:px-2.5 py-2 sm:py-1.5 text-xs font-medium rounded-lg sm:rounded cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
                 tab === 'audit' ? 'bg-[#c49a45] text-[#14211d]' : 'text-[#d6ccb6] hover:bg-white/10'
               }`}
             >
@@ -255,7 +284,7 @@ export function CatalogModal({
             <button
               type="button"
               onClick={() => setTab('termux')}
-              className={`px-2.5 py-1.5 text-xs font-medium rounded cursor-pointer ${
+              className={`min-h-[42px] sm:min-h-0 px-3 sm:px-2.5 py-2 sm:py-1.5 text-xs font-medium rounded-lg sm:rounded cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
                 tab === 'termux' ? 'bg-[#c49a45] text-[#14211d]' : 'text-[#d6ccb6] hover:bg-white/10'
               }`}
             >
@@ -264,7 +293,7 @@ export function CatalogModal({
           </div>
 
           {showLangSwitch && (
-            <div className="flex items-center rounded bg-[#0f1b17] border border-[#e6dcc6]/15 p-0.5 text-[11px]">
+            <div className="hidden sm:flex items-center rounded bg-[#0f1b17] border border-[#e6dcc6]/15 p-0.5 text-[11px] shrink-0">
               <button
                 type="button"
                 onClick={() => setDocLang('fa')}
@@ -288,28 +317,28 @@ export function CatalogModal({
         </div>
 
         {/* Body */}
-        <div className="p-4 overflow-y-auto scroll-thin flex-1">
+        <div className="p-3.5 sm:p-4 overflow-y-auto scroll-thin flex-1">
           {tab === 'guide' && <DocSectionList sections={HOW_TO_PLAY_SECTIONS} lang={docLang} />}
 
           {tab === 'rules' && <DocSectionList sections={FULL_RULES_SECTIONS} lang={docLang} />}
 
           {tab === 'cards' && (
             <div className="space-y-3">
-              <div className="flex flex-col sm:flex-row gap-2">
+              <div className="flex flex-col gap-2">
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="جستجوی نام فارسی، انگلیسی یا متن قانون..."
-                  className="flex-1 rounded border border-[#e6dcc6]/25 bg-[#0f1b17] px-3 py-2 text-xs text-[#f7f3e9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c49a45]"
+                  className="w-full min-h-[44px] sm:min-h-0 rounded-lg sm:rounded border border-[#e6dcc6]/25 bg-[#0f1b17] px-3 py-2 text-base sm:text-xs text-[#f7f3e9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c49a45]"
                 />
-                <div className="flex flex-wrap gap-1">
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap pb-0.5">
                   {FILTER_OPTIONS.map((f) => (
                     <button
                       key={f.value}
                       type="button"
                       onClick={() => setFilterType(f.value)}
-                      className={`px-2 py-1 text-[11px] rounded cursor-pointer whitespace-nowrap ${
+                      className={`min-h-[38px] sm:min-h-0 px-3 sm:px-2 py-1.5 sm:py-1 text-[11px] rounded-md sm:rounded cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
                         filterType === f.value
                           ? 'bg-[#2a4a3f] text-[#f7f3e9] font-semibold'
                           : 'bg-[#12201b] text-[#b8c4bc] hover:text-[#f7f3e9]'
