@@ -10,7 +10,10 @@ Welcome to the complete bilingual (Persian & English) documentation and GitHub W
 
 ### قوانین بازی / Official Rules Reference
 - **فارسی:** [[Rules-FA]] — دفترچهٔ کامل قوانین نسخهٔ ۱.۷ (بندهای 1.0 تا 9.5)
-- **English:** [[Rules-EN]] — Complete Rules Reference v1.7 (بند 1.0–بند 9.5)
+- **English:** [[Rules-EN]] — Complete Rules Reference v1.7 (Sections 1.0–9.5)
+
+> راهنما و قوانین کامل نسخهٔ ۱.۷ به‌صورت آفلاین در داخل برنامه نیز از طریق دکمهٔ **«راهنما و قوانین»** (با تغییر زبان فارسی/انگلیسی و ناوبری سریع) در دسترس هستند.
+> *The How-to-Play guide and Complete Rules v1.7 are also bundled offline inside the app via the **Guide & Rules** button (FA/EN toggle and jump navigation).*
 
 ### آموزش نحوهٔ بازی / How to Play Tutorials
 - **فارسی:** [[How-to-Play-FA]] — آموزش گام‌به‌گام چیدمان، کنش‌ها، بحران‌ها، کودتا و امتیازشماری
@@ -22,9 +25,12 @@ Welcome to the complete bilingual (Persian & English) documentation and GitHub W
 - [[Cards-Characters]] — ۱۵ شخصیت و ۱۵ عامل / 15 Personalities & 15 Agents
 - [[Cards-Events-and-Scoring]] — ۲۴ بحران، ۶ تغییر موازنه، ۴ امتیازشماری و ۸ دستورکار پنهان / 24 Crises, 6 Power Shifts, 4 Scoring Rounds & 8 Hidden Agendas
 
+> همهٔ کارت‌ها با قالب یکپارچهٔ **`قانون`** (خط فارسی و بلافاصله معادل انگلیسی) ثبت شده‌اند.
+> *All card rules follow a unified paired **FA / EN** layout (source PDF/CSV references are kept in the developer Wiki pages below).*
+
 ### مستندات توسعه و اجرا / Development & Deployment
-- [[Architecture-and-Discrepancies]] — معماری فنی موتور/AI/روایتگر، قرارداد `validateAction`، اصلاحات انجام‌شده و ممیزی ۸ اختلاف منبع
-- [[Termux-Guide]] — راهنمای کامل نصب و اجرای ۱۰۰٪ آفلاین روی اندروید (Termux)
+- [[Architecture-and-Discrepancies]] — معماری فنی موتور/AI/روایتگر، قوانین آفلاین داخل برنامه، اصلاحات انجام‌شده و ممیزی ۸ اختلاف منبع
+- [[Termux-Guide]] — راهنمای کامل نصب استاندارد و اجرای ۱۰۰٪ آفلاین روی اندروید (Termux)
 
 ---
 

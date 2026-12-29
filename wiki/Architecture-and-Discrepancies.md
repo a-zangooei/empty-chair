@@ -10,11 +10,11 @@
 
 | لایه / Layer | فایل‌ها / Files | مسئولیت / Responsibility |
 | --- | --- | --- |
-| **داده و قوانین پایه / Data & Core** | `src/game/cards.ts`, `src/game/types.ts`, `src/game/rng.ts`, `src/game/glossary.ts` | تعریف ۱۰۸ کارت اصلی، تایپ‌ها، PRNG بذرپذیر (`Mulberry32`) و گزارش اختلاف‌ها |
+| **داده و قوانین پایه / Data & Core** | `src/game/cards.ts`, `src/game/types.ts`, `src/game/rng.ts`, `src/game/glossary.ts`, `src/game/rulesDocs.ts` | تعریف ۱۰۸ کارت اصلی، تایپ‌ها، PRNG بذرپذیر (`Mulberry32`)، واژه‌نامه/گزارش اختلاف‌ها و مستندات آفلاین راهنما و قوانین نسخهٔ ۱.۷ (FA/EN) |
 | **موتور قوانین / Authoritative Engine** | `src/game/engine.ts`, `src/game/scoring.ts` | تولید کنش‌های مجاز (`getLegalActions`)، اعتبارسنجی مستقل (`validateAction`)، اجرای قطعی کنش‌ها (`applyPlayerAction`)، حل بحران‌ها و امتیازشماری |
 | **هوش مصنوعی / Rule-Based AI** | `src/game/ai.ts` | انتخاب کنش برای ۴ تیپ شخصیتی صرفاً با مشاهدهٔ عمومی رقبا (`PublicRivalView` بدون نشت دست و Stash حریفان) |
 | **روایتگر / Deterministic Narrator** | `src/game/narrator.ts` | تبدیل خروجی واقعی موتور به روایت داستانی و توضیح آموزشی فارسی |
-| **رابط کاربری / React UI** | `src/App.tsx`, `src/components/*` | نمایش میز بازی، کنترل‌های پخش، مودال کارت‌ها و ذخیرهٔ `localStorage` |
+| **رابط کاربری / React UI** | `src/App.tsx`, `src/components/*` | نمایش میز بازی، کنترل‌های پخش، مودال راهنما/قوانین/کارت‌ها و ذخیرهٔ `localStorage` |
 
 ---
 
@@ -38,6 +38,10 @@
 | متوسط / Medium | `CONSOLIDATE` (بند 5.16) | حذف شرط `unassignedTokens === 0`؛ گزینهٔ آزاد کردن مهره از هر گروه (غیر از آخرین گروه — منع خودکشی) و عامل در پایگاه قدرت همیشه تولید می‌شود |
 
 تست‌های رگرسیون در `src/game/engine.test.ts` (۱۱ تست، همگی موفق با `npm test`).
+
+### هماهنگی وابستگی‌های ساخت / Build Dependency Alignment
+- `devDependencies.esbuild` روی `^0.28.0` تنظیم و فایل `package-lock.json` (`lockfileVersion: 3`) ثبت شده است تا تداخل peer dependency بین `vite@8.4.6` و `esbuild@0.25.x` کاملاً برطرف شود.
+- کل درخت وابستگی‌ها با یک نسخهٔ واحد `esbuild@0.28.2` (در ریشه، `vite@8.4.6` و `tsx@4.23.16`) هماهنگ است و `npm install` عادی بدون `--force` یا `--legacy-peer-deps` روی دسکتاپ و Termux اجرا می‌شود.
 
 ---
 

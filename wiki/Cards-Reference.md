@@ -13,21 +13,21 @@
 | شخصیت‌ها / Personalities | `Personality` | 15 | [[Cards-Characters]] |
 | عامل‌ها / Agents | `Agent` | 15 | [[Cards-Characters]] |
 | بحران‌ها / Crises | `Crisis` | 24 | [[Cards-Events-and-Scoring]] |
-| تغییر موازنه / Power Shifts (Optional بند 9.3) | `PowerShift` | 6 | [[Cards-Events-and-Scoring]] |
+| تغییر موازنه / Power Shifts (Optional Section 9.3) | `PowerShift` | 6 | [[Cards-Events-and-Scoring]] |
 | مراحل امتیازشماری / Scoring Rounds | `ScoringRound` | 4 | [[Cards-Events-and-Scoring]] |
 | دستورکارهای پنهان / Hidden Agendas | `HiddenAgenda` | 8 | [[Cards-Events-and-Scoring]] |
 | **مجموع کل / Total** | — | **108** | — |
 
 ## راهنمای ویژگی‌ها (Keywords)
 
-| انگلیسی / English | فارسی / Persian | توضیح / Description |
-| --- | --- | --- |
-| `Armed` | نظامی | Armed |
-| `Business` | تجاری | Business |
-| `Criminal` | تبهکار | Criminal |
-| `Government` | دولتی | Government |
-| `Media` | رسانه | Media |
-| `Social` | اجتماعی | Social |
+| انگلیسی / English | فارسی / Persian |
+| --- | --- |
+| `Armed` | نظامی |
+| `Business` | تجاری |
+| `Criminal` | تبهکار |
+| `Government` | دولتی |
+| `Media` | رسانه |
+| `Social` | اجتماعی |
 
 ## فهرست سریع همهٔ کارت‌ها / Quick Table of All Cards
 

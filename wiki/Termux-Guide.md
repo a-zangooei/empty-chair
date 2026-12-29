@@ -31,6 +31,7 @@ cd empty-chair
 npm install
 npm run build
 ```
+> فایل `package-lock.json` در مخزن هماهنگ شده است (`esbuild@^0.28.0` با `vite@8.4.6` و `tsx@4.23.16`)؛ بنابراین `npm install` عادی بدون نیاز به `--force` یا `--legacy-peer-deps` اجرا می‌شود. نسخهٔ `esbuild@0.28.2` دارای باینری‌های رسمی آماده برای اندروید (`arm`، `arm64` و `x64`) است.
 
 ### ۵. اجرای آفلاین و باز کردن در مرورگر
 ```bash
@@ -92,6 +93,7 @@ npm install
 npm run build
 npm run preview -- --port 4173 --host 127.0.0.1
 ```
+> `package-lock.json` is committed with `esbuild@^0.28.0` aligned to `vite@8.4.6` and `tsx@4.23.16`, so plain `npm install` succeeds without `--force` or `--legacy-peer-deps`. `esbuild@0.28.2` ships official prebuilt Android binaries (`arm`, `arm64`, `x64`).
 Open `http://127.0.0.1:4173` in your mobile browser.
 
 ### 5. Lint, Tests & Wiki Generation

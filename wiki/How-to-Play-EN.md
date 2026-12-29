@@ -24,5 +24,6 @@ Every Game-turn in *The Chair Is Empty* flows through three stages:
 
 1. Launch a 4-AI match from the Setup screen (optionally toggle Power Shifts or other Section 9.x rules).
 2. Keep **Spectator** (`تماشاگر`) and **Learning Mode** (`آموزش`) enabled to view hidden hands/stashes, rule references, AI decision alternatives, and glossary popups.
-3. Step forward using **`Space` / گام بعدی** or auto-play; click any card to inspect its verbatim English & Persian text.
-4. Use the **Events** tab → **بازبینی** to jump back to any historical snapshot.
+3. Step forward using **`Space` / گام بعدی** or auto-play; click any card to inspect its unified **`قانون`** block (Persian line followed immediately by its verbatim English line).
+4. Open **`راهنما و قوانین`** (Guide & Rules) in the top bar at any time for the offline How-to-Play guide, Complete Rules v1.7 (FA/EN toggle with jump navigation), and full card catalog.
+5. Use the **Events** tab → **بازبینی** to jump back to any historical snapshot.

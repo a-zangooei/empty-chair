@@ -8,6 +8,7 @@
 2. **ثبت شفاف ابهامات:** هر تناقض یا ابهام میان منابع باید در `src/game/glossary.ts` (`DISCREPANCIES_AUDIT`) و `wiki/Architecture-and-Discrepancies.md` مستند شود.
 3. **تفکیک سه‌لایه:** موتور قوانین (`src/game/engine.ts` و `scoring.ts`)، هوش مصنوعی (`src/game/ai.ts`) و روایتگر (`src/game/narrator.ts`) باید کاملاً مستقل بمانند.
 4. **اجرای ۱۰۰٪ آفلاین:** از افزودن فونت‌های CDN، سرویس‌های ابری یا کلیدهای API به رابط کاربری خودداری کنید.
+5. **یکدستی ارجاع قوانین:** در کد، رابط کاربری و مستندات از علامت بخش‌بندی (section sign) استفاده نکنید؛ در متون فارسی از «بند X.Y» و در متون انگلیسی از `Section X.Y` استفاده کنید.
 
 ## فرایند بررسی تغییرات
 
@@ -19,11 +20,14 @@ npm test
 npm run build
 ```
 
-اگر تغییری در `src/game/cards.ts` دادید، مستندات کارت‌های GitHub Wiki را بازتولید کنید:
+- اگر تغییری در `src/game/cards.ts` دادید، مستندات کارت‌های GitHub Wiki را بازتولید کنید:
 
 ```bash
 npm run docs:wiki
 ```
+
+- اگر تغییری در متن راهنما یا قوانین بازی دادید، `src/game/rulesDocs.ts` را با فایل‌های `wiki/Rules-*.md` و `wiki/How-to-Play-*.md` همگام نگه دارید.
+- اگر وابستگی‌های پروژه تغییر کردند، `package-lock.json` را با یک `npm install` استاندارد (بدون `--force` یا `--legacy-peer-deps`) به‌روز نگه دارید.
 
 ## ساختار GitHub Wiki
 

@@ -538,7 +538,7 @@
 
 ---
 
-## ۲. تغییر موازنه‌ها / Power Shifts — Optional بند 9.3 (6 cards)
+## ۲. تغییر موازنه‌ها / Power Shifts — Optional Section 9.3 (6 cards)
 
 ### قانون و آشوب — Law and Disorder
 
